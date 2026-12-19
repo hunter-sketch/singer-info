@@ -1,191 +1,135 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152b">
-<meta name="description" content="Singer Info is being improved. A better product and service information experience is coming soon.">
-<title>Singer Info — Under Development</title>
+<meta name="theme-color" content="#081426">
+<meta name="description" content="Singer Info — product model, warranty, service and DQM message finder.">
+<title>Singer Info | Product & Warranty Finder</title>
+<link rel="stylesheet" href="assets/style.css?v=20261218-19">
 <style>
-:root{color-scheme:dark;--ink:#edf5ff;--muted:#9eb0ca;--cyan:#5ee7f5;--blue:#6b8cff;--line:rgba(185,211,255,.15)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 15% 10%,rgba(46,102,190,.28),transparent 38%),radial-gradient(ellipse at 85% 80%,rgba(0,190,205,.15),transparent 35%),#07152b;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(168,198,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(168,198,255,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
-.shell{width:min(1120px,calc(100% - 40px));margin:auto;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
-header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.mark{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#58e5ed,#6687ff);color:#07152b;font-weight:950;font-size:23px;box-shadow:0 8px 30px #48d8e733}.brand b{display:block;font-size:18px;letter-spacing:-.5px}.brand small{display:block;color:#91a5c1;font-size:9px;letter-spacing:2px;margin-top:3px}.top-tag{font-size:11px;color:#c1d2eb;border:1px solid var(--line);padding:9px 13px;border-radius:99px;background:#ffffff08}
-main{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;padding:64px 0 76px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9feaf0;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.dot{height:7px;width:7px;border-radius:50%;background:#5ee7c1;box-shadow:0 0 0 5px #5ee7c11c;animation:pulse 1.8s infinite}
-h1{font-size:clamp(40px,5.4vw,66px);line-height:1.12;letter-spacing:-2.6px;margin:22px 0 20px;max-width:620px;text-wrap:balance}h1 span{display:block;margin-top:5px;background:linear-gradient(90deg,#6fe7ee,#8aa6ff 70%,#c5a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;line-height:1.8;color:#aebed4;max-width:590px;margin:0}.bn{font-size:15px;color:#d8e5f5;margin:17px 0 0;line-height:1.8}
-.status{margin-top:34px;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid #6fe7ee3d;background:linear-gradient(120deg,#5ee7f510,#8aa6ff0d);color:#dffcff;font-size:12px;font-weight:800;letter-spacing:1.3px}.status svg{width:17px;height:17px}
-.art{position:relative;min-height:410px;display:grid;place-items:center}.halo{position:absolute;width:min(390px,90%);aspect-ratio:1;border-radius:50%;border:1px solid #8caeff24;box-shadow:0 0 90px #407be51a,inset 0 0 80px #407be512}.halo:before,.halo:after{content:"";position:absolute;border:1px solid #8caeff20;border-radius:50%;inset:28px}.halo:after{inset:60px}
-.core{position:relative;width:210px;height:210px;border-radius:42px;transform:rotate(-12deg);background:linear-gradient(145deg,#1b3b65,#102846 60%,#0b203a);border:1px solid #a8d8ff35;box-shadow:0 35px 90px #0008,0 0 60px #55dfe51b,inset 0 1px #ffffff2a;display:grid;place-items:center;animation:float 5s ease-in-out infinite}.core:before{content:"";position:absolute;inset:12px;border:1px solid #9edaff1c;border-radius:32px}.core span{font-size:104px;font-weight:950;letter-spacing:-10px;transform:rotate(12deg);background:linear-gradient(140deg,#6be8ee,#7895ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 15px 35px #50dce522}
-.orbit{position:absolute;width:12px;height:12px;border-radius:50%;background:#6fe7ee;box-shadow:0 0 24px #6fe7ee}.o1{top:15%;left:23%}.o2{right:12%;top:37%;width:8px;height:8px;background:#9d9aff}.o3{bottom:15%;left:28%;width:7px;height:7px;background:#8daaff}
-.info{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}.info article{border:1px solid var(--line);border-radius:16px;padding:19px 20px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);backdrop-filter:blur(8px)}.info b{display:block;font-size:13px;margin-bottom:7px}.info p{margin:0;color:#91a5c1;font-size:12px;line-height:1.6}.mini{color:#6fe7ee;font-size:11px;letter-spacing:1.4px;font-weight:800;margin-bottom:11px}
-footer{padding:22px 0 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#778ba8;font-size:11px}footer b{color:#b9cce5;font-weight:700}
-/* Premium motion layer */
-/* Animated developer contact panel */
-.developer-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:17px;margin:20px 0 0;padding:17px 20px;border:1px solid rgba(111,231,238,.28);border-radius:19px;background:linear-gradient(112deg,rgba(24,57,87,.82),rgba(19,39,68,.72) 58%,rgba(35,47,83,.72));box-shadow:0 14px 38px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.08);animation:developer-enter .85s .12s both}
-.developer-card:before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(110deg,transparent 15%,rgba(94,231,245,.12) 48%,transparent 78%);transform:translateX(-110%);animation:developer-sheen 6s ease-in-out infinite}
-.developer-orbit{position:absolute;z-index:-1;width:170px;height:170px;border:1px solid rgba(94,231,245,.12);border-radius:50%;right:19%;top:-125px;box-shadow:0 0 0 18px rgba(94,231,245,.025),0 0 0 38px rgba(138,166,255,.025);animation:developer-orbit 12s linear infinite}
-.developer-avatar{flex:0 0 53px;width:53px;height:53px;display:block;object-fit:cover;border-radius:16px;border:2px solid rgba(111,231,238,.55);box-shadow:0 7px 25px rgba(94,231,245,.2);animation:developer-float 4s ease-in-out infinite}
-.developer-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
-.developer-kicker{display:flex;align-items:center;gap:7px;color:#80e5eb;font-size:9px;font-weight:850;letter-spacing:1.8px}
-.developer-live{width:6px;height:6px;border-radius:50%;background:#5ee7c1;box-shadow:0 0 0 4px rgba(94,231,193,.1);animation:pulse 1.8s infinite}
-.developer-copy strong{font-size:16px;letter-spacing:-.2px;color:#f0f6ff}
-.developer-subtitle{font-size:11px;color:#aebed4}
-.developer-email{width:max-content;max-width:100%;font-size:11px;color:#80dce8;text-decoration:none;overflow-wrap:anywhere}
-.developer-email:hover{text-decoration:underline}
-.developer-cta{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid rgba(111,231,238,.3);border-radius:11px;background:rgba(94,231,245,.09);color:#e6fbff;text-decoration:none;font-size:11px;font-weight:800;transition:transform .25s ease,background .25s ease,border-color .25s ease}
-.developer-cta:hover{transform:translateY(-2px);background:rgba(94,231,245,.17);border-color:rgba(111,231,238,.6)}
-.developer-cta span{font-size:15px}
-@keyframes developer-enter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes developer-sheen{0%,55%{transform:translateX(-110%)}78%,100%{transform:translateX(110%)}}
-@keyframes developer-orbit{to{transform:rotate(360deg)}}
-@keyframes developer-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-body[data-theme="light"] .developer-card{background:linear-gradient(112deg,rgba(255,255,255,.86),rgba(233,240,242,.9) 58%,rgba(235,237,246,.9));border-color:rgba(80,132,145,.2);box-shadow:0 12px 30px rgba(41,58,80,.07),inset 0 1px #fff}
-body[data-theme="light"] .developer-copy strong{color:#29394e}
-body[data-theme="light"] .developer-subtitle{color:#65748a}
-body[data-theme="light"] .developer-email{color:#477e86}
-body[data-theme="light"] .developer-cta{color:#365d68;background:rgba(111,166,175,.1);border-color:rgba(80,132,145,.24)}
-@media(max-width:600px){.developer-card{gap:12px;padding:14px;flex-wrap:wrap}.developer-avatar{width:46px;height:46px;flex-basis:46px;border-radius:14px}.developer-copy{flex:1}.developer-copy strong{font-size:14px}.developer-subtitle,.developer-email{font-size:10px}.developer-cta{margin-left:58px;padding:9px 12px}}
-@media(prefers-reduced-motion:reduce){.developer-card,.developer-avatar,.developer-orbit,.developer-card:before{animation:none!important}.developer-cta{transition:none}}
-
-.eyebrow,.lead,.bn,.status{animation:rise-in .85s both}
-.eyebrow{animation-delay:.08s}.lead{animation-delay:.2s}.bn{animation-delay:.3s}.status{animation-delay:.42s}
-h1{animation:headline-in .95s cubic-bezier(.2,.75,.25,1) both}
-h1 span{background-size:200% 100%;animation:gradient-flow 5s ease-in-out infinite}
-.art{perspective:900px}
-.halo{animation:halo-breathe 5s ease-in-out infinite}
-.halo:before{animation:ring-spin 18s linear infinite}
-.halo:after{animation:ring-spin 12s linear infinite reverse}
-.halo:before{border-top-color:#6fe7ee88;border-right-color:#8aa6ff55}
-.halo:after{border-bottom-color:#6fe7ee66;border-left-color:#9d9aff55}
-.core{animation:float 5s ease-in-out infinite,core-glow 4s ease-in-out infinite;transform-style:preserve-3d}
-.core:after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,#ffffff22 48%,transparent 68%);transform:translateX(-130%);animation:core-sheen 5s ease-in-out infinite;pointer-events:none}
-.core span{animation:letter-glow 3.5s ease-in-out infinite}
-.orbit{animation:orbit-twinkle 2.8s ease-in-out infinite}
-.o1{animation-delay:.1s}.o2{animation-delay:.8s}.o3{animation-delay:1.5s}
-.info article{animation:card-rise .8s both;transition:transform .35s ease,border-color .35s ease,background .35s ease}
-.info article:nth-child(1){animation-delay:.18s}.info article:nth-child(2){animation-delay:.32s}.info article:nth-child(3){animation-delay:.46s}
-.info article:hover{transform:translateY(-6px);border-color:#6fe7ee66;background:linear-gradient(145deg,#5ee7f516,#ffffff08)}
-@keyframes float{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-13px)}}
-@keyframes pulse{50%{box-shadow:0 0 0 9px #5ee7c108;opacity:.7}}
-@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes headline-in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes gradient-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes halo-breathe{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
-@keyframes ring-spin{to{transform:rotate(360deg)}}
-@keyframes core-glow{0%,100%{box-shadow:0 35px 90px #0008,0 0 45px #55dfe51b,inset 0 1px #ffffff2a}50%{box-shadow:0 35px 90px #0008,0 0 78px #55dfe536,inset 0 1px #ffffff35}}
-@keyframes core-sheen{0%,55%{transform:translateX(-130%)}78%,100%{transform:translateX(130%)}}
-@keyframes letter-glow{0%,100%{filter:drop-shadow(0 0 8px #5ee7f522)}50%{filter:drop-shadow(0 0 20px #7f9cff88)}}
-@keyframes orbit-twinkle{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.35);opacity:1}}
-@keyframes card-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.shell{width:min(100% - 32px,560px)}header{height:72px}.top-tag{font-size:9px;padding:8px 10px}main{grid-template-columns:1fr;gap:8px;padding:56px 0 42px}h1{font-size:clamp(38px,10vw,52px);letter-spacing:-1.8px;line-height:1.12;margin-top:20px}.lead{font-size:15px}.art{min-height:290px;grid-row:2}.halo{width:270px}.core{width:150px;height:150px;border-radius:32px}.core span{font-size:78px}.info{grid-template-columns:1fr;margin-top:0}.info article{padding:16px 18px}footer{flex-direction:column;gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
-
-/* Quick light / dark theme switch */
-.header-actions{display:flex;align-items:center;gap:10px}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:99px;background:#ffffff0b;color:var(--ink);font:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.theme-toggle:hover{transform:translateY(-1px);border-color:#6fe7ee88;background:#6fe7ee18}
-.theme-icon{font-size:15px;line-height:1}
-body[data-theme="light"]{
- color-scheme:light;
- --ink:#263449;
- --muted:#65748a;
- --line:rgba(61,78,101,.13);
- background:radial-gradient(ellipse at 12% 8%,rgba(194,211,230,.28),transparent 42%),radial-gradient(ellipse at 88% 82%,rgba(202,220,220,.2),transparent 38%),#f2f3f1;
- color:var(--ink)
-}
-body[data-theme="light"]:before{opacity:.2;background-image:linear-gradient(rgba(65,83,105,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(65,83,105,.035) 1px,transparent 1px)}
-body[data-theme="light"] .brand,
-body[data-theme="light"] .brand b,
-body[data-theme="light"] h1,
-body[data-theme="light"] .info b,
-body[data-theme="light"] footer b{color:#263449}
-body[data-theme="light"] .brand small{color:#718096}
-body[data-theme="light"] .top-tag{color:#5b6b80;background:rgba(255,255,255,.62)}
-body[data-theme="light"] .theme-toggle{background:rgba(255,255,255,.78);color:#35465d;box-shadow:0 4px 18px rgba(41,58,80,.06)}
-body[data-theme="light"] .eyebrow{color:#477887}
-body[data-theme="light"] h1 span{background:linear-gradient(90deg,#477e86,#657fa5 70%,#827b9e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-body[data-theme="light"] .lead{color:#536176}
-body[data-theme="light"] .bn{color:#59677a}
-body[data-theme="light"] .status{color:#426d78;background:linear-gradient(120deg,rgba(111,166,175,.1),rgba(137,151,185,.08));border-color:rgba(80,132,145,.22)}
-body[data-theme="light"] .halo{border-color:rgba(89,119,151,.16);box-shadow:0 0 90px rgba(64,123,229,.07),inset 0 0 80px rgba(64,123,229,.05)}
-body[data-theme="light"] .core{background:linear-gradient(145deg,#e2e9ed,#d4dfe5 60%,#cbd8df);border-color:rgba(92,120,143,.28);box-shadow:0 25px 60px rgba(41,58,80,.12),0 0 50px rgba(85,150,165,.08),inset 0 1px #fff}
-body[data-theme="light"] .core:before{border-color:rgba(71,121,173,.2)}
-body[data-theme="light"] .core span{background:linear-gradient(140deg,#385c70,#536b8c 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
-body[data-theme="light"] .info article{background:rgba(255,255,255,.68);border-color:rgba(61,78,101,.12);box-shadow:0 10px 28px rgba(41,58,80,.045)}
-body[data-theme="light"] .info article:hover{background:rgba(255,255,255,.88);border-color:rgba(91,139,151,.3)}
-body[data-theme="light"] .info p{color:#687589}
-body[data-theme="light"] .mini{color:#527b83}
-body[data-theme="light"] footer{color:#778397}
-body[data-theme="light"] footer b{color:#46566b}
-
-@media(max-width:760px){.header-actions{gap:7px}.top-tag{display:none}.theme-toggle{min-height:36px;padding:0 11px}.theme-label{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+.developer-contact{position:relative;isolation:isolate;overflow:hidden;max-width:1172px;margin:20px auto 0;padding:17px 20px;display:flex;align-items:center;gap:16px;border:1px solid #315777;border-radius:18px;background:linear-gradient(112deg,#142b46,#10243b 62%,#1a2d4b);box-shadow:0 12px 32px #0003}
+.developer-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 15%,#4dd7e81c 48%,transparent 78%);transform:translateX(-110%);animation:dev-sheen 6s ease-in-out infinite}
+.developer-contact:after{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:18%;top:-118px;border:1px solid #4dd7e822;border-radius:50%;box-shadow:0 0 0 18px #4dd7e808,0 0 0 38px #8aa6ff08;animation:dev-orbit 14s linear infinite}
+.developer-avatar{flex:0 0 52px;width:52px;height:52px;display:block;object-fit:cover;border-radius:15px;border:2px solid #4dd7e877;box-shadow:0 7px 24px #4dd7e833;animation:dev-float 4s ease-in-out infinite}
+.developer-details{min-width:0;display:flex;flex-direction:column;gap:3px}
+.developer-label{font-size:9px;font-weight:850;letter-spacing:1.8px;color:#78e4ed}
+.developer-name{font-size:16px;font-weight:800;color:#f0f7ff}
+.developer-note{font-size:11px;color:#b3c5da}
+.developer-mail{font-size:11px;color:#75dce8;text-decoration:none;overflow-wrap:anywhere}
+.developer-mail:hover{text-decoration:underline}
+.developer-contact-btn{margin-left:auto;flex-shrink:0;padding:10px 14px;border:1px solid #4dd7e855;border-radius:10px;background:#4dd7e814;color:#e4fbff;text-decoration:none;font-size:11px;font-weight:800;transition:transform .2s,background .2s}
+.developer-contact-btn:hover{transform:translateY(-2px);background:#4dd7e829}
+@keyframes dev-sheen{0%,55%{transform:translateX(-110%)}78%,100%{transform:translateX(110%)}}
+@keyframes dev-orbit{to{transform:rotate(360deg)}}
+@keyframes dev-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:600px){.developer-contact{margin:14px 14px 0;padding:14px;gap:11px;flex-wrap:wrap}.developer-avatar{flex-basis:45px;height:45px}.developer-details{flex:1}.developer-name{font-size:14px}.developer-note,.developer-mail{font-size:10px}.developer-contact-btn{margin-left:56px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.developer-contact:before,.developer-contact:after,.developer-avatar{animation:none!important}.developer-contact-btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header>
-<a class="brand" href="#" aria-label="Singer Info"><span class="mark">S</span><span><b>Singer Info</b><small>PRODUCT &amp; SERVICE PORTAL</small></span></a>
-<div class="header-actions"><span class="top-tag">A BETTER EXPERIENCE IS ON THE WAY</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button></div>
+<header class="top">
+<a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>Singer <em>Info</em></b><small>PRODUCT & SERVICE PORTAL</small></span></a>
+<nav id="nav">
+<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button>
+</nav><button class="menu" id="menu" aria-label="Open menu">☰</button>
 </header>
-<aside class="developer-card" aria-label="Developer contact">
-  <div class="developer-orbit" aria-hidden="true"></div>
-  <img class="developer-avatar" src="https://avatars.githubusercontent.com/u/186193147?v=4" alt="Mahfuzur Rahman GitHub profile picture" referrerpolicy="no-referrer">
-  <div class="developer-copy">
-    <span class="developer-kicker"><span class="developer-live"></span> DEVELOPER</span>
-    <strong>Mahfuzur Rahman</strong>
-    <span class="developer-subtitle">Have a question or suggestion? Let’s connect.</span>
-    <a class="developer-email" href="mailto:rahmahmahfuzur636@gmail.com">rahmahmahfuzur636@gmail.com</a>
-  </div>
-  <a class="developer-cta" href="mailto:rahmahmahfuzur636@gmail.com" aria-label="Contact Mahfuzur Rahman by email">Contact Developer <span aria-hidden="true">↗</span></a>
+<aside class="developer-contact" aria-label="Developer contact">
+ <img class="developer-avatar" src="https://avatars.githubusercontent.com/u/186193147?v=4" alt="Mahfuzur Rahman GitHub profile picture" referrerpolicy="no-referrer">
+ <div class="developer-details">
+  <span class="developer-label">DEVELOPER · CONTACT</span>
+  <strong class="developer-name">Mahfuzur Rahman</strong>
+  <span class="developer-note">Have a question or suggestion? Let’s connect.</span>
+  <a class="developer-mail" href="mailto:rahmahmahfuzur636@gmail.com">rahmahmahfuzur636@gmail.com</a>
+ </div>
+ <a class="developer-contact-btn" href="mailto:rahmahmahfuzur636@gmail.com">Contact Developer ↗</a>
 </aside>
 <main>
-<section>
-<div class="eyebrow"><i class="dot"></i> We’re building something better</div>
-<h1>Something better<br><span>is in the making.</span></h1>
-<p class="lead">Singer Info is getting a major upgrade. We’re working behind the scenes to make product, warranty and service information clearer, faster and easier to use.</p>
-<p class="bn">ওয়েবসাইটটি আরও সুন্দর, দ্রুত ও নির্ভুলভাবে সাজানোর কাজ চলছে। সম্পূর্ণ প্রস্তুত হলেই আবার সবার জন্য উন্মুক্ত করা হবে।</p>
-<div class="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg> UNDER DEVELOPMENT</div>
+<div id="loadError" class="load-error"></div>
+<section id="home" class="welcome">
+<div class="hero">
+<div class="eyebrow">SINGER INFORMATION WORKSPACE</div>
+<h1>Welcome to <span>Singer Info</span></h1>
+<p>Find product models, check warranty coverage, explore service information and quickly copy DQM messages — all in one simple workspace.</p>
+<div class="searchwrap"><input id="globalSearch" placeholder="Search model, SKU, material or marketing code..." autocomplete="off"><button id="searchBtn">Search ↗</button><div id="suggestions" class="suggestions hidden"></div></div>
+<div class="hero-foot">Fast search · Clear information · Easy warranty checking</div>
+</div>
+<div class="section-title"><div><small>YOUR WORKSPACE</small><h2>Quick access</h2></div><span>Choose a section to get started</span></div>
+<div class="tiles">
+<button class="tile tblue" data-nav="models"><i>⌕</i><b>Model Finder</b><small>Search model, SKU & product</small><strong id="modelCount">Loading…</strong></button>
+<button class="tile tviolet" data-nav="warranty"><i>◷</i><b>Warranty Finder</b><small>Check product warranty & expiry</small><strong id="warrantyCount">Loading…</strong></button>
+<button class="tile tgreen" data-nav="centers"><i>⌖</i><b>Service Centers</b><small>Find service locations</small><strong id="centerCount">Loading…</strong></button>
+<button class="tile tnavy" data-nav="all"><i>✦</i><b>All Information</b><small>Search across available sections</small><strong>Explore database</strong></button>
+<button class="tile tdqm" data-nav="dqm"><i>✉</i><b>DQM Messages</b><small>Search Bangla & English messages</small><strong id="dqmCountTile">Loading…</strong></button>
+</div>
+<div class="section-title maintenance-access-title"><div><small>NEW INFORMATION SECTIONS</small><h2>Shop & Service Information</h2></div><span>New dedicated dashboard shortcuts</span></div>
+<div id="maintenanceQuickAccess" class="tiles maintenance-tiles">
+<button class="tile tgreen" data-nav="service-charge"><i>৳</i><b>Service Charge</b><small>View service charge information</small><strong>Under Development</strong></button>
+<button class="tile tviolet" data-nav="shop-address"><i>⌖</i><b>Shop Address</b><small>View shop location information</small><strong>Under Development</strong></button>
+<button class="tile tblue" data-nav="shop-codes"><i>⌗</i><b>Shop Codes</b><small>View shop code information</small><strong>Under Development</strong></button>
+</div>
 </section>
-<div class="art" aria-hidden="true"><div class="halo"></div><div class="core"><span>S</span></div><i class="orbit o1"></i><i class="orbit o2"></i><i class="orbit o3"></i></div>
-<section class="info">
-<article><div class="mini">01 / IMPROVING</div><b>Product &amp; Model Finder</b><p>Making product information easier to find and understand.</p></article>
-<article><div class="mini">02 / UPDATING</div><b>Warranty Information</b><p>Organising warranty details for clearer, more reliable results.</p></article>
-<article><div class="mini">03 / EXPANDING</div><b>Service &amp; Support</b><p>Preparing more useful service information and tools.</p></article>
+<section id="workspace" class="hidden">
+<div class="crumb"><span>SINGER INFO</span> / <b id="sectionName">Model Finder</b></div>
+<div class="section-title"><div><small>SEARCH WORKSPACE</small><h2 id="sectionTitle">Model Finder</h2></div><button class="back" id="back">← Dashboard</button></div>
+<div class="toolbar"><div class="fieldsearch"><span>⌕</span><input id="sectionSearch" placeholder="Start typing to search..."><button id="clear" aria-label="Clear search">×</button></div><span id="count" class="count"></span></div>
+<div id="filters" class="filters"></div><div id="modelPanel" class="modelpanel hidden"></div><div id="results" class="results"></div><div id="pagination"></div>
+</section>
+<section id="maintenanceWorkspace" class="hidden">
+ <div class="crumb"><span>SINGER INFO</span> / <b id="maintenanceSectionName">Information Update</b></div>
+ <div class="maintenance-card">
+  <div class="maintenance-icon" aria-hidden="true">⚙</div>
+  <div class="maintenance-eyebrow">INFORMATION UPDATE IN PROGRESS</div>
+  <h2>এই পেজে বর্তমানে কাজ চলছে</h2>
+  <p>আমরা তথ্যগুলো যাচাই ও আপডেট করার কাজ করছি।</p>
+  <div class="maintenance-divider"></div>
+  <h3>শীঘ্রই ফিরে আসছে আরও সম্পূর্ণ তথ্য!</h3>
+  <p>আপডেট সম্পন্ন হলে আপনি এই পেজে নির্ভুল, সম্পূর্ণ ও হালনাগাদ তথ্য দেখতে পাবেন।</p>
+  <span class="maintenance-status">UNDER DEVELOPMENT</span>
+  <button class="back maintenance-back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button>
+ </div>
+</section>
+<section id="dqmWorkspace" class="hidden">
+<div class="crumb"><span>SINGER INFO</span> / <b>DQM Messages</b></div>
+<div class="section-title"><div><small>MESSAGE WORKSPACE</small><h2>DQM Message Finder</h2></div><button class="back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button></div>
+<p class="muted">Search the original DQM message text. You can type the beginning, a middle phrase or any matching word.</p>
+<div class="dqm-toolbar"><input id="dqmSearch" placeholder="Type first words or any part of a message..." autocomplete="off"><select id="dqmCategory"><option value="">All DQM sections</option><option>Message Template</option><option>Raw Deta</option><option>Wrap-up</option><option>AC</option></select><button id="dqmClear">Clear</button><span id="dqmCount" class="count">Loading…</span></div>
+<div id="dqmResults" class="results"></div><div id="dqmPagination"></div>
 </section>
 </main>
-<footer><span>© 2026 <b>Mahfuzur Rahman</b>. All rights reserved.</span><span>Designed &amp; developed by <b>TEAM-HUNTER</b></span></footer>
-</div>
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brandline">
+          <span class="footer-mark">S</span>
+          <span><b>Singer Info</b><small>PRODUCT &amp; SERVICE PORTAL</small></span>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <a class="footer-email" href="mailto:huntercrypto51@gmail.com"><span>✉</span> huntercrypto51@gmail.com</a>
+        <div class="footer-admin"><span>♙</span><b>Admin Login</b><small>Coming soon</small></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mahfuzur Rahman. All Rights Reserved.</span>
+      <span>Designed &amp; Developed by <b>TEAM-HUNTER</b></span>
+    </div>
+  </div>
+</footer>
 
-<script>
-(() => {
-  const button = document.getElementById('themeToggle');
-  if (!button) return;
-  const icon = button.querySelector('.theme-icon');
-  const label = button.querySelector('.theme-label');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const saved = (() => { try { return localStorage.getItem('singer-info-theme'); } catch (_) { return null; } })();
-  const initial = saved === 'light' ? 'light' : 'dark';
-  function applyTheme(theme) {
-    document.body.dataset.theme = theme;
-    const isLight = theme === 'light';
-    icon.textContent = isLight ? '☾' : '☀';
-    label.textContent = isLight ? 'Dark mode' : 'Light mode';
-    button.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    button.setAttribute('aria-pressed', String(isLight));
-    if (meta) meta.setAttribute('content', isLight ? '#f3f7fd' : '#07152b');
-  }
-  applyTheme(initial);
-  button.addEventListener('click', () => {
-    const next = document.body.dataset.theme === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    try { localStorage.setItem('singer-info-theme', next); } catch (_) {}
-  });
-})();
-</script>
-</body>
-</html>
+<div id="adminModal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="admin-dialog">
+  <div class="admin-head"><div><small>SINGER INFO SECURE ACCESS</small><h2 id="adminTitle">Admin Login</h2></div><button id="adminClose" type="button" aria-label="Close">×</button></div>
+  <div id="adminLogin" class="admin-login"><label>Email address<input id="adminEmail" type="email" name="manual-admin-email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter your Gmail address"></label><label>Password<input id="adminPassword" type="password" name="manual-admin-password" autocomplete="new-password" placeholder="Enter your password"></label><button id="adminSignIn" type="button">Sign in securely</button><p id="adminMessage" role="status"></p></div>
+  <div id="adminPanel" class="hidden">
+   <div class="admin-toolbar"><div class="admin-account-wrap"><button id="adminAccountToggle" type="button" class="admin-account"><span class="admin-online-dot"></span><span id="adminWelcome">Logged in as Administrator</span><span>▾</span></button><div id="adminAccountMenu" class="admin-account-menu hidden"><button id="adminProfileOpen" type="button">Edit profile / password</button><button id="adminSignOut" type="button">Sign out</button></div></div></div>
+   <div class="admin-controls"><select id="adminType"><option value="model">Models</option><option value="warranty">Warranty</option><option value="sheet_row">Other database rows</option><option value="dqm">DQM messages</option></select><input id="adminSearch" placeholder="Search records..."><button id="adminAdd" type="button">+ Add record</button><button id="adminExport" type="button" class="admin-secondary">Export CSV</button><label class="admin-import">Import CSV<input id="adminImport" type="file" accept=".csv,text/csv"></label></div>
+   <p class="admin-hint">Select a record and use the easy form editor. Changes are saved to the live database.</p><div id="adminEditModal" class="admin-submodal hidden"><div class="admin-subdialog"><div class="admin-subhead"><div><small>RECORD EDITOR</small><h3 id="adminEditTitle">Edit record</h3></div><button type="button" id="adminEditClose" aria-label="Close">×</button></div><form id="adminEditForm"><div id="adminEditFields" class="admin-edit-fields"></div><div class="admin-form-actions"><button type="button" class="admin-secondary" id="adminEditCancel">Cancel</button><button type="submit">Save changes</button></div><p id="adminEditMessage" role="status"></p></form></div></div><div id="adminProfileModal" class="admin-submodal hidden"><div class="admin-subdialog admin-profile-dialog"><div class="admin-subhead"><div><small>ACCOUNT SETTINGS</small><h3>Edit profile</h3></div><button type="button" id="adminProfileClose" aria-label="Close">×</button></div><form id="adminProfileForm"><label>Display name<input id="adminDisplayName" type="text" placeholder="Admin"></label><label>New password <small>(optional)</small><input id="adminNewPassword" type="password" minlength="8" placeholder="Leave blank to keep current password"></label><div class="admin-form-actions"><button type="button" class="admin-secondary" id="adminProfileCancel">Cancel</button><button type="submit">Save profile</button></div><p id="adminProfileMessage" role="status"></p></form></div></div>
+   <div id="adminRecords" class="admin-records">Loading records…</div><div class="admin-pagination"><button id="adminPrev" class="admin-secondary">Previous</button><span id="adminPage"></span><button id="adminNext" class="admin-secondary">Next</button></div>
+  </div>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/app.js?v=20261218-20"></script>
+</body></html>
