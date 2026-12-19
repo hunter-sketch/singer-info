@@ -1,0 +1,72 @@
+"use strict";
+(()=>{
+const sheets=[
+[1,"Keyword for model SKU","Product Search Reference","SKU, marketing code, search keyword and product name lookup.",["SKU","MarketingCode","Search Key Word","Product Name"]],
+[2,"Keyword for model SKU List","Product Search Reference","Material, marketing code and material description lookup.",["Material","Marketing Code","Material description"]],
+[3,"Model sequence","Technical Support","Visual reference for model sequence and serial number guidance.",["Visual reference image"]],
+[4,"Greetings","Customer Communication","Customer opening, holding and service conversation scripts.",["INDEX","Inbound Greetings"]],
+[5,"Service Center Search Box","Service Center","Police station, district, service center and zone lookup.",["POLICE STATION","DISTRICT","Service Center Name","Zonal Name","Search BOX"]],
+[6,"Service map","Service Center","Shop code, address, police station, district and zone mapping.",["SHOP CODE","SHOP ADDRESS","POLICE STATION","DISTRICT","Service Center Name","Zonal Name"]],
+[7,"About Singer","About & General","Company background and visual reference information.",["Visual reference images"]],
+[8,"Service Charges","Service Charges","Management Approved New Service Rate-2025 source reference. Confirm validity before treating as current.",["INDEX","Management Approved New Service Rate-2025"]],
+[9,"Refrigerator & Freezer","Product Knowledge","Refrigerator and freezer FAQs and troubleshooting.",["INDEX","Category","Customer Question","Answer"]],
+[10,"Air Conditioner","Product Knowledge","Air conditioner visual product information.",["Visual reference images"]],
+[11,"AC Cleaning Charges","Service Charges","AC service calling script and cleaning-charge reference.",["AC service calling script","Campaign and cleaning reference fields"]],
+[12,"AC Remote Function","Technical Support","Air conditioner remote button functions and visual guidance.",["Visual reference images"]],
+[13,"AC - Frequently Asked Questions","Technical Support","Air conditioner FAQ visual reference.",["Visual reference images"]],
+[14,"Washing Machine","Product Knowledge","Washing machine FAQs and troubleshooting.",["INDEX","Category","Customer Question","Answer"]],
+[15,"Dishwasher","Product Knowledge","Dishwasher keywords, questions and answers.",["INDEX","KW","Question / Revised vers","Answer"]],
+[16,"Water Heater","Product Knowledge","Water heater visual reference information.",["Visual reference images"]],
+[17,"Oven","Product Knowledge","Oven product FAQs and troubleshooting.",["INDEX","Product","Category","Customer QUESTION","ANSWER"]],
+[18,"Application Types","Technical Support","Application type, issue type and translation reference.",["INDEX","ID","Application Types","Issue Type","Application Type - Translation"]],
+[19,"Service Center","Service Center","Own and authorised service center directory.",["INDEX","SERVICE Center List","Service center names and address/contact fields"]],
+[20,"17 service center list","Service Center","Service center addresses, contacts and weekly hours.",["INDEX","Service Center Code","Service Center Name","Address line 1","Locality","Administrative area","Primary phone","Secondary phone","Email","Weekly hours"]],
+[21,"FLS","Technical Support","First Line Support instructions and troubleshooting.",["INDEX","First Line Support (FLS) Instructions","Product troubleshooting fields"]],
+[22,"Service Center Map","Service Center","Separate original service map sheet, retained independently.",["INDEX","SHOP CODE","SHOP ADDRESS","POLICE STATION","DISTRICT","Service Center Name","Zonal Name"]],
+[23,"Service Center - POC Tags","Service Center","Regional point-of-contact names and responsibilities.",["Region Code","Region","Name","Contact Number","Remarks"]]
+].map(x=>({no:x[0],name:x[1],group:x[2],desc:x[3],columns:x[4]}));
+const groups=[
+["Product Knowledge","Product FAQs, usage information and troubleshooting.",[9,10,14,15,16,17]],
+["Technical Support","Model reference, AC remote help, application types and FLS.",[3,12,13,18,21]],
+["Service Center","Service center directory, area mapping and POC contacts.",[5,6,19,20,22,23]],
+["Service Charges","Service rates and AC cleaning charge references.",[8,11]],
+["Customer Communication","Customer greetings and conversation scripts.",[4]],
+["Product Search Reference","SKU, material and marketing-code keyword references.",[1,2]],
+["About & General","General SINGER background and company information.",[7]]
+];
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let selected=null,search="";
+function renderNav(){
+ const matches=sheets.filter(s=>!search||(s.name+" "+s.group+" "+s.desc+" "+s.columns.join(" ")).toLowerCase().includes(search));
+ $("kbNavigation").innerHTML=search?'<div class="kb-search-results">'+matches.map(s=>sheetButton(s)).join("")+'</div>':groups.map(g=>{
+ const list=g[2].map(n=>sheets.find(s=>s.no===n)).filter(Boolean);
+ return '<section class="kb-group"><button class="kb-group-title" type="button"><span>▦</span>'+esc(g[0])+'<span class="kb-chevron">⌄</span></button><div class="kb-group-items">'+list.map(sheetButton).join("")+'</div></section>';
+ }).join("");
+ document.querySelectorAll("#kbNavigation .kb-group-title").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("collapsed"));
+ document.querySelectorAll("#kbNavigation [data-kb-sheet]").forEach(b=>b.onclick=()=>openSheet(+b.dataset.kbSheet));
+}
+function sheetButton(s){return '<button class="kb-sheet-link '+(selected===s.no?"active":"")+'" type="button" data-kb-sheet="'+s.no+'"><span>'+String(s.no).padStart(2,"0")+'</span><span>'+esc(s.name)+'</span></button>'}
+async function openSheet(no){
+ selected=no;const s=sheets.find(x=>x.no===no);if(!s)return;renderNav();
+ $("kbWelcome").classList.add("hidden");$("kbSheetView").classList.remove("hidden");
+ $("kbSerial").textContent=String(s.no).padStart(2,"0");$("kbGroup").textContent=s.group;$("kbSheetTitle").textContent=s.name;$("kbSheetDesc").textContent=s.desc;
+ $("kbColumns").innerHTML=s.columns.map(c=>'<span>'+esc(c)+'</span>').join("");
+ $("kbRows").innerHTML='<div class="kb-empty">Loading source records…</div>';$("kbRecordCount").textContent="Loading…";
+ const sb=window.__singerInfoSupabase;
+ if(!sb){$("kbRows").innerHTML='<div class="kb-empty">The source database is not available right now. Please reload and try again.</div>';$("kbRecordCount").textContent="Unavailable";return}
+ try{
+  const {data,error}=await sb.from("app_records").select("payload").eq("record_type","knowledge_row").filter("payload->>sheet","eq",s.name).order("id",{ascending:true}).limit(2000);
+  if(error)throw error;
+  const records=(data||[]).map(x=>x.payload?.row||x.payload?.values||[]);
+  $("kbRecordCount").textContent=records.length.toLocaleString()+" source rows";
+  if(!records.length){$("kbRows").innerHTML='<div class="kb-empty"><b>এই Sheet-এর সম্পূর্ণ তথ্য এখনো মূল ডাটাবেজে Import করা হয়নি।</b><br>এখানে শুধু verified Sheet metadata ও source column দেখানো হচ্ছে—কোনো placeholder-কে আসল তথ্য হিসেবে দেখানো হচ্ছে না।</div>';return}
+  const headers=s.columns.length? s.columns:records[0].map((_,i)=>"Column "+(i+1));
+  $("kbRows").innerHTML=records.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
+ }catch(e){$("kbRows").innerHTML='<div class="kb-empty">Source records could not be loaded: '+esc(e.message||e)+'</div>';$("kbRecordCount").textContent="Load error"}
+}
+window.renderKnowledgeBank=()=>{renderNav();if(selected)openSheet(selected)};
+$("kbSearch").addEventListener("input",e=>{search=e.target.value.trim().toLowerCase();renderNav()});
+$("kbSearchClear").onclick=()=>{$("kbSearch").value="";search="";renderNav();$("kbSearch").focus()};
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)&&!$("knowledgeWorkspace").classList.contains("hidden")){e.preventDefault();$("kbSearch").focus()}});
+renderNav();
+})();
