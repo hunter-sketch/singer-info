@@ -31,7 +31,7 @@
 <header class="top">
 <a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>Singer <em>Info</em></b><small>PRODUCT & SERVICE PORTAL</small></span></a>
 <nav id="nav">
-<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button><a class="nav" href="knowledge.html">Knowledge Hub ↗</a>
+<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button><button class="nav" data-nav="knowledge">Knowledge Bank</button>
 </nav><button class="menu" id="menu" aria-label="Open menu">☰</button>
 </header>
 <aside class="developer-contact" aria-label="Developer contact">
@@ -89,6 +89,18 @@
   <button class="back maintenance-back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button>
  </div>
 </section>
+<section id="knowledgeWorkspace" class="hidden">
+ <div class="crumb"><span>SINGER INFO</span> / <b>Knowledge Bank</b></div>
+ <div class="kb-heading"><div><small>WORKBOOK KNOWLEDGE INSIDE THE MAIN PORTAL</small><h2>Knowledge Bank</h2><p>Browse the original 23 Excel sheets in serial order, grouped by topic.</p></div><span class="kb-source-pill">SINGER Knowledge Bank</span></div>
+ <div class="kb-layout">
+  <aside class="kb-sidebar"><div class="kb-side-title">SHEET DIRECTORY <span>23</span></div><div id="kbNavigation"></div></aside>
+  <div class="kb-content">
+   <div class="kb-searchbar"><span>⌕</span><input id="kbSearch" type="search" placeholder="Search sheet name, topic or source field..."><button id="kbSearchClear" type="button">Clear</button></div>
+   <div id="kbWelcome" class="kb-welcome"><div class="kb-welcome-icon">▤</div><h3>All knowledge, inside Singer Info</h3><p>Choose a sheet from the left menu. Its original name and order are preserved. Model Finder and Warranty Finder remain separate.</p><div class="kb-welcome-stats"><span><b>23</b> Sheets</span><span><b>7</b> Groups</span><span><b>01–23</b> Source order</span></div></div>
+   <div id="kbSheetView" class="hidden"><div class="kb-sheet-heading"><span id="kbSerial"></span><div><small id="kbGroup"></small><h3 id="kbSheetTitle"></h3><p id="kbSheetDesc"></p></div></div><div class="kb-columns" id="kbColumns"></div><div class="kb-data-head"><div><small>ORIGINAL SOURCE CONTENT</small><h4>Sheet records</h4></div><span id="kbRecordCount">Loading…</span></div><div id="kbRows" class="kb-rows"></div></div>
+  </div>
+ </div>
+</section>
 <section id="dqmWorkspace" class="hidden">
 <div class="crumb"><span>SINGER INFO</span> / <b>DQM Messages</b></div>
 <div class="section-title"><div><small>MESSAGE WORKSPACE</small><h2>DQM Message Finder</h2></div><button class="back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button></div>
@@ -131,5 +143,6 @@
  </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/app.js?v=20261218-20"></script>
+<script src="assets/app.js?v=20261219-kb1"></script>
+<script src="assets/knowledge-sidebar.js?v=20261219-kb1"></script>
 </body></html>
