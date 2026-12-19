@@ -55,13 +55,20 @@ async function openSheet(no){
  const sb=window.__singerInfoSupabase;
  if(!sb){$("kbRows").innerHTML='<div class="kb-empty">The source database is not available right now. Please reload and try again.</div>';$("kbRecordCount").textContent="Unavailable";return}
  try{
-  const {data,error}=await sb.from("app_records").select("payload").eq("record_type","knowledge_row").filter("payload->>sheet","eq",s.name).order("id",{ascending:true}).limit(2000);
-  if(error)throw error;
-  const records=(data||[]).map(x=>x.payload?.row||x.payload?.values||[]);
+  const dataRows=[];let offset=0;
+  while(true){
+   const {data,error}=await sb.from("app_records").select("payload").eq("record_type","knowledge_row").filter("payload->>sheet","eq",s.name).order("id",{ascending:true}).range(offset,offset+999);
+   if(error)throw error;
+   const batch=data||[];dataRows.push(...batch);
+   if(batch.length<1000)break;
+   offset+=1000;
+  }
+  const records=dataRows.map(x=>x.payload?.row||x.payload?.values||[]);
   $("kbRecordCount").textContent=records.length.toLocaleString()+" source rows";
-  if(!records.length){$("kbRows").innerHTML='<div class="kb-empty"><b>এই Sheet-এর সম্পূর্ণ তথ্য এখনো মূল ডাটাবেজে Import করা হয়নি।</b><br>এখানে শুধু verified Sheet metadata ও source column দেখানো হচ্ছে—কোনো placeholder-কে আসল তথ্য হিসেবে দেখানো হচ্ছে না।</div>';return}
-  const headers=s.columns.length? s.columns:records[0].map((_,i)=>"Column "+(i+1));
-  $("kbRows").innerHTML=records.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
+  if(!records.length){$("kbRows").innerHTML='<div class="kb-empty"><b>এই Sheet-এর সম্পূর্ণ তথ্য এখনো মূল ডাটাবেজে Import করা হয়নি।</b><br>Admin Login → Knowledge Bank rows → Import CSV থেকে প্রস্তুত করা workbook CSV import করলে এখানে আসল row দেখা যাবে।<br>এখানে কোনো placeholder-কে আসল তথ্য হিসেবে দেখানো হচ্ছে না।</div>';return}
+  const headers=records[0]||s.columns;
+  const bodyRows=records.length>1?records.slice(1):records;
+  $("kbRows").innerHTML=bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
  }catch(e){$("kbRows").innerHTML='<div class="kb-empty">Source records could not be loaded: '+esc(e.message||e)+'</div>';$("kbRecordCount").textContent="Load error"}
 }
 window.renderKnowledgeBank=()=>{renderNav();if(selected)openSheet(selected)};
