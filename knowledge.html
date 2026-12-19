@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1730">
+<title>SINGER Knowledge Hub</title>
+<link rel="stylesheet" href="knowledge.css">
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="preview/"><span class="kh-mark">S</span><span><b>SINGER <em>Knowledge Hub</em></b><small>KNOWLEDGE &amp; SERVICE WORKSPACE</small></span></a>
+  <nav><a href="preview/">Main Portal</a><a class="active" href="knowledge.html">Knowledge Hub</a></nav>
+  <button id="mobileMenu" class="mobile-menu" aria-label="Toggle menu">☰</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">ONE PLACE · ALL KNOWLEDGE</div><h1>Find the right information.<br><span>Without the extra steps.</span></h1><p>Browse the SINGER Knowledge Bank by sheet, category or keyword.</p>
+      <div class="searchbox"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search sheet names, topics or keywords…" autocomplete="off"><button id="clearSearch" aria-label="Clear search">×</button></div>
+      <div class="hero-meta"><span>23 sheets</span><span>7 smart groups</span><span>Excel serial order preserved</span></div>
+    </div><div class="hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-card"><span>✦</span><b>Knowledge</b><small>Search · Learn · Assist</small></div></div>
+  </section>
+  <div class="toolbar"><div><small>EXPLORE KNOWLEDGE</small><h2>Browse by group</h2></div><div class="view-switch"><button id="groupView" class="selected">Groups</button><button id="allView">All Sheets</button></div></div>
+  <div id="groupGrid" class="group-grid"></div>
+  <section id="allSheets" class="all-sheets hidden"><div class="list-head"><div><small>ORIGINAL EXCEL ORDER</small><h2>All 23 Sheets</h2></div><span id="sheetCount">23 sheets</span></div><div id="sheetList" class="sheet-list"></div></section>
+  <section id="sheetPanel" class="sheet-panel hidden">
+    <button id="backToSheets" class="back-link">← Back to sheets</button>
+    <div class="sheet-heading"><span id="sheetSerial" class="serial-large">01</span><div><small id="sheetGroup"></small><h2 id="sheetTitle"></h2></div></div>
+    <div class="pending"><div class="pending-icon">▤</div><h3>Sheet content is being prepared</h3><p>The original Excel workbook needs to be attached to load this sheet’s complete text, tables and embedded images. The sheet order and menu are ready; no existing Model or Warranty records are being changed.</p><span>CONTENT IMPORT PENDING</span></div>
+  </section>
+  <footer><span>SINGER Knowledge Hub</span><span>Designed for quick access · Responsive · Lightweight</span></footer>
+</main>
+<script src="knowledge.js" defer></script>
+</body></html>
