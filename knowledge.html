@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09182d">
+<meta name="description" content="SINGER Knowledge Hub — browse product knowledge, service information and support references.">
+<title>SINGER Knowledge Hub</title>
+<link rel="stylesheet" href="knowledge.css?v=20261219-2">
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="preview/" aria-label="Back to SINGER Info portal"><span class="kh-mark">S</span><span><b>SINGER <em>Knowledge Hub</em></b><small>KNOWLEDGE &amp; SERVICE WORKSPACE</small></span></a>
+  <nav id="topNav"><a href="preview/">Main Portal <span>↗</span></a><a class="active" href="knowledge.html">Knowledge Hub</a></nav>
+  <button id="mobileMenu" class="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-glow"></div><div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR SINGER KNOWLEDGE SPACE</div>
+      <h1>Everything you need.<br><span>One clear place.</span></h1>
+      <p>Find product answers, service references and support information without jumping between sheets.</p>
+      <div class="searchbox"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="Search sheets, topics or column names…" autocomplete="off" aria-label="Search knowledge sheets"><button id="clearSearch" aria-label="Clear search">×</button><kbd> / </kbd></div>
+      <div class="hero-meta"><span>23 source sheets</span><span>7 knowledge groups</span><span>Original order retained</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="knowledge-tile"><span class="tile-spark">✦</span><b>Knowledge</b><small>Search · Explore · Support</small><div class="tile-bars"><i></i><i></i><i></i></div></div><span class="float-chip chip-a">23 Sheets</span><span class="float-chip chip-b">7 Groups</span></div>
+  </section>
+
+  <section class="stats" aria-label="Workbook overview">
+    <article class="stat-card"><span class="stat-icon cyan">▤</span><div><strong>23</strong><small>Available sheets</small></div></article>
+    <article class="stat-card"><span class="stat-icon violet">▦</span><div><strong>8,165</strong><small>Populated rows*</small></div></article>
+    <article class="stat-card"><span class="stat-icon amber">▧</span><div><strong>20</strong><small>Embedded images</small></div></article>
+    <article class="stat-card"><span class="stat-icon green">⌕</span><div><strong>7</strong><small>Smart categories</small></div></article>
+  </section>
+  <p class="data-note">*Workbook inspection count includes heading rows and source entries. INDEX is excluded. Source content is being prepared for the searchable sheet viewer.</p>
+
+  <div class="toolbar"><div><div class="section-kicker">EXPLORE THE KNOWLEDGE BANK</div><h2>Browse by category</h2><p>Choose a group or open the complete sheet directory.</p></div><div class="view-switch" role="group" aria-label="Choose view"><button id="groupView" class="selected" aria-pressed="true">Groups</button><button id="allView" aria-pressed="false">All Sheets <span>23</span></button></div></div>
+  <div id="activeFilters" class="active-filters hidden"></div>
+  <div id="groupGrid" class="group-grid"></div>
+  <section id="allSheets" class="all-sheets hidden"><div class="list-head"><div><div class="section-kicker">ORIGINAL EXCEL SERIAL ORDER</div><h2 id="listTitle">All 23 Sheets</h2></div><span id="sheetCount">23 sheets</span></div><div id="sheetList" class="sheet-list"></div></section>
+
+  <section id="sheetPanel" class="sheet-panel hidden">
+    <button id="backToSheets" class="back-link">← Back to knowledge sheets</button>
+    <div class="detail-hero"><div class="detail-number" id="sheetSerial">01</div><div class="detail-title"><div class="section-kicker" id="sheetGroup"></div><h2 id="sheetTitle"></h2><p id="sheetDescription"></p></div><span class="detail-symbol" id="sheetIcon">▤</span></div>
+    <div class="detail-grid">
+      <article class="detail-main"><div class="panel-head"><div><div class="section-kicker">SOURCE SHEET OVERVIEW</div><h3>What’s inside</h3></div><span class="source-tag">EXCEL SOURCE</span></div><p id="sheetSummary" class="detail-summary"></p><div class="column-label">SOURCE COLUMNS &amp; FIELDS</div><div id="sheetColumns" class="column-list"></div><div id="sheetContentNotice" class="content-notice"></div></article>
+      <aside class="detail-side"><div class="side-label">SHEET DETAILS</div><div class="detail-metric"><strong id="sheetRows">—</strong><span>Non-empty source rows</span></div><div class="detail-metric"><strong id="sheetImages">—</strong><span>Embedded images</span></div><div class="detail-metric"><strong id="sheetSerialSide">—</strong><span>Original sheet number</span></div><div class="side-divider"></div><p>Source workbook: <b>SINGER Knowledge Bank</b></p><p>Original sheet names and order are preserved.</p></aside>
+    </div>
+  </section>
+  <footer><div><b>SINGER Knowledge Hub</b><span>One workspace for product and service knowledge.</span></div><a href="preview/">Back to Main Portal ↗</a></footer>
+</main>
+<script src="knowledge.js?v=20261219-2" defer></script>
+</body></html>
