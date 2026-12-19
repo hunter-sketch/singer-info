@@ -31,7 +31,7 @@
 <header class="top">
 <a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>Singer <em>Info</em></b><small>PRODUCT & SERVICE PORTAL</small></span></a>
 <nav id="nav">
-<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button><a class="nav" href="knowledge.html">Knowledge Hub ↗</a>
+<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button><button class="nav" data-nav="knowledge">Knowledge Bank</button>
 </nav><button class="menu" id="menu" aria-label="Open menu">☰</button>
 </header>
 <aside class="developer-contact" aria-label="Developer contact">
@@ -89,6 +89,18 @@
   <button class="back maintenance-back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button>
  </div>
 </section>
+<section id="knowledgeWorkspace" class="hidden">
+ <div class="crumb"><span>SINGER INFO</span> / <b>Knowledge Bank</b></div>
+ <div class="kb-heading"><div><small>WORKBOOK KNOWLEDGE INSIDE THE MAIN PORTAL</small><h2>Knowledge Bank</h2><p>Browse the original 23 Excel sheets in serial order, grouped by topic.</p></div><span class="kb-source-pill">SINGER Knowledge Bank</span></div>
+ <div class="kb-layout">
+  <aside class="kb-sidebar"><div class="kb-side-title">SHEET DIRECTORY <span>23</span></div><div id="kbNavigation"></div></aside>
+  <div class="kb-content">
+   <div class="kb-searchbar"><span>⌕</span><input id="kbSearch" type="search" placeholder="Search sheet name, topic or source field..."><button id="kbSearchClear" type="button">Clear</button></div>
+   <div id="kbWelcome" class="kb-welcome"><div class="kb-welcome-icon">▤</div><h3>All knowledge, inside Singer Info</h3><p>Choose a sheet from the left menu. Its original name and order are preserved. Model Finder and Warranty Finder remain separate.</p><div class="kb-welcome-stats"><span><b>23</b> Sheets</span><span><b>7</b> Groups</span><span><b>01–23</b> Source order</span></div></div>
+   <div id="kbSheetView" class="hidden"><div class="kb-sheet-heading"><span id="kbSerial"></span><div><small id="kbGroup"></small><h3 id="kbSheetTitle"></h3><p id="kbSheetDesc"></p></div></div><div class="kb-columns" id="kbColumns"></div><div class="kb-data-head"><div><small>ORIGINAL SOURCE CONTENT</small><h4>Sheet records</h4></div><span id="kbRecordCount">Loading…</span></div><div id="kbRows" class="kb-rows"></div></div>
+  </div>
+ </div>
+</section>
 <section id="dqmWorkspace" class="hidden">
 <div class="crumb"><span>SINGER INFO</span> / <b>DQM Messages</b></div>
 <div class="section-title"><div><small>MESSAGE WORKSPACE</small><h2>DQM Message Finder</h2></div><button class="back" onclick="document.querySelector('[data-nav=dashboard]').click()">← Dashboard</button></div>
@@ -124,12 +136,13 @@
   <div id="adminLogin" class="admin-login"><label>Email address<input id="adminEmail" type="email" name="manual-admin-email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter your Gmail address"></label><label>Password<input id="adminPassword" type="password" name="manual-admin-password" autocomplete="new-password" placeholder="Enter your password"></label><button id="adminSignIn" type="button">Sign in securely</button><p id="adminMessage" role="status"></p></div>
   <div id="adminPanel" class="hidden">
    <div class="admin-toolbar"><div class="admin-account-wrap"><button id="adminAccountToggle" type="button" class="admin-account"><span class="admin-online-dot"></span><span id="adminWelcome">Logged in as Administrator</span><span>▾</span></button><div id="adminAccountMenu" class="admin-account-menu hidden"><button id="adminProfileOpen" type="button">Edit profile / password</button><button id="adminSignOut" type="button">Sign out</button></div></div></div>
-   <div class="admin-controls"><select id="adminType"><option value="model">Models</option><option value="warranty">Warranty</option><option value="sheet_row">Other database rows</option><option value="dqm">DQM messages</option></select><input id="adminSearch" placeholder="Search records..."><button id="adminAdd" type="button">+ Add record</button><button id="adminExport" type="button" class="admin-secondary">Export CSV</button><label class="admin-import">Import CSV<input id="adminImport" type="file" accept=".csv,text/csv"></label></div>
+   <div class="admin-controls"><select id="adminType"><option value="model">Models</option><option value="warranty">Warranty</option><option value="sheet_row">Other database rows</option><option value="knowledge_row">Knowledge Bank rows</option><option value="dqm">DQM messages</option></select><input id="adminSearch" placeholder="Search records..."><button id="adminAdd" type="button">+ Add record</button><button id="adminExport" type="button" class="admin-secondary">Export CSV</button><label class="admin-import">Import CSV<input id="adminImport" type="file" accept=".csv,text/csv"></label></div>
    <p class="admin-hint">Select a record and use the easy form editor. Changes are saved to the live database.</p><div id="adminEditModal" class="admin-submodal hidden"><div class="admin-subdialog"><div class="admin-subhead"><div><small>RECORD EDITOR</small><h3 id="adminEditTitle">Edit record</h3></div><button type="button" id="adminEditClose" aria-label="Close">×</button></div><form id="adminEditForm"><div id="adminEditFields" class="admin-edit-fields"></div><div class="admin-form-actions"><button type="button" class="admin-secondary" id="adminEditCancel">Cancel</button><button type="submit">Save changes</button></div><p id="adminEditMessage" role="status"></p></form></div></div><div id="adminProfileModal" class="admin-submodal hidden"><div class="admin-subdialog admin-profile-dialog"><div class="admin-subhead"><div><small>ACCOUNT SETTINGS</small><h3>Edit profile</h3></div><button type="button" id="adminProfileClose" aria-label="Close">×</button></div><form id="adminProfileForm"><label>Display name<input id="adminDisplayName" type="text" placeholder="Admin"></label><label>New password <small>(optional)</small><input id="adminNewPassword" type="password" minlength="8" placeholder="Leave blank to keep current password"></label><div class="admin-form-actions"><button type="button" class="admin-secondary" id="adminProfileCancel">Cancel</button><button type="submit">Save profile</button></div><p id="adminProfileMessage" role="status"></p></form></div></div>
    <div id="adminRecords" class="admin-records">Loading records…</div><div class="admin-pagination"><button id="adminPrev" class="admin-secondary">Previous</button><span id="adminPage"></span><button id="adminNext" class="admin-secondary">Next</button></div>
   </div>
  </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/app.js?v=20261218-20"></script>
+<script src="assets/app.js?v=20261219-kb1"></script>
+<script src="assets/knowledge-sidebar.js?v=20261219-kb1"></script>
 </body></html>
