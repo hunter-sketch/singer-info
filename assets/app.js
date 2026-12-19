@@ -8,7 +8,7 @@ const nonempty=r=>r?.some(x=>clean(x));
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
 function getRows(v){let names=cfg[v]?.[1]||Object.keys(DB.sheets||{});if(v==='all')names=names.filter(n=>!['Area Maps & Shop Address','Shop Code','Service Charge'].includes(n));return names?names.flatMap(sheetRows):[]}
 function clearWorkspace(){
- $('#sectionSearch').value='';$('#modelPanel').classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';$('#globalSearch').value='';$('#suggestions').classList.add('hidden');
+ $('#sectionSearch').value='';$('#modelPanel')?.classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';$('#globalSearch').value='';$('#suggestions')?.classList.add('hidden');
 }
 function setView(v){
  // Root landing page does not mount Knowledge Bank or maintenance workspaces.
@@ -18,8 +18,8 @@ function setView(v){
  document.body.classList.toggle('centers-view',v==='centers');
  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
- $('#home').classList.toggle('hidden',v!=='dashboard');$('#workspace').classList.toggle('hidden',v==='dashboard'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace').classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace').classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace').classList.toggle('hidden',!maintenanceViews.has(v));
- $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));$('#nav').classList.remove('open');
+ $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
+ $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));$('#nav')?.classList.remove('open');
  if(v==='dashboard')return;
  if(v==='dqm'){renderDqm();return}
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
@@ -243,8 +243,8 @@ function openInlineRecordEditor(model,warranty,modelRef,warrantyRef){
   const warrantyPayload=warranty||{model:model?.marketingCode||model?.searchKeyword||model?.sku||'',product:model?.product||'',category:'',warranty:''};
   inlineEditorEl('inlineModelFields').innerHTML=renderInlineFieldGroup('inlineModelFieldRows','Model Information',modelPayload);
   inlineEditorEl('inlineWarrantyFields').innerHTML=renderInlineFieldGroup('inlineWarrantyFieldRows','Warranty Information',warrantyPayload);
-  inlineEditorEl('inlineEditorMessage').textContent='';modal.classList.remove('hidden');
-  const close=()=>modal.classList.add('hidden');inlineEditorEl('inlineEditorClose').onclick=close;inlineEditorEl('inlineEditorCancel').onclick=close;
+  inlineEditorEl('inlineEditorMessage').textContent='';modal?.classList.remove('hidden');
+  const close=()=>modal?.classList.add('hidden');inlineEditorEl('inlineEditorClose').onclick=close;inlineEditorEl('inlineEditorCancel').onclick=close;
   inlineEditorEl('inlineRecordEditorForm').onclick=event=>{
    const add=event.target.closest('[data-add-field]');if(add){addInlineVisualField(add.dataset.addField);return}
    const remove=event.target.closest('[data-remove-field]');if(remove)remove.closest('[data-field-row]')?.remove();
@@ -317,7 +317,7 @@ function openInlineRecordEditor(model,warranty,modelRef,warrantyRef){
  }
 
 function showDetail(r){
- chosen=r;$('#modelPanel').classList.remove('hidden');
+ chosen=r;$('#modelPanel')?.classList.remove('hidden');
  if(r.model||r.warrantyRecord){
   let m=r.model||{},w=r.warrantyRecord||{},matches=m.modelNameMatches||[];
   let title=matches[0]?.materialDescription||w.model||m.marketingCode||m.sku||'Product details';
@@ -334,7 +334,7 @@ function showDetail(r){
  }else{
   let vals=r.values.map(clean).filter(Boolean);$('#modelPanel').innerHTML=`<div class="paneltop"><div><small>${esc(r.sheet)} · DATABASE RECORD</small><h3>${esc(vals[1]||vals[0]||r.sheet)}</h3><p>${esc(vals.join(' · '))}</p></div><button id="closePanel">×</button></div><button class="copybtn" id="copyRecord">Copy record</button>`;$('#copyRecord').onclick=()=>copyText(vals.join('\n'));
  }
- $('#closePanel').onclick=()=>$('#modelPanel').classList.add('hidden');
+ $('#closePanel').onclick=()=>$('#modelPanel')?.classList.add('hidden');
 }
 function copyText(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard')).catch(()=>fallbackCopy(text));else fallbackCopy(text)}
 function fallbackCopy(text){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied to clipboard')}
@@ -368,12 +368,12 @@ function renderDqm(){
 function init(){
  Promise.all([fetch('data/database.json?v=20261218-3').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}),fetch('data/dqm.json?v=20261218-2').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()})]).then(([db,dqm])=>{
  DB=db;DQM=dqm;const savedView=location.hash.slice(1);setView(cfg[savedView]||savedView==='dashboard'||savedView==='dqm'?savedView:'dashboard');$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
- }).catch(e=>{console.error('Singer Info initialization failed:',e);$('#loadError').textContent='Database could not load: '+(e?.message||String(e))+' — Please check your connection and reload.';$('#loadError').classList.remove('hidden')});
+ }).catch(e=>{console.error('Singer Info initialization failed:',e);$('#loadError').textContent='Database could not load: '+(e?.message||String(e))+' — Please check your connection and reload.';$('#loadError')?.classList.remove('hidden')});
 }
-$$('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel').classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel').classList.add('hidden');render()};
+$$('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 $('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};$('#searchBtn').onclick=()=>$('#globalSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
-$('#menu').onclick=()=>$('#nav').classList.toggle('open');$('#dqmSearch').oninput=()=>{dqmPage=0;renderDqm()};$('#dqmCategory').onchange=()=>{dqmPage=0;renderDqm()};$('#dqmClear').onclick=()=>{$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm()};
-document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#suggestions').classList.add('hidden')});init();
+$('#menu').onclick=()=>$('#nav')?.classList.toggle('open');$('#dqmSearch').oninput=()=>{dqmPage=0;renderDqm()};$('#dqmCategory').onchange=()=>{dqmPage=0;renderDqm()};$('#dqmClear').onclick=()=>{$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm()};
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#suggestions')?.classList.add('hidden')});init();
 
 
 // --- Supabase-powered Admin and live model/warranty data ---
@@ -411,15 +411,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   }catch(e){console.warn('Live finder data unavailable; static database remains active.',e)}
  }
  async function showAdmin(){
-  el('adminModal').classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
+  el('adminModal')?.classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
   const {data:{session}}=await sb.auth.getSession();
   if(session)await checkAdmin();
-  else {el('adminLogin').classList.remove('hidden');el('adminPanel').classList.add('hidden')}
+  else {el('adminLogin')?.classList.remove('hidden');el('adminPanel')?.classList.add('hidden')}
  }
  async function checkAdmin(){
   const {data,error}=await sb.rpc('is_current_user_admin');
-  if(error||data!==true){await sb.auth.signOut();el('adminLogin').classList.remove('hidden');el('adminPanel').classList.add('hidden');msg('This account does not have Admin permission.',true);return}
-  el('adminLogin').classList.add('hidden');el('adminPanel').classList.remove('hidden');
+  if(error||data!==true){await sb.auth.signOut();el('adminLogin')?.classList.remove('hidden');el('adminPanel')?.classList.add('hidden');msg('This account does not have Admin permission.',true);return}
+  el('adminLogin')?.classList.add('hidden');el('adminPanel')?.classList.remove('hidden');
   finderAdminSession=true;
   const currentUser=(await sb.auth.getUser()).data.user;el('adminWelcome').textContent='Logged in as '+(currentUser.email||'Admin');el('adminDisplayName').value=currentUser.user_metadata?.display_name||'Admin';
   adminPage=0;await loadAdminRecords();
@@ -447,7 +447,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  }
  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  let editingRecord=null;
- function closeEdit(){el('adminEditModal').classList.add('hidden');editingRecord=null}
+ function closeEdit(){el('adminEditModal')?.classList.add('hidden');editingRecord=null}
  async function editRecord(id){
   const row=adminRows.find(x=>x.id===id);if(!row)return;editingRecord=row;
   const payload=row.payload||{};el('adminEditTitle').textContent='Edit '+row.record_type+' · #'+row.id;
@@ -457,7 +457,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
    if(typeof value==='boolean')return '<label class="admin-edit-check"><input data-field="'+i+'" type="checkbox" '+(value?'checked':'')+'> '+label+'</label>';
    return '<label class="admin-edit-field">'+label+'<input data-field="'+i+'" type="'+(typeof value==='number'?'number':'text')+'" value="'+escapeHtml(value??'')+'"></label>';
   }).join('')||'<p>No fields found.</p>';
-  el('adminEditMessage').textContent='';el('adminEditModal').classList.remove('hidden');
+  el('adminEditMessage').textContent='';el('adminEditModal')?.classList.remove('hidden');
  }
  el('adminEditForm').onsubmit=async e=>{
   e.preventDefault();if(!editingRecord)return;const original=editingRecord.payload||{},payload={};
@@ -520,13 +520,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();await loadLiveFinderData();
  }
  el('adminEditClose').onclick=closeEdit;el('adminEditCancel').onclick=closeEdit;
- el('adminAccountToggle').onclick=()=>el('adminAccountMenu').classList.toggle('hidden');
- el('adminProfileOpen').onclick=()=>{el('adminAccountMenu').classList.add('hidden');el('adminProfileModal').classList.remove('hidden');el('adminProfileMessage').textContent=''};
- el('adminProfileClose').onclick=()=>el('adminProfileModal').classList.add('hidden');el('adminProfileCancel').onclick=()=>el('adminProfileModal').classList.add('hidden');
+ el('adminAccountToggle').onclick=()=>el('adminAccountMenu')?.classList.toggle('hidden');
+ el('adminProfileOpen').onclick=()=>{el('adminAccountMenu')?.classList.add('hidden');el('adminProfileModal')?.classList.remove('hidden');el('adminProfileMessage').textContent=''};
+ el('adminProfileClose').onclick=()=>el('adminProfileModal')?.classList.add('hidden');el('adminProfileCancel').onclick=()=>el('adminProfileModal')?.classList.add('hidden');
  el('adminProfileForm').onsubmit=async e=>{e.preventDefault();const display_name=el('adminDisplayName').value.trim()||'Admin',password=el('adminNewPassword').value,update={data:{display_name}};if(password){if(password.length<8){el('adminProfileMessage').textContent='Password must be at least 8 characters.';return}update.password=password}const {error}=await sb.auth.updateUser(update);if(error){el('adminProfileMessage').textContent=error.message;return}el('adminProfileMessage').textContent='Profile updated successfully.';el('adminNewPassword').value='';el('adminWelcome').textContent='Logged in as '+display_name};
  el('adminSignIn').onclick=signIn;el('adminPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};
- el('adminClose').onclick=()=>el('adminModal').classList.add('hidden');
- el('adminSignOut').onclick=async()=>{await sb.auth.signOut();el('adminPanel').classList.add('hidden');el('adminLogin').classList.remove('hidden');msg('Signed out.')};
+ el('adminClose').onclick=()=>el('adminModal')?.classList.add('hidden');
+ el('adminSignOut').onclick=async()=>{await sb.auth.signOut();el('adminPanel')?.classList.add('hidden');el('adminLogin')?.classList.remove('hidden');msg('Signed out.')};
  el('adminType').onchange=()=>{adminPage=0;loadAdminRecords()};el('adminSearch').oninput=()=>{adminPage=0;loadAdminRecords()};
  el('adminAdd').onclick=addRecord;el('adminExport').onclick=exportCsv;
  el('adminImport').onchange=e=>{if(e.target.files[0])importCsv(e.target.files[0]);e.target.value=''};
@@ -534,6 +534,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  el('adminNext').onclick=()=>{adminPage++;loadAdminRecords()};
  const adminBtn=document.querySelector('.footer-admin');
  if(adminBtn){adminBtn.removeAttribute('aria-disabled');adminBtn.style.cursor='pointer';adminBtn.innerHTML='<span>♙</span><b>Admin Login</b><small>Secure access</small>';adminBtn.setAttribute('role','button');adminBtn.tabIndex=0;adminBtn.onclick=showAdmin;adminBtn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAdmin()}}}
- sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal').classList.contains('hidden')){el('adminPanel').classList.add('hidden')}});
+ sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal')?.classList.contains('hidden')){el('adminPanel')?.classList.add('hidden')}});
  window.addEventListener('finder-db-ready',loadLiveFinderData);
 })();
