@@ -11,6 +11,9 @@ function clearWorkspace(){
  $('#sectionSearch').value='';$('#modelPanel').classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';$('#globalSearch').value='';$('#suggestions').classList.add('hidden');
 }
 function setView(v){
+ // Root landing page does not mount Knowledge Bank or maintenance workspaces.
+ // Guard deep links so missing optional sections never trigger a null.classList crash.
+ if((v==='knowledge'&&!$('#knowledgeWorkspace'))||(maintenanceViews.has(v)&&!$('#maintenanceWorkspace')))v='dashboard';
  view=v;
  document.body.classList.toggle('centers-view',v==='centers');
  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
