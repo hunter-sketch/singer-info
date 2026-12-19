@@ -493,11 +493,28 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   const parseLine=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&q&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
   const headers=parseLine(lines[0]),idx=Object.fromEntries(headers.map((h,i)=>[h,i]));
   if(!['record_type','source_id','payload'].every(k=>idx[k]!==undefined))return alert('CSV must contain record_type, source_id and payload columns.');
-  const records=lines.slice(1).map(line=>{const a=parseLine(line);return {record_type:a[idx.record_type],source_id:a[idx.source_id],payload:JSON.parse(a[idx.payload])}}).filter(r=>r.record_type===el('adminType').value);
+  let records;
+  try{records=lines.slice(1).map(line=>{const a=parseLine(line);return {record_type:a[idx.record_type],source_id:a[idx.source_id],payload:JSON.parse(a[idx.payload])}}).filter(r=>r.record_type===el('adminType').value)}
+  catch(e){return alert('CSV parse error: '+e.message)}
   if(!records.length)return alert('No matching records in this CSV.');
-  if(!confirm('Import '+records.length+' records as new rows? Existing records will not be overwritten.'))return;
-  for(let i=0;i<records.length;i+=100){const {error}=await sb.from('app_records').insert(records.slice(i,i+100));if(error){alert('Import stopped: '+error.message);return}}
-  alert('Imported '+records.length+' records.');await loadAdminRecords();await loadLiveFinderData();
+  const unique=new Map();records.forEach(r=>unique.set(r.source_id,r));records=[...unique.values()];
+  if(!confirm('Process '+records.length+' '+el('adminType').value+' records in safe batches? Existing Knowledge Bank rows will be skipped; other data will not be overwritten.'))return;
+  let skipped=0,inserted=0;
+  if(el('adminType').value==='knowledge_row'){
+   const ids=records.map(r=>r.source_id),existing=new Set();
+   for(let i=0;i<ids.length;i+=400){
+    const {data,error}=await sb.from('app_records').select('source_id').eq('record_type','knowledge_row').in('source_id',ids.slice(i,i+400));
+    if(error){alert('Import check stopped before writing data: '+error.message);return}
+    (data||[]).forEach(r=>existing.add(r.source_id));
+   }
+   const fresh=records.filter(r=>!existing.has(r.source_id));skipped=records.length-fresh.length;records=fresh;
+  }
+  for(let i=0;i<records.length;i+=100){
+   const {error}=await sb.from('app_records').insert(records.slice(i,i+100));
+   if(error){alert('Import paused safely after '+inserted+' new rows. '+skipped+' existing rows were skipped. Fix the reported issue and run the same CSV again; already imported source IDs will be skipped. Error: '+error.message);return}
+   inserted+=Math.min(100,records.length-i);
+  }
+  alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();await loadLiveFinderData();
  }
  el('adminEditClose').onclick=closeEdit;el('adminEditCancel').onclick=closeEdit;
  el('adminAccountToggle').onclick=()=>el('adminAccountMenu').classList.toggle('hidden');
