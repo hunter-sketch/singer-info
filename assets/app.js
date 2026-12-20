@@ -26,28 +26,28 @@ function setView(v){
  if(v==='dqm'){renderDqm();return}
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
  if(maintenanceViews.has(v)){
-  const isInbound=v==='inbound-workspace',isDqm=v==='dqm-workspace',isQuery=isInbound||isDqm;
-  $('#maintenanceSectionName').textContent=cfg[v][0];
-  if(isQuery){
-   $('#maintenanceEyebrow').textContent=isInbound?'INBOUND WORKSPACE · IN DEVELOPMENT':'DQM WORKSPACE · IN DEVELOPMENT';
-   $('#maintenanceTitle').textContent="We’re Building Something Better";
-   $('#maintenanceDescription').textContent=isInbound?'A dedicated space for inbound knowledge, customer Q&A, model and warranty guidance, service charges and agent resources.':'A dedicated space for DQM messages, Bangla and English scripts, wrap-up tags, trackers, forms and useful guideline links.';
-   $('#maintenanceSubheading').textContent='Something New Is Coming Soon';
-   $('#maintenanceDetails').textContent='We’re carefully shaping a simpler, faster and more useful experience. This workspace will open as the content and features are ready.';
-   $('.maintenance-icon').textContent=isInbound?'✦':'✧';
-   $('.maintenance-status').textContent='UNDER DEVELOPMENT';
-  }else{
-   $('#maintenanceEyebrow').textContent='INFORMATION UPDATE IN PROGRESS';
-   $('#maintenanceTitle').textContent='এই পেজে বর্তমানে কাজ চলছে';
-   $('#maintenanceDescription').textContent='আমরা তথ্যগুলো যাচাই ও আপডেট করার কাজ করছি।';
-   $('#maintenanceSubheading').textContent='শীঘ্রই ফিরে আসছে আরও সম্পূর্ণ তথ্য!';
-   $('#maintenanceDetails').textContent='আপডেট সম্পন্ন হলে আপনি এই পেজে নির্ভুল, সম্পূর্ণ ও হালনাগাদ তথ্য দেখতে পাবেন।';
-   $('.maintenance-icon').textContent='⚙';
-   $('.maintenance-status').textContent='UNDER DEVELOPMENT';
-  }
+  const labels={
+   'inbound-workspace':['Inbound','Inbound workspace'],
+   'dqm-workspace':['DQM','DQM workspace'],
+   'service-charge':['Service Charge','Service charge information'],
+   'shop-address':['Shop Address','Shop address information'],
+   'shop-codes':['Shop Codes','Shop code information']
+  };
+  const [name,description]=labels[v]||['Singer Info','Information'];
+  $('#maintenanceSectionName').textContent=name;
+  $('#maintenanceWorkspace').innerHTML=`<div class="si-underdev-page">
+   <div class="si-underdev-top"><div class="si-underdev-brand"><span class="si-underdev-brandmark">S</span><span><b>SINGER</b><i>Info Portal</i></span></div><span class="si-underdev-live"><i></i> Maintenance Mode</span></div>
+   <div class="si-underdev-main">
+    <div class="si-underdev-art" aria-hidden="true"><div class="si-underdev-orbit"></div><div class="si-underdev-gear">⚙</div><div class="si-underdev-sign">WORK<br>IN PROGRESS</div><div class="si-underdev-cone"></div><div class="si-underdev-laptop"><span>⚙</span><i></i></div><div class="si-underdev-robot">🤖</div></div>
+    <div class="si-underdev-copy"><div class="si-underdev-kicker">SINGER INFO PORTAL</div><h1>Under <span>Development</span></h1><p>আমরা বর্তমানে <b>${name}</b> বিভাগে কিছু গুরুত্বপূর্ণ আপডেট ও উন্নয়নের কাজ করছি। তাই বিভাগটি সাময়িকভাবে বন্ধ রয়েছে।</p><p class="si-underdev-sub">অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন। কাজ সম্পন্ন হলে আরও সুন্দর ও হালনাগাদ অভিজ্ঞতা নিয়ে ফিরে আসব।</p>
+     <div class="si-underdev-status"><div>◷ <span>আনুমানিক সময়:<b>শীঘ্রই জানানো হবে</b></span></div><div>♡ <span>আপনাদের সহযোগিতার জন্য<b>ধন্যবাদ!</b></span></div></div>
+    </div>
+   </div>
+   <div class="si-underdev-footer"><div>TOGETHER FOR A BETTER SINGER EXPERIENCE</div><span>Designed and Developed by <b>Mahfuzur Rahman</b></span></div>
+  </div>`;
   return;
 }
- $('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();if(v==='models'||v==='warranty')window.dispatchEvent(new Event('finder-view-ready'));
+$('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();if(v==='models'||v==='warranty')window.dispatchEvent(new Event('finder-view-ready'));
 }
 function searchableModels(){
  const records=(DB.models||[]).map(m=>({...m,__dbRecordId:finderRecordIds.get(m)?.id||null,modelNameMatches:[...(m.modelNameMatches||[])]}));
