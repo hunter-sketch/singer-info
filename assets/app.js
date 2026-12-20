@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null;
 const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null],'inbound-workspace':['Inbound Workspace',null],'dqm-workspace':['DQM Workspace',null]};
 const maintenanceViews=new Set(['shop-address','service-charge','shop-codes','inbound-workspace','dqm-workspace']);
-const clean=x=>x==null?'':String(x).trim(), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=x=>x==null?'':String(x).trim(), normalizeSearch=x=>clean(x).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g,''), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nonempty=r=>r?.some(x=>clean(x));
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
 function getRows(v){let names=cfg[v]?.[1]||Object.keys(DB.sheets||{});if(v==='all')names=names.filter(n=>!['Area Maps & Shop Address','Shop Code','Service Charge'].includes(n));return names?names.flatMap(sheetRows):[]}
@@ -69,8 +69,8 @@ function searchableModels(){
  return records;
 }
 function modelCards(){
- let q=clean($('#sectionSearch').value).toLowerCase();
- let records=searchableModels().filter(m=>[m.sku,m.material,m.marketingCode,m.searchKeyword,m.warranty,m.product,m.brand,...(m.modelNameMatches||[]).flatMap(x=>[x.material,x.marketingCode,x.materialDescription])].map(clean).join(' ').toLowerCase().includes(q));
+ let q=normalizeSearch($('#sectionSearch').value);
+ let records=searchableModels().filter(m=>normalizeSearch([m.sku,m.material,m.marketingCode,m.searchKeyword,m.warranty,m.product,m.brand,...(m.modelNameMatches||[]).flatMap(x=>[x.material,x.marketingCode,x.materialDescription])].map(clean).join(' ')).includes(q));
  const brand=$('#brandFilter')?.value||'',product=$('#productFilter')?.value||'';
  if(brand)records=records.filter(m=>clean(m.brand).toLowerCase()===brand.toLowerCase());
  if(product)records=records.filter(m=>clean(m.product).toLowerCase()===product.toLowerCase());
@@ -361,8 +361,8 @@ function copyText(text){if(navigator.clipboard?.writeText)navigator.clipboard.wr
 function fallbackCopy(text){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied to clipboard')}
 function toast(t){let n=$('#toast');if(!n){n=document.createElement('div');n.id='toast';n.className='toast';document.body.appendChild(n)}n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),1500)}
 function suggestions(){
- let q=clean($('#globalSearch').value).toLowerCase(),box=$('#suggestions');if(!q){box.classList.add('hidden');return}
- let matches=searchableModels().filter(m=>[m.sku,m.material,m.marketingCode,m.searchKeyword,m.product,m.brand,...(m.modelNameMatches||[]).flatMap(x=>[x.material,x.marketingCode,x.materialDescription])].map(clean).join(' ').toLowerCase().includes(q)).slice(0,10);
+ let q=normalizeSearch($('#globalSearch').value),box=$('#suggestions');if(!q){box.classList.add('hidden');return}
+ let matches=searchableModels().filter(m=>normalizeSearch([m.sku,m.material,m.marketingCode,m.searchKeyword,m.product,m.brand,...(m.modelNameMatches||[]).flatMap(x=>[x.material,x.marketingCode,x.materialDescription])].map(clean).join(' ')).includes(q)).slice(0,10);
  box.innerHTML=matches.map((m,i)=>`<button class="suggestion" data-suggest="${i}"><b>${esc(m.modelNameMatches?.[0]?.materialDescription||m.marketingCode||m.sku)}</b><small>${esc([m.brand,m.product,m.marketingCode,m.sku].filter(Boolean).join(' · '))}</small></button>`).join('')||'<div class="empty">No matching models</div>';box.classList.remove('hidden');
  $$('[data-suggest]').forEach(b=>b.onclick=()=>{let m=matches[+b.dataset.suggest];setView('models');$('#sectionSearch').value=m.marketingCode||m.sku;render();let r=filtered.find(x=>clean(x.model?.marketingCode).toLowerCase()===clean(m.marketingCode).toLowerCase()&&clean(x.model?.material||x.model?.modelNameMatches?.[0]?.material).toLowerCase()===clean(m.material||m.modelNameMatches?.[0]?.material).toLowerCase());if(r)showDetail(r)});
 }
