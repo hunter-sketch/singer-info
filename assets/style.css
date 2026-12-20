@@ -823,3 +823,20 @@ body.theme-dark #nav .nav[data-nav="knowledge"].active{
   color:#35c7d5!important;
   font-weight:750;
 }
+
+
+/* Knowledge Bank hero: respect the active dark theme after light-palette overrides */
+body.theme-dark #knowledgeWorkspace .kb-heading{
+  background:radial-gradient(circle at 88% 0%,#0c789344,transparent 34%),linear-gradient(120deg,#10263e,#0d1c30 72%)!important;
+  border-color:#294b66!important;
+  box-shadow:0 14px 34px #0005!important;
+}
+body.theme-dark #knowledgeWorkspace .kb-heading h2{color:#f3f8ff!important}
+body.theme-dark #knowledgeWorkspace .kb-heading p{color:#b7c9dc!important}
+body.theme-dark #knowledgeWorkspace .kb-heading small,
+body.theme-dark #knowledgeWorkspace .kb-data-head small{color:#69d8e7!important}
+body.theme-dark #knowledgeWorkspace .kb-source-pill{
+  background:#173b54!important;
+  border-color:#32647e!important;
+  color:#a9f0f4!important;
+}
