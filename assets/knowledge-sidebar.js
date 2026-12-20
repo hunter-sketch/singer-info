@@ -34,6 +34,23 @@ const groups=[
 ["Product Search Reference","SKU, material and marketing-code keyword references.",[1,2]],
 ["About & General","General SINGER background and company information.",[7]]
 ];
+const imageSheets={
+ "Model sequence":["model-sequence-1.png"],
+ "About Singer":["about-singer-1.png","about-singer-2.png","about-singer-3.png","about-singer-4.png"],
+ "Air Conditioner":["air-conditioner-1.png","air-conditioner-2.png"],
+ "AC Remote Function":["ac-remote-function-1.png","ac-remote-function-2.png","ac-remote-function-3.png","ac-remote-function-4.png","ac-remote-function-5.png","ac-remote-function-6.png"],
+ "AC - Frequently Asked Questions":["ac-frequently-asked-questions-1.jpeg","ac-frequently-asked-questions-2.jpeg"],
+ "Water Heater":["water-heater-1.png","water-heater-2.png"],
+ "Oven":["oven-1.png","oven-2.png","oven-3.png"]
+};
+const imageBase="https://kyzfmsvrbioamtyydxeb.supabase.co/storage/v1/object/public/knowledge-bank/";
+function imageGallery(sheetName){
+ const files=imageSheets[sheetName]||[];if(!files.length)return "";
+ return '<section class="kb-image-gallery" aria-label="'+esc(sheetName)+' images">'+files.map((file,i)=>'<figure class="kb-image-card"><a href="'+imageBase+encodeURIComponent(file)+'" target="_blank" rel="noopener noreferrer"><img src="'+imageBase+encodeURIComponent(file)+'" alt="'+esc(sheetName)+' reference '+(i+1)+'" loading="lazy"></a><figcaption>'+esc(sheetName)+' — '+(i+1)+'</figcaption></figure>').join("")+'</section>';
+};
+const kbImageStyle=document.createElement("style");
+kbImageStyle.textContent=".kb-image-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:8px 0 20px}.kb-image-card{margin:0;padding:10px;border:1px solid var(--kb-border,#d8dde5);border-radius:12px;background:var(--kb-card,#fff);min-width:0}.kb-image-card a{display:block}.kb-image-card img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:7px;background:#f5f6f8}.kb-image-card figcaption{font-size:12px;color:var(--kb-muted,#687385);margin-top:8px}";
+document.head.appendChild(kbImageStyle);
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let selected=null,search="";
 function renderNav(){
@@ -65,10 +82,14 @@ async function openSheet(no){
   }
   const records=dataRows.map(x=>x.payload?.row||x.payload?.values||[]);
   $("kbRecordCount").textContent=records.length.toLocaleString()+" source rows";
-  if(!records.length){$("kbRows").innerHTML='<div class="kb-empty"><b>এই Sheet-এর সম্পূর্ণ তথ্য এখনো মূল ডাটাবেজে Import করা হয়নি।</b><br>Admin Login → Knowledge Bank rows → Import CSV থেকে প্রস্তুত করা workbook CSV import করলে এখানে আসল row দেখা যাবে।<br>এখানে কোনো placeholder-কে আসল তথ্য হিসেবে দেখানো হচ্ছে না।</div>';return}
+  const gallery=imageGallery(s.name);
+  if(!records.length){
+   $("kbRows").innerHTML=gallery||'<div class="kb-empty"><b>এই Sheet-এর সম্পূর্ণ তথ্য এখনো মূল ডাটাবেজে Import করা হয়নি।</b><br>Admin Login → Knowledge Bank rows → Import CSV থেকে প্রস্তুত করা workbook CSV import করলে এখানে আসল row দেখা যাবে।<br>এখানে কোনো placeholder-কে আসল তথ্য হিসেবে দেখানো হচ্ছে না।</div>';
+   return;
+  }
   const headers=records[0]||s.columns;
   const bodyRows=records.length>1?records.slice(1):records;
-  $("kbRows").innerHTML=bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
+  $("kbRows").innerHTML=gallery+bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
  }catch(e){$("kbRows").innerHTML='<div class="kb-empty">Source records could not be loaded: '+esc(e.message||e)+'</div>';$("kbRecordCount").textContent="Load error"}
 }
 
