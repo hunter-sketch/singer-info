@@ -1669,3 +1669,42 @@ body:not(.theme-dark) .site-footer .footer-bottom b{color:#087f8d}
 @media(prefers-reduced-motion:reduce){
  .top #nav,.mobile-nav-backdrop{transition:none!important}
 }
+
+
+/* Footer brand lockup: keep the name, descriptor and tagline in a stable reading order */
+.site-footer .footer-brand{display:block;min-width:0}
+.site-footer .footer-brandline{
+ display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;
+ gap:13px;min-width:0;
+}
+.site-footer .footer-brandline>span:last-child{
+ display:flex;flex:0 1 auto;flex-direction:column;align-items:flex-start;
+ justify-content:center;min-width:0;min-height:46px;
+}
+.site-footer .footer-brandline b{
+ display:block;margin:0;white-space:nowrap;line-height:1.2;
+}
+.site-footer .footer-brandline small{
+ display:block;margin:4px 0 0;white-space:nowrap;
+ line-height:1.25;font-size:9px;letter-spacing:1.35px;
+}
+.site-footer .footer-tagline{
+ display:block;margin:9px 0 0 59px;max-width:calc(100% - 59px);
+ line-height:1.5;text-align:left;
+}
+@media(max-width:620px){
+ .site-footer .footer-top{
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:flex-start;gap:15px;
+ }
+ .site-footer .footer-brand{width:100%;max-width:100%}
+ .site-footer .footer-brandline{gap:12px}
+ .site-footer .footer-brandline>span:last-child{min-height:43px}
+ .site-footer .footer-brandline b{font-size:19px;letter-spacing:-.45px}
+ .site-footer .footer-brandline small{font-size:8px;letter-spacing:1.05px}
+ .site-footer .footer-tagline{
+  margin:7px 0 0 54px;max-width:calc(100% - 54px);
+  font-size:10px;white-space:normal;
+ }
+ .site-footer .footer-actions{width:auto;max-width:100%;justify-content:flex-start}
+}
