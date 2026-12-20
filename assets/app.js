@@ -19,7 +19,7 @@ function setView(v){
  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
  $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
- $('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
+ $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
  // Start every newly opened workspace at its heading instead of retaining the dashboard scroll offset.
  window.scrollTo(0,0);
  if(v==='dashboard')return;
