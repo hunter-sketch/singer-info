@@ -94,7 +94,7 @@ function resultMarkup(record){
 async function runGlobalSearch(){
  const q=$("kbGlobalSearch").value.trim().toLowerCase(),out=$("kbGlobalResults");
  if(!q){out.innerHTML='<div class="kb-empty">Search across all Knowledge Bank sheets. Model Finder and Warranty Finder data are excluded.</div>';$("kbGlobalCount").textContent="";return}
- const terms=q.split(/\\s+/).filter(Boolean);out.innerHTML='<div class="kb-empty">Searching Knowledge Bank sheets…</div>';$("kbGlobalCount").textContent="Searching…";
+ const terms=q.split(/\s+/).filter(Boolean);out.innerHTML='<div class="kb-empty">Searching Knowledge Bank sheets…</div>';$("kbGlobalCount").textContent="Searching…";
  try{const rows=await loadAllKnowledgeRows();const found=rows.filter(r=>{const t=payloadText(r.payload||{}).toLowerCase();return terms.every(term=>t.includes(term))});
  $("kbGlobalCount").textContent=found.length.toLocaleString()+" matching Knowledge Bank records";
  out.innerHTML=found.length?found.slice(0,200).map(resultMarkup).join(""):'<div class="kb-empty">No matching details found in Knowledge Bank. Try another keyword.</div>';
