@@ -1,8 +1,8 @@
 const finderRecordIds=new WeakMap();
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null;
-const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null]};
-const maintenanceViews=new Set(['shop-address','service-charge','shop-codes']);
+const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null],'inbound-workspace':['Inbound Workspace',null],'dqm-workspace':['DQM Workspace',null]};
+const maintenanceViews=new Set(['shop-address','service-charge','shop-codes','inbound-workspace','dqm-workspace']);
 const clean=x=>x==null?'':String(x).trim(), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nonempty=r=>r?.some(x=>clean(x));
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
@@ -23,7 +23,28 @@ function setView(v){
  if(v==='dashboard')return;
  if(v==='dqm'){renderDqm();return}
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
- if(maintenanceViews.has(v)){$('#maintenanceSectionName').textContent=cfg[v][0];return}
+ if(maintenanceViews.has(v)){
+  const isInbound=v==='inbound-workspace',isDqm=v==='dqm-workspace',isQuery=isInbound||isDqm;
+  $('#maintenanceSectionName').textContent=cfg[v][0];
+  if(isQuery){
+   $('#maintenanceEyebrow').textContent=isInbound?'INBOUND WORKSPACE · IN DEVELOPMENT':'DQM WORKSPACE · IN DEVELOPMENT';
+   $('#maintenanceTitle').textContent="We’re Building Something Better";
+   $('#maintenanceDescription').textContent=isInbound?'A dedicated space for inbound knowledge, customer Q&A, model and warranty guidance, service charges and agent resources.':'A dedicated space for DQM messages, Bangla and English scripts, wrap-up tags, trackers, forms and useful guideline links.';
+   $('#maintenanceSubheading').textContent='Something New Is Coming Soon';
+   $('#maintenanceDetails').textContent='We’re carefully shaping a simpler, faster and more useful experience. This workspace will open as the content and features are ready.';
+   $('.maintenance-icon').textContent=isInbound?'✦':'✧';
+   $('.maintenance-status').textContent='UNDER DEVELOPMENT';
+  }else{
+   $('#maintenanceEyebrow').textContent='INFORMATION UPDATE IN PROGRESS';
+   $('#maintenanceTitle').textContent='এই পেজে বর্তমানে কাজ চলছে';
+   $('#maintenanceDescription').textContent='আমরা তথ্যগুলো যাচাই ও আপডেট করার কাজ করছি।';
+   $('#maintenanceSubheading').textContent='শীঘ্রই ফিরে আসছে আরও সম্পূর্ণ তথ্য!';
+   $('#maintenanceDetails').textContent='আপডেট সম্পন্ন হলে আপনি এই পেজে নির্ভুল, সম্পূর্ণ ও হালনাগাদ তথ্য দেখতে পাবেন।';
+   $('.maintenance-icon').textContent='⚙';
+   $('.maintenance-status').textContent='UNDER DEVELOPMENT';
+  }
+  return;
+}
  $('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();
 }
 function searchableModels(){
