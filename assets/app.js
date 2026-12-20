@@ -395,7 +395,7 @@ function closeMobileNav(){
  $('#nav')?.classList.remove('open');document.body.classList.remove('nav-drawer-open');
  $('#menu')?.setAttribute('aria-expanded','false');
 }
-$('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
+document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 $('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};$('#searchBtn').onclick=()=>$('#globalSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
 if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
