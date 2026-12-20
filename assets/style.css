@@ -1207,3 +1207,62 @@ body.theme-dark #home .query-knowledge-tiles .query-knowledge-card>small{color:#
 body.theme-dark #home .query-knowledge-tiles .query-knowledge-status{
  background:#263b55!important;border-color:#49617d!important;color:#d4e0ee!important;
 }
+
+
+/* Global text-contrast audit: warranty, forms, details and helper copy */
+body:not(.theme-dark) .warranty-periods,
+body:not(.theme-dark) .warranty-periods>span,
+body:not(.theme-dark) .warranty-status,
+body:not(.theme-dark) .warranty-status>div,
+body:not(.theme-dark) .warranty-status b,
+body:not(.theme-dark) .warranty-status small,
+body:not(.theme-dark) #expiry,
+body:not(.theme-dark) #expiry p,
+body:not(.theme-dark) .datebox div,
+body:not(.theme-dark) .datebox .muted{
+ color:#29465d!important;opacity:1!important;
+}
+body:not(.theme-dark) .warranty-status{
+ background:#fff!important;border-color:#d6e2ea!important;
+}
+body:not(.theme-dark) .warranty-status b{color:#183b55!important;font-weight:800}
+body:not(.theme-dark) .warranty-status small{color:#526b80!important;font-weight:600}
+body:not(.theme-dark) .warranty-periods>span{color:#29465d!important}
+body:not(.theme-dark) .datebox label{color:#183f5a!important}
+body:not(.theme-dark) .datebox input{color:#183b55!important;background:#fff!important}
+body:not(.theme-dark) .warranty-physical-note{
+ background:linear-gradient(135deg,#fff5f5,#fffafa)!important;
+ border-color:#efc3c8!important;border-left-color:#d94a5b!important;
+ color:#59333a!important;box-shadow:0 4px 14px rgba(110,35,48,.07)!important;
+}
+body:not(.theme-dark) .warranty-physical-note>b{color:#a52f42!important}
+body:not(.theme-dark) .warranty-physical-note p{color:#593b40!important;opacity:1!important}
+body:not(.theme-dark) .warranty-physical-note p strong{color:#963447!important}
+body:not(.theme-dark) .no-warranty{background:#fff6e9!important;color:#744b18!important;border:1px solid #f0dfbf}
+body:not(.theme-dark) .status.active{background:#e2f8ed!important;color:#087c4d!important}
+body:not(.theme-dark) .status.expired{background:#ffebeb!important;color:#b42332!important}
+body:not(.theme-dark) .muted{color:#61778b!important;opacity:1!important}
+body:not(.theme-dark) .paneltop small{color:#526d84!important}
+body:not(.theme-dark) .paneltop p{color:#52677c!important}
+body:not(.theme-dark) .detailrow b{color:#526b80!important}
+body:not(.theme-dark) .detailrow span{color:#203d55!important}
+body:not(.theme-dark) input,body:not(.theme-dark) select,body:not(.theme-dark) textarea{
+ color:#203d55;
+}
+body:not(.theme-dark) input::placeholder,body:not(.theme-dark) textarea::placeholder{color:#718397!important;opacity:1}
+body:not(.theme-dark) button:disabled{color:#718397!important;opacity:.72}
+body.theme-dark .warranty-periods>span,
+body.theme-dark .warranty-status,
+body.theme-dark .warranty-status>div,
+body.theme-dark .warranty-status b,
+body.theme-dark .warranty-status small,
+body.theme-dark #expiry,
+body.theme-dark #expiry p,
+body.theme-dark .datebox div,
+body.theme-dark .datebox .muted{color:#dce8f4!important;opacity:1!important}
+body.theme-dark .warranty-status{background:#142a40!important;border-color:#35536e!important}
+body.theme-dark .warranty-status b{color:#f1f7ff!important}
+body.theme-dark .warranty-status small{color:#c2d3e3!important}
+body.theme-dark .warranty-physical-note p{color:#ffe1e5!important;opacity:1!important}
+body.theme-dark .muted{color:#b4c5d8!important;opacity:1!important}
+body.theme-dark input::placeholder,body.theme-dark textarea::placeholder{color:#a9bbce!important;opacity:1}
