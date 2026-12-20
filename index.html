@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081426">
 <meta name="description" content="Singer Info — product model, warranty, service and DQM message finder.">
 <title>Singer Info | Product & Warranty Finder</title>
-<link rel="stylesheet" href="assets/style.css?v=20261221-centerslight1">
+<link rel="stylesheet" href="assets/style.css?v=20261221-devcontact-mobile1">
 <style>
 .developer-contact{position:relative;isolation:isolate;overflow:hidden;max-width:1172px;margin:20px auto 0;padding:17px 20px;display:flex;align-items:center;gap:16px;border:1px solid #315777;border-radius:18px;background:linear-gradient(112deg,#142b46,#10243b 62%,#1a2d4b);box-shadow:0 12px 32px #0003}
 .developer-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 15%,#4dd7e81c 48%,transparent 78%);transform:translateX(-110%);animation:dev-sheen 6s ease-in-out infinite}
@@ -23,7 +23,7 @@
 @keyframes dev-sheen{0%,55%{transform:translateX(-110%)}78%,100%{transform:translateX(110%)}}
 @keyframes dev-orbit{to{transform:rotate(360deg)}}
 @keyframes dev-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media(max-width:600px){.developer-contact{margin:14px 14px 0;padding:14px;gap:11px;flex-wrap:wrap}.developer-avatar{flex-basis:45px;height:45px}.developer-details{flex:1}.developer-name{font-size:14px}.developer-note,.developer-mail{font-size:10px}.developer-contact-btn{margin-left:56px;padding:9px 11px}}
+@media(max-width:600px){.developer-contact{display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:8px;margin:14px 14px 0;padding:13px;}.developer-avatar{grid-column:1;grid-row:1;width:45px;height:45px;flex:none;}.developer-details{grid-column:2;grid-row:1;min-width:0;width:100%;gap:3px;}.developer-label{font-size:8px;letter-spacing:1.2px;}.developer-name{font-size:14px;line-height:1.25;}.developer-note,.developer-mail{font-size:10px;line-height:1.4;overflow-wrap:anywhere;}.developer-contact-btn{grid-column:2;grid-row:2;justify-self:start;margin:0;padding:8px 11px;font-size:10px;white-space:nowrap;}}
 @media(prefers-reduced-motion:reduce){.developer-contact:before,.developer-contact:after,.developer-avatar{animation:none!important}.developer-contact-btn{transition:none}}
 
 /* Force the Knowledge Bank hero to follow dark mode (inline fallback) */
