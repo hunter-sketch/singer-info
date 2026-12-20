@@ -1012,3 +1012,33 @@ body:not(.theme-dark) #knowledgeWorkspace .kb-result-fields>div{background:#f5f8
 body:not(.theme-dark) #knowledgeWorkspace .kb-result-fields b{color:#60788c}
 body:not(.theme-dark) #knowledgeWorkspace .kb-result-fields span{color:#2a4054}
 body:not(.theme-dark) #knowledgeWorkspace .kb-record{background:#fff;border-color:#dce6ed}
+
+
+/* Inbound + DQM dashboard cards — inspired by the supplied reference */
+.query-knowledge-title{margin-top:28px}
+.query-knowledge-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.query-knowledge-tiles .query-knowledge-card{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;
+ min-height:214px;padding:24px 22px 20px;border:1px solid #344968;border-radius:20px;
+ background:#1b2944;color:#f4f7ff;box-shadow:0 12px 30px #06132924;cursor:default;
+}
+.query-knowledge-tiles .query-knowledge-card:before{
+ content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:4px;
+ background:linear-gradient(90deg,#e31845,#a91437);
+}
+.query-knowledge-tiles .dqm-knowledge-card:before{background:linear-gradient(90deg,#397ff0,#65a6ff)}
+.query-knowledge-tiles .query-knowledge-card>i{
+ display:grid;place-items:center;width:54px;height:54px;margin:0 0 17px;border-radius:15px;
+ background:#ffffff16;color:#f1f5ff;font-size:25px;font-style:normal;
+}
+.query-knowledge-tiles .query-knowledge-card>b{margin:0 0 8px;color:#fff!important;font-size:23px;font-weight:800;letter-spacing:-.55px}
+.query-knowledge-tiles .query-knowledge-card>small{max-width:520px;color:#c5d0e1!important;font-size:13px;line-height:1.65}
+.query-knowledge-status{
+ display:inline-flex;align-items:center;margin-top:17px;padding:7px 11px;border:1px solid #ffffff24;
+ border-radius:999px;background:#ffffff12;color:#e4edf9;font-size:9px;font-weight:850;letter-spacing:1px;
+}
+body:not(.theme-dark) .query-knowledge-tiles .query-knowledge-card{
+ background:linear-gradient(145deg,#1b2944,#202f4d);border-color:#344968;color:#f4f7ff;
+ box-shadow:0 12px 30px #06132920;
+}
+@media(max-width:650px){.query-knowledge-tiles{grid-template-columns:1fr;gap:12px}.query-knowledge-tiles .query-knowledge-card{min-height:190px;padding:19px}.query-knowledge-tiles .query-knowledge-card>b{font-size:21px}}
