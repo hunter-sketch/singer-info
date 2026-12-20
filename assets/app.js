@@ -34,7 +34,7 @@ function setView(v){
    'shop-codes':['Shop Codes','Shop code information']
   };
   const [name,description]=labels[v]||['Singer Info','Information'];
-  $('#maintenanceSectionName').textContent=name;
+  // The first render replaces this section's original markup; do not reference its removed crumb on later visits.
   $('#maintenanceWorkspace').innerHTML=`<div class="si-underdev-page">
    <div class="si-underdev-top"><div class="si-underdev-brand"><span class="si-underdev-brandmark">S</span><span><b>SINGER</b><i>Info Portal</i></span></div><span class="si-underdev-live"><i></i> Maintenance Mode</span></div>
    <div class="si-underdev-main">
