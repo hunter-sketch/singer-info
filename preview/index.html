@@ -25,6 +25,17 @@
 @keyframes dev-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(max-width:600px){.developer-contact{margin:14px 14px 0;padding:14px;gap:11px;flex-wrap:wrap}.developer-avatar{flex-basis:45px;height:45px}.developer-details{flex:1}.developer-name{font-size:14px}.developer-note,.developer-mail{font-size:10px}.developer-contact-btn{margin-left:56px;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.developer-contact:before,.developer-contact:after,.developer-avatar{animation:none!important}.developer-contact-btn{transition:none}}
+
+/* Force the Knowledge Bank hero to follow dark mode (inline fallback) */
+body.theme-dark #knowledgeWorkspace .kb-heading{
+ background:linear-gradient(120deg,#10263e,#0d1c30 72%)!important;
+ border:1px solid #294b66!important;
+ box-shadow:0 14px 34px #0005!important;
+}
+body.theme-dark #knowledgeWorkspace .kb-heading h2{color:#f3f8ff!important}
+body.theme-dark #knowledgeWorkspace .kb-heading p{color:#b7c9dc!important}
+body.theme-dark #knowledgeWorkspace .kb-heading small{color:#69d8e7!important}
+body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important;border-color:#32647e!important;color:#a9f0f4!important}
 </style>
 </head>
 <body>
