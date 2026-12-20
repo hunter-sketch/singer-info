@@ -1166,3 +1166,44 @@ body:not(.theme-dark) #nav .nav.active{
 @media(prefers-reduced-motion:reduce){
  #nav .nav{transition:none}
 }
+
+
+/* Final theme contrast correction for Inbound and DQM dashboard cards */
+body:not(.theme-dark) #home .query-knowledge-tiles .inbound-knowledge-card{
+ background:linear-gradient(135deg,#fff4f6 0%,#fff 100%)!important;
+ border:1px solid #f0cbd4!important;color:#18324b!important;
+ box-shadow:0 10px 28px rgba(133,35,61,.08)!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .dqm-knowledge-card{
+ background:linear-gradient(135deg,#eff5ff 0%,#fff 100%)!important;
+ border:1px solid #cbdcf4!important;color:#18324b!important;
+ box-shadow:0 10px 28px rgba(39,91,158,.08)!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .query-knowledge-card>b{
+ color:#18324b!important;text-shadow:none!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .query-knowledge-card>small{
+ color:#52677c!important;opacity:1!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .inbound-knowledge-card>i{
+ background:#ffe3e9!important;color:#c52a4b!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .dqm-knowledge-card>i{
+ background:#e0ecff!important;color:#326ed0!important;
+}
+body:not(.theme-dark) #home .query-knowledge-tiles .query-knowledge-status{
+ background:#fff!important;border-color:#dce5ed!important;color:#52677c!important;
+}
+body.theme-dark #home .query-knowledge-tiles .inbound-knowledge-card{
+ background:linear-gradient(135deg,#192c46 0%,#202d49 100%)!important;
+ border:1px solid #3c526f!important;color:#f4f7ff!important;
+}
+body.theme-dark #home .query-knowledge-tiles .dqm-knowledge-card{
+ background:linear-gradient(135deg,#182c49 0%,#202b4a 100%)!important;
+ border:1px solid #3b5578!important;color:#f4f7ff!important;
+}
+body.theme-dark #home .query-knowledge-tiles .query-knowledge-card>b{color:#f4f7ff!important}
+body.theme-dark #home .query-knowledge-tiles .query-knowledge-card>small{color:#c2d0e2!important;opacity:1!important}
+body.theme-dark #home .query-knowledge-tiles .query-knowledge-status{
+ background:#263b55!important;border-color:#49617d!important;color:#d4e0ee!important;
+}
