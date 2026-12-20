@@ -1424,3 +1424,21 @@ body.theme-dark.centers-view .sc-card{background:linear-gradient(155deg,#142740,
  .developer-avatar{width:42px;height:42px;flex-basis:42px}
  .developer-contact-btn{grid-column:2;grid-row:2;justify-self:start}
 }
+
+
+/* Footer edge cleanup: remove white wedges and align developer band */
+.site-footer{
+ width:100%;max-width:none;box-sizing:border-box;border-radius:0!important;
+ margin-left:0;margin-right:0;
+}
+.developer-contact{
+ position:relative;z-index:0;
+ width:min(1120px,calc(100% - 44px));max-width:1120px;
+ margin:12px auto 22px;
+ box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 100vmax #071426;
+ clip-path:inset(0 -100vmax);
+}
+@media(max-width:620px){
+ .site-footer{padding-left:14px;padding-right:14px}
+ .developer-contact{width:calc(100% - 28px);margin:10px auto 18px;}
+}
