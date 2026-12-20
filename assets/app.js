@@ -19,7 +19,7 @@ function setView(v){
  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
  $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
- $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));$('#nav')?.classList.remove('open');
+ $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
  if(v==='dashboard')return;
  if(v==='dqm'){renderDqm();return}
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
@@ -391,9 +391,20 @@ function init(){
  DB=db;DQM=dqm;const savedView=location.hash.slice(1);setView(cfg[savedView]||savedView==='dashboard'||savedView==='dqm'?savedView:'dashboard');$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
  }).catch(e=>{console.error('Singer Info initialization failed:',e);$('#loadError').textContent='Database could not load: '+(e?.message||String(e))+' — Please check your connection and reload.';$('#loadError')?.classList.remove('hidden')});
 }
-$$('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
+function closeMobileNav(){
+ $('#nav')?.classList.remove('open');document.body.classList.remove('nav-drawer-open');
+ $('#menu')?.setAttribute('aria-expanded','false');
+}
+$('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 $('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};$('#searchBtn').onclick=()=>$('#globalSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
-$('#menu').onclick=()=>$('#nav')?.classList.toggle('open');$('#dqmSearch').oninput=()=>{dqmPage=0;renderDqm()};$('#dqmCategory').onchange=()=>{dqmPage=0;renderDqm()};$('#dqmClear').onclick=()=>{$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm()};
+$('#menu').onclick=()=>{
+ const opening=!$('#nav')?.classList.contains('open');
+ $('#nav')?.classList.toggle('open',opening);
+ document.body.classList.toggle('nav-drawer-open',opening);
+ $('#menu')?.setAttribute('aria-expanded',String(opening));
+};
+$('#mobileNavBackdrop')?.addEventListener('click',closeMobileNav);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileNav()});$('#dqmSearch').oninput=()=>{dqmPage=0;renderDqm()};$('#dqmCategory').onchange=()=>{dqmPage=0;renderDqm()};$('#dqmClear').onclick=()=>{$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm()};
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#suggestions')?.classList.add('hidden')});init();
 
 
