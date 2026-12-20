@@ -1785,3 +1785,31 @@ body:not(.theme-dark) #maintenanceWorkspace .maintenance-back{color:#17657b;bord
 @media(max-width:820px){.si-underdev-page{min-height:calc(100vh - 85px)}.si-underdev-main{grid-template-columns:1fr;gap:8px;padding:25px 0}.si-underdev-art{height:280px;max-width:440px;width:100%;margin:auto}.si-underdev-robot{font-size:112px;top:22%}.si-underdev-gear{font-size:70px}.si-underdev-sign{font-size:13px}.si-underdev-copy{text-align:center;margin:auto}.si-underdev-copy h1{font-size:clamp(37px,9vw,58px)}.si-underdev-status{text-align:left}.si-underdev-footer{letter-spacing:1.5px}}
 @media(max-width:480px){.si-underdev-page{padding:0 15px 20px;border-radius:16px}.si-underdev-top{height:65px}.si-underdev-brand{gap:8px}.si-underdev-brandmark{width:31px;height:31px}.si-underdev-brand b{font-size:18px;letter-spacing:2px}.si-underdev-brand i{font-size:13px;padding-left:8px}.si-underdev-live{padding:7px 10px;font-size:10px}.si-underdev-art{height:225px}.si-underdev-robot{font-size:87px}.si-underdev-sign{font-size:10px;padding:10px 11px}.si-underdev-cone{border-left-width:27px;border-right-width:27px;border-bottom-width:80px}.si-underdev-laptop{width:130px;height:90px;font-size:30px}.si-underdev-gear{font-size:54px}.si-underdev-copy h1{margin:12px 0 18px;letter-spacing:-1px}.si-underdev-copy p{font-size:14px;line-height:1.8}.si-underdev-status{gap:8px;padding:13px;margin-top:20px}.si-underdev-status>div{font-size:21px;gap:8px}.si-underdev-status>div+div{padding-left:10px}.si-underdev-status span{font-size:10px}.si-underdev-status b{font-size:12px}.si-underdev-footer{font-size:9px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.si-underdev-orbit,.si-underdev-robot,.si-underdev-gear,.si-underdev-live i{animation:none!important}}
+
+
+/* Refined typography, alignment and spacing for the five maintenance pages. */
+#maintenanceWorkspace .si-underdev-page{font-family:Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;text-rendering:optimizeLegibility}
+#maintenanceWorkspace .si-underdev-top{gap:18px}
+#maintenanceWorkspace .si-underdev-main{align-items:center}
+#maintenanceWorkspace .si-underdev-copy{width:100%;min-width:0;padding:8px 0}
+#maintenanceWorkspace .si-underdev-copy h1{max-width:650px;margin:14px 0 22px;font-weight:780;line-height:1.12;overflow-wrap:anywhere}
+#maintenanceWorkspace .si-underdev-copy p{max-width:570px;margin:0 0 14px;line-height:1.9;letter-spacing:.005em}
+#maintenanceWorkspace .si-underdev-copy .si-underdev-sub{font-size:14px;line-height:1.85}
+#maintenanceWorkspace .si-underdev-status{max-width:570px;align-items:stretch}
+#maintenanceWorkspace .si-underdev-status>div{min-width:0;line-height:1.35}
+#maintenanceWorkspace .si-underdev-status span{min-width:0;overflow-wrap:anywhere}
+#maintenanceWorkspace .si-underdev-footer{line-height:1.8;letter-spacing:2px}
+@media(max-width:820px){
+ #maintenanceWorkspace .si-underdev-copy{padding:0 2px}
+ #maintenanceWorkspace .si-underdev-copy p,#maintenanceWorkspace .si-underdev-status{margin-left:auto;margin-right:auto}
+ #maintenanceWorkspace .si-underdev-copy h1{margin-left:auto;margin-right:auto}
+}
+@media(max-width:480px){
+ #maintenanceWorkspace .si-underdev-top{gap:8px}
+ #maintenanceWorkspace .si-underdev-brand>span:last-child{gap:7px}
+ #maintenanceWorkspace .si-underdev-copy h1{line-height:1.15;margin-bottom:16px}
+ #maintenanceWorkspace .si-underdev-copy p{font-size:13px;line-height:1.85}
+ #maintenanceWorkspace .si-underdev-status{grid-template-columns:1fr;gap:12px}
+ #maintenanceWorkspace .si-underdev-status>div+div{border-left:0;border-top:1px solid #4776a8;padding:12px 0 0}
+ #maintenanceWorkspace .si-underdev-footer{letter-spacing:1px}
+}
