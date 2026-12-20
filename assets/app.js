@@ -537,3 +537,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal')?.classList.contains('hidden')){el('adminPanel')?.classList.add('hidden')}});
  window.addEventListener('finder-db-ready',loadLiveFinderData);
 })();
+
+
+/* Persistent light/dark theme control */
+(()=> {
+ const body=document.body,button=document.getElementById('themeToggle');
+ if(!button)return;
+ const saved=localStorage.getItem('singer-info-theme');
+ if(saved==='dark')body.classList.add('theme-dark');
+ const paint=()=>{
+  const dark=body.classList.contains('theme-dark');
+  button.innerHTML=dark?'<span class="theme-toggle-icon">☀</span><span class="theme-toggle-label">Light mode</span>':'<span class="theme-toggle-icon">☾</span><span class="theme-toggle-label">Dark mode</span>';
+  button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  button.title=dark?'Switch to light theme':'Switch to dark theme';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#0b1728':'#ffffff');
+ };
+ paint();
+ button.addEventListener('click',()=>{
+  const dark=body.classList.toggle('theme-dark');
+  localStorage.setItem('singer-info-theme',dark?'dark':'light');
+  paint();
+ });
+})();
