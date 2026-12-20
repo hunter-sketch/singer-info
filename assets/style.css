@@ -1751,3 +1751,9 @@ body:not(.theme-dark) .site-footer .footer-bottom b{
   width:100%;margin:0;text-align:left;
  }
 }
+
+/* Top dashboard return action for all under-development workspaces. */
+#maintenanceWorkspace .maintenance-back{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;margin:0 auto 24px;padding:0 19px;border:1px solid rgba(93,205,226,.32);border-radius:13px;background:linear-gradient(135deg,rgba(33,119,148,.24),rgba(23,76,105,.18));color:#a9edf4;font-size:13px;font-weight:750;letter-spacing:.01em;box-shadow:0 7px 22px rgba(0,0,0,.12);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+#maintenanceWorkspace .maintenance-back:hover{transform:translateY(-2px);border-color:rgba(93,220,239,.62);background:linear-gradient(135deg,rgba(33,139,166,.34),rgba(23,91,120,.27))}
+body:not(.theme-dark) #maintenanceWorkspace .maintenance-back{color:#17657b;border-color:#b9dce5;background:linear-gradient(135deg,#e8f7fa,#f4fbfd);box-shadow:0 7px 20px rgba(25,91,112,.08)}
+@media(max-width:600px){#maintenanceWorkspace .maintenance-back{min-height:40px;margin-bottom:20px;padding:0 17px}}
