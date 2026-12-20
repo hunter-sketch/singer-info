@@ -1404,3 +1404,23 @@ body:not(.theme-dark).centers-view .sc-copy{
  background:#eaf4fb!important;color:#155d80!important;border-color:#cbdfea!important;
 }
 body.theme-dark.centers-view .sc-card{background:linear-gradient(155deg,#142740,#101e32)!important}
+
+
+/* Balanced footer and developer contact sizing */
+.site-footer{box-sizing:border-box;margin-top:34px;padding:0 22px}
+.site-footer .footer-top{min-height:78px;padding:17px 0;gap:20px}
+.site-footer .footer-bottom{min-height:0;padding:10px 0;line-height:1.45}
+.developer-contact{box-sizing:border-box;width:calc(100% - 44px);max-width:1120px;min-height:76px;margin:12px auto 22px;padding:13px 18px;border-radius:14px;gap:14px}
+.developer-avatar{width:46px;height:46px;flex-basis:46px;border-radius:12px}
+.developer-name{font-size:15px;line-height:1.25}
+.developer-note{font-size:11px;line-height:1.35}
+.developer-mail{font-size:10px;line-height:1.35}
+.developer-contact-btn{padding:9px 12px}
+@media(max-width:620px){
+ .site-footer{margin-top:28px;padding:0 14px}
+ .site-footer .footer-top{min-height:0;padding:18px 0 15px;gap:12px}
+ .site-footer .footer-bottom{padding:10px 0;gap:5px}
+ .developer-contact{width:auto;max-width:none;min-height:0;margin:10px 14px 18px;padding:12px;grid-template-columns:42px minmax(0,1fr);column-gap:10px;row-gap:7px}
+ .developer-avatar{width:42px;height:42px;flex-basis:42px}
+ .developer-contact-btn{grid-column:2;grid-row:2;justify-self:start}
+}
