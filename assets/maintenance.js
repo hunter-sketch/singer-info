@@ -15,12 +15,13 @@
     .si-m-card:before{content:"";position:absolute;inset:-1px auto auto 12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,#55d8ef,transparent);box-shadow:0 0 24px #38c9e8}
     .si-m-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;color:#dff8ff;font-weight:750;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
     .si-m-brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(89,218,240,.45);border-radius:11px;color:#6ce4f2;background:rgba(47,190,220,.1);font-size:18px}
-    .si-m-visual{position:relative;width:148px;height:148px;margin:0 auto 27px;display:grid;place-items:center}
-    .si-m-ring{position:absolute;inset:4px;border:1px solid rgba(88,207,234,.23);border-radius:50%;animation:si-m-spin 13s linear infinite}
+    .si-m-visual{position:relative;width:220px;height:210px;margin:0 auto 20px;display:grid;place-items:center}
+    .si-m-ring{position:absolute;inset:20px 13px;border:1px solid rgba(88,207,234,.23);border-radius:50%;animation:si-m-spin 18s linear infinite}
     .si-m-ring:before,.si-m-ring:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#6be5f3;box-shadow:0 0 17px #54d8ee}
     .si-m-ring:before{top:15px;left:25px}.si-m-ring:after{right:7px;bottom:38px;width:6px;height:6px}
-    .si-m-ring2{position:absolute;inset:19px;border:1px dashed rgba(91,184,220,.35);border-radius:50%;animation:si-m-spin 18s linear infinite reverse}
-    .si-m-core{width:83px;height:83px;display:grid;place-items:center;border-radius:26px;border:1px solid rgba(101,222,241,.36);background:linear-gradient(145deg,rgba(54,184,215,.22),rgba(31,79,118,.28));box-shadow:0 0 42px rgba(47,190,220,.13),inset 0 1px rgba(255,255,255,.1);color:#83eafa;font-size:37px}
+    .si-m-ring2{position:absolute;inset:34px 28px;border:1px dashed rgba(91,184,220,.35);border-radius:50%;animation:si-m-spin 24s linear infinite reverse}
+    .si-m-robot{position:relative;z-index:1;width:190px;height:190px;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,190,230,.2));animation:si-m-float 4s ease-in-out infinite}
+    @keyframes si-m-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
     .si-m-status{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(91,207,228,.22);border-radius:999px;background:rgba(36,159,190,.1);color:#8ce8f4;font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
     .si-m-dot{width:7px;height:7px;border-radius:50%;background:#55d9e9;box-shadow:0 0 12px #55d9e9;animation:si-m-pulse 1.6s ease-in-out infinite}
     .si-m-title{margin:20px 0 12px;font-size:clamp(27px,5vw,40px);line-height:1.14;letter-spacing:-.035em;font-weight:760}
@@ -32,7 +33,7 @@
     .si-m-refresh:hover{transform:translateY(-2px);filter:brightness(1.12)}
     .si-m-footer{margin-top:23px;color:#617e96;font-size:11px;letter-spacing:.04em}
     @keyframes si-m-spin{to{transform:rotate(360deg)}}@keyframes si-m-pulse{50%{opacity:.45;transform:scale(.78)}}
-    @media(max-width:480px){#si-maintenance{padding:16px 12px}.si-m-card{border-radius:24px;padding:28px 20px}.si-m-visual{width:126px;height:126px}.si-m-core{width:72px;height:72px;border-radius:22px;font-size:32px}.si-m-copy{font-size:14px}}
+    @media(max-width:480px){#si-maintenance{padding:16px 12px}.si-m-card{border-radius:24px;padding:28px 20px}.si-m-visual{width:190px;height:180px;margin-bottom:14px}.si-m-robot{width:166px;height:166px}.si-m-copy{font-size:14px}}
     @media(prefers-reduced-motion:reduce){.si-m-ring,.si-m-ring2,.si-m-dot{animation:none}}
   `;
   const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
@@ -40,7 +41,19 @@
   screen.innerHTML=`
     <section class="si-m-card" aria-labelledby="si-m-title">
       <div class="si-m-brand"><span class="si-m-brand-mark">S</span> SINGER INFO PORTAL</div>
-      <div class="si-m-visual" aria-hidden="true"><div class="si-m-ring"></div><div class="si-m-ring2"></div><div class="si-m-core">✦</div></div>
+      <div class="si-m-visual" aria-hidden="true"><div class="si-m-ring"></div><div class="si-m-ring2"></div><svg class="si-m-robot" viewBox="0 0 220 220" role="img" aria-label="Friendly Singer Info helper robot">
+        <defs><linearGradient id="siRobotShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#91b5d4"/></linearGradient><linearGradient id="siRobotBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7af5ff"/><stop offset="1" stop-color="#078bbd"/></linearGradient><linearGradient id="siRobotVisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173653"/><stop offset="1" stop-color="#061426"/></linearGradient></defs>
+        <path d="M109 31 119 12l7 2-5 25" fill="none" stroke="#b9d9ed" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="12" r="9" fill="#54e8fa" stroke="#bafaff" stroke-width="3"/>
+        <path d="M48 81c-13-8-17 7-12 17l10 19c5 9 18 9 23 0l7-12M171 82c13-8 17 7 12 17l-10 19c-5 9-18 9-23 0l-7-12" fill="none" stroke="#a9c7df" stroke-width="12" stroke-linecap="round"/>
+        <rect x="65" y="62" width="90" height="75" rx="27" fill="url(#siRobotShell)" stroke="#7da9ca" stroke-width="3"/><rect x="75" y="75" width="70" height="48" rx="17" fill="url(#siRobotVisor)" stroke="#4bd9ef" stroke-width="2"/>
+        <path d="M91 97q7-12 14 0M115 97q7-12 14 0" fill="none" stroke="#6cf1ff" stroke-width="5" stroke-linecap="round"/><path d="M101 108q9 8 18 0" fill="none" stroke="#6cf1ff" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="65" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/><circle cx="155" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/>
+        <path d="M83 139h54l13 42q-34 20-80 0z" fill="url(#siRobotShell)" stroke="#7da9ca" stroke-width="3"/><circle cx="110" cy="158" r="12" fill="#0b2b47" stroke="#39d9f2" stroke-width="4"/><circle cx="110" cy="158" r="4" fill="#8effff"/>
+        <path d="M84 177 74 198q-2 8 7 9h24q8-3 5-11l-7-18M136 177l10 21q2 8-7 9h-24q-8-3-5-11l7-18" fill="url(#siRobotShell)" stroke="#7da9ca" stroke-width="3"/>
+        <path d="m48 140-16 21q-5 8 4 13l10 4 18-25M172 140l16 21q5 8-4 13l-10 4-18-25" fill="url(#siRobotShell)" stroke="#7da9ca" stroke-width="5" stroke-linecap="round"/>
+        <path d="m30 150 15-7 13 9-7 15-16 3z" fill="url(#siRobotBlue)" stroke="#8cf6ff" stroke-width="2"/><path d="m179 150 12-7 10 11-7 15-14 1z" fill="url(#siRobotBlue)" stroke="#8cf6ff" stroke-width="2"/>
+        <path d="M20 184h24M176 184h24" stroke="#55e8fa" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </svg></div>
       <div class="si-m-status"><span class="si-m-dot"></span> UNDER DEVELOPMENT</div>
       <h1 class="si-m-title" id="si-m-title">We’re making things<br><span>better for you.</span></h1>
       <p class="si-m-copy">Singer Info Portal is currently being upgraded with new improvements. We’re working behind the scenes to make your experience smoother, faster, and more reliable.</p>
