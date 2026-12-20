@@ -397,12 +397,12 @@ function closeMobileNav(){
 }
 $('[data-nav]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.nav)));window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 $('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};$('#searchBtn').onclick=()=>$('#globalSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
-$('#menu').onclick=()=>{
+if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
  $('#nav')?.classList.toggle('open',opening);
  document.body.classList.toggle('nav-drawer-open',opening);
  $('#menu')?.setAttribute('aria-expanded',String(opening));
-};
+};}
 $('#mobileNavBackdrop')?.addEventListener('click',closeMobileNav);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileNav()});$('#dqmSearch').oninput=()=>{dqmPage=0;renderDqm()};$('#dqmCategory').onchange=()=>{dqmPage=0;renderDqm()};$('#dqmClear').onclick=()=>{$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm()};
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#suggestions')?.classList.add('hidden')});init();
@@ -574,7 +574,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
 /* Persistent light/dark theme control */
 (()=> {
  const body=document.body,button=document.getElementById('themeToggle');
- if(!button)return;
+ if(!button||button.dataset.siBound)return;
+ button.dataset.siBound='1';
  const saved=localStorage.getItem('singer-info-theme');
  if(saved==='dark')body.classList.add('theme-dark');
  const paint=()=>{
