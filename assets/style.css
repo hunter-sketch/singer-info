@@ -1627,3 +1627,45 @@ body:not(.theme-dark) .site-footer .developer-contact-btn{
 }
 body:not(.theme-dark) .site-footer .footer-bottom{border-top-color:#b9d0da;color:#657e90}
 body:not(.theme-dark) .site-footer .footer-bottom b{color:#087f8d}
+
+
+/* Mobile navigation drawer — slides in from the left */
+.mobile-nav-backdrop{display:none}
+@media(max-width:900px){
+ body.nav-drawer-open{overflow:hidden}
+ .top{flex-wrap:nowrap;align-items:center}
+ .top #nav{
+  position:fixed;z-index:61;top:0;left:0;bottom:0;
+  width:min(84vw,320px);height:100dvh;max-height:100dvh;
+  margin:0;padding:86px 16px 24px;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  gap:8px;overflow-y:auto;overscroll-behavior:contain;
+  background:#0b1b2c;border:0;border-right:1px solid #29465e;
+  box-shadow:18px 0 48px #02091455;
+  transform:translateX(-105%);visibility:hidden;pointer-events:none;
+  transition:transform .28s cubic-bezier(.22,.8,.24,1),visibility .28s;
+ }
+ body:not(.theme-dark) .top #nav{background:#fff;border-right-color:#dce6ed;box-shadow:18px 0 48px #183a5b20}
+ .top #nav.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+ .top #nav .nav,.top #nav .workspace-shortcut{
+  width:100%;min-height:46px;justify-content:flex-start;
+  padding:0 14px;border-radius:11px;font-size:13px;text-align:left;
+ }
+ .top #nav .nav{color:#c5d5e4;background:#ffffff08;border-color:#ffffff10}
+ .top #nav .nav:hover,.top #nav .nav.active{color:#91edf0;background:#12394b;border-color:#286174}
+ body:not(.theme-dark) .top #nav .nav{color:#3e586d;background:#f5f8fa;border-color:#e4ebf0}
+ body:not(.theme-dark) .top #nav .nav:hover,body:not(.theme-dark) .top #nav .nav.active{color:#087f8d;background:#e8f5f5;border-color:#c9e5e6}
+ .top #nav .workspace-shortcut{border-width:1px}
+ .mobile-nav-backdrop{
+  display:block;position:fixed;z-index:60;inset:0;
+  background:rgba(2,10,20,.54);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .24s ease,visibility .24s;
+ }
+ body.nav-drawer-open .mobile-nav-backdrop{opacity:1;visibility:visible;pointer-events:auto}
+ .top .menu{position:relative;z-index:62;margin-left:0;width:42px;height:42px;display:grid;place-items:center;font-size:20px}
+ .top .theme-toggle{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .top #nav,.mobile-nav-backdrop{transition:none!important}
+}
