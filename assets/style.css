@@ -1813,3 +1813,48 @@ body:not(.theme-dark) #maintenanceWorkspace .maintenance-back{color:#17657b;bord
  #maintenanceWorkspace .si-underdev-status>div+div{border-left:0;border-top:1px solid #4776a8;padding:12px 0 0}
  #maintenanceWorkspace .si-underdev-footer{letter-spacing:1px}
 }
+
+
+/* Compact layout: keep the under-development panel focused and avoid excessive empty space. */
+#maintenanceWorkspace .si-underdev-page{width:100%;max-width:1120px;min-height:0;margin:18px auto 28px;padding:0 clamp(18px,3vw,38px) 14px;border-radius:18px}
+#maintenanceWorkspace .si-underdev-top{height:62px}
+#maintenanceWorkspace .si-underdev-main{min-height:0;grid-template-columns:minmax(220px,.78fr) minmax(300px,1.22fr);gap:clamp(18px,3vw,42px);padding:20px 0 12px}
+#maintenanceWorkspace .si-underdev-art{height:260px}
+#maintenanceWorkspace .si-underdev-orbit{width:190px;height:190px;box-shadow:0 0 0 18px #087bff0b,0 0 0 38px #087bff08}
+#maintenanceWorkspace .si-underdev-gear{font-size:65px;top:4px}
+#maintenanceWorkspace .si-underdev-robot{font-size:100px}
+#maintenanceWorkspace .si-underdev-sign{font-size:13px;padding:11px 13px}
+#maintenanceWorkspace .si-underdev-cone{border-left-width:29px;border-right-width:29px;border-bottom-width:86px}
+#maintenanceWorkspace .si-underdev-laptop{width:145px;height:100px;font-size:32px}
+#maintenanceWorkspace .si-underdev-copy h1{font-size:clamp(34px,4.2vw,52px);margin:10px 0 16px}
+#maintenanceWorkspace .si-underdev-copy p{font-size:15px;line-height:1.75;margin-bottom:10px}
+#maintenanceWorkspace .si-underdev-copy .si-underdev-sub{font-size:13px;line-height:1.7}
+#maintenanceWorkspace .si-underdev-status{margin-top:17px;padding:14px;gap:12px}
+#maintenanceWorkspace .si-underdev-footer{padding:12px 0 2px;font-size:10px}
+#maintenanceWorkspace .si-underdev-footer span{margin-top:8px;font-size:12px}
+@media(max-width:820px){
+ #maintenanceWorkspace .si-underdev-page{max-width:680px;margin:12px auto 22px;padding:0 22px 12px}
+ #maintenanceWorkspace .si-underdev-main{grid-template-columns:1fr;gap:0;padding:12px 0 8px}
+ #maintenanceWorkspace .si-underdev-art{height:205px;max-width:340px}
+ #maintenanceWorkspace .si-underdev-robot{font-size:82px}
+ #maintenanceWorkspace .si-underdev-gear{font-size:52px}
+ #maintenanceWorkspace .si-underdev-laptop{width:120px;height:82px}
+ #maintenanceWorkspace .si-underdev-copy h1{font-size:clamp(32px,7vw,46px);margin:8px 0 13px}
+ #maintenanceWorkspace .si-underdev-status{margin:14px auto 0}
+}
+@media(max-width:480px){
+ #maintenanceWorkspace .si-underdev-page{margin:8px auto 18px;padding:0 14px 10px}
+ #maintenanceWorkspace .si-underdev-top{height:55px}
+ #maintenanceWorkspace .si-underdev-art{height:175px}
+ #maintenanceWorkspace .si-underdev-robot{font-size:68px}
+ #maintenanceWorkspace .si-underdev-gear{font-size:42px}
+ #maintenanceWorkspace .si-underdev-laptop{width:100px;height:70px;font-size:25px}
+ #maintenanceWorkspace .si-underdev-sign{font-size:9px;padding:8px 9px}
+ #maintenanceWorkspace .si-underdev-copy h1{font-size:clamp(29px,8vw,38px);margin:7px 0 11px}
+ #maintenanceWorkspace .si-underdev-copy p{font-size:13px;line-height:1.7}
+ #maintenanceWorkspace .si-underdev-status{grid-template-columns:1fr;gap:9px;padding:11px}
+ #maintenanceWorkspace .si-underdev-status>div{font-size:19px}
+ #maintenanceWorkspace .si-underdev-status>div+div{border-left:0;border-top:1px solid #4776a8;padding:9px 0 0}
+ #maintenanceWorkspace .si-underdev-footer{font-size:8px;letter-spacing:1px}
+ #maintenanceWorkspace .si-underdev-footer span{font-size:11px}
+}
