@@ -39,7 +39,7 @@ function setView(v){
    <div class="si-underdev-top"><div class="si-underdev-brand"><span class="si-underdev-brandmark">S</span><span><b>SINGER</b><i>Info Portal</i></span></div><span class="si-underdev-live"><i></i> Maintenance Mode</span></div>
    <div class="si-underdev-main">
     <div class="si-underdev-art" aria-hidden="true"><div class="si-underdev-orbit"></div><div class="si-underdev-gear">⚙</div><div class="si-underdev-sign">WORK<br>IN PROGRESS</div><div class="si-underdev-cone"></div><div class="si-underdev-laptop"><span>⚙</span><i></i></div><div class="si-underdev-robot">🤖</div></div>
-    <div class="si-underdev-copy"><div class="si-underdev-kicker">SINGER INFO PORTAL</div><h1>Under <span>Development</span></h1><p>আমরা বর্তমানে <b>${name}</b> বিভাগে কিছু গুরুত্বপূর্ণ আপডেট ও উন্নয়নের কাজ করছি। তাই বিভাগটি সাময়িকভাবে বন্ধ রয়েছে।</p><p class="si-underdev-sub">অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন। কাজ সম্পন্ন হলে আরও সুন্দর ও হালনাগাদ অভিজ্ঞতা নিয়ে ফিরে আসব।</p>
+    <div class="si-underdev-copy"><div class="si-underdev-kicker">SINGER INFO PORTAL</div><h1>Under <span>Development</span></h1><p>আমরা বর্তমানে <b>${name}</b> বিভাগে কিছু গুরুত্বপূর্ণ আপডেট ও উন্নয়নের কাজ করছি। তাই বিভাগটি সাময়িকভাবে বন্ধ রয়েছে।</p><p class="si-underdev-sub">কাজ সম্পন্ন হলে আরও সুন্দর ও হালনাগাদ অভিজ্ঞতা নিয়ে ফিরে আসব।</p>
      <div class="si-underdev-status"><div>◷ <span>আনুমানিক সময়:<b>শীঘ্রই জানানো হবে</b></span></div><div>♡ <span>আপনাদের সহযোগিতার জন্য<b>ধন্যবাদ!</b></span></div></div>
     </div>
    </div>
