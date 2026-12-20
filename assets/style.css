@@ -816,3 +816,10 @@ body.theme-dark footer{background:#06101e}
  #knowledgeWorkspace .kb-global-search{padding:11px;margin-bottom:7px}
  #knowledgeWorkspace .kb-sheet-heading{padding:6px 1px}
 }
+
+/* Keep Knowledge Bank navigation label teal, not near-white */
+#nav .nav[data-nav="knowledge"].active,
+body.theme-dark #nav .nav[data-nav="knowledge"].active{
+  color:#35c7d5!important;
+  font-weight:750;
+}
