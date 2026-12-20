@@ -575,7 +575,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  const adminBtn=document.querySelector('.footer-admin');
  if(adminBtn){adminBtn.removeAttribute('aria-disabled');adminBtn.style.cursor='pointer';adminBtn.innerHTML='<span>♙</span><b>Admin Login</b><small>Secure access</small>';adminBtn.setAttribute('role','button');adminBtn.tabIndex=0;adminBtn.onclick=showAdmin;adminBtn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAdmin()}}}
  sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal')?.classList.contains('hidden')){el('adminPanel')?.classList.add('hidden')}});
- window.addEventListener('finder-db-ready',()=>{if(view==='models'||view==='warranty')loadLiveFinderData()});\n window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
+ window.addEventListener('finder-db-ready',()=>{if(view==='models'||view==='warranty')loadLiveFinderData()});
+ window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
 })();
 
 
