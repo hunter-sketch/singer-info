@@ -1266,3 +1266,30 @@ body.theme-dark .warranty-status small{color:#c2d3e3!important}
 body.theme-dark .warranty-physical-note p{color:#ffe1e5!important;opacity:1!important}
 body.theme-dark .muted{color:#b4c5d8!important;opacity:1!important}
 body.theme-dark input::placeholder,body.theme-dark textarea::placeholder{color:#a9bbce!important;opacity:1}
+
+
+/* DQM Light Mode: restore readable text on white message cards */
+body:not(.theme-dark) .dqm-card{
+ background:#fff!important;border-color:#dce6ef!important;color:#20384f!important;
+}
+body:not(.theme-dark) .dqm-card-head b{
+ color:#183b55!important;text-shadow:none!important;opacity:1!important;
+}
+body:not(.theme-dark) .dqm-tag{
+ color:#285d7a!important;background:#eaf5fb!important;border-color:#cfe3ed!important;
+ text-shadow:none!important;
+}
+body:not(.theme-dark) .dqm-lang{
+ background:#f5f9fc!important;border-color:#dce7ef!important;color:#263f55!important;
+}
+body:not(.theme-dark) .dqm-lang small{
+ color:#176b89!important;text-shadow:none!important;opacity:1!important;
+}
+body:not(.theme-dark) .dqm-lang .dqm-message,
+body:not(.theme-dark) .dqm-message{
+ color:#263f55!important;text-shadow:none!important;opacity:1!important;
+}
+body:not(.theme-dark) .dqm-card .copybtn,
+body:not(.theme-dark) .dqm-card button{
+ color:#126c7e!important;
+}
