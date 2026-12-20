@@ -71,9 +71,42 @@ async function openSheet(no){
   $("kbRows").innerHTML=bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
  }catch(e){$("kbRows").innerHTML='<div class="kb-empty">Source records could not be loaded: '+esc(e.message||e)+'</div>';$("kbRecordCount").textContent="Load error"}
 }
+
+let allKnowledgeRows=null;
+async function loadAllKnowledgeRows(){
+ if(allKnowledgeRows)return allKnowledgeRows;
+ const sb=window.__singerInfoSupabase;if(!sb)throw new Error("Source database is unavailable.");
+ const rows=[];let offset=0;
+ while(true){
+  const {data,error}=await sb.from("app_records").select("source_id,payload").eq("record_type","knowledge_row").order("id",{ascending:true}).range(offset,offset+999);
+  if(error)throw error;const batch=data||[];rows.push(...batch);if(batch.length<1000)break;offset+=1000;
+ }
+ allKnowledgeRows=rows;return rows;
+}
+function payloadText(v){if(v==null)return "";if(Array.isArray(v))return v.map(payloadText).join(" ");if(typeof v==="object")return Object.entries(v).map(([k,x])=>k+" "+payloadText(x)).join(" ");return String(v)}
+function sheetForPayload(p){const name=p?.sheet||p?.sheetName||p?.sheet_name||p?.worksheet||"";return sheets.find(s=>s.name.toLowerCase()===String(name).toLowerCase())}
+function resultMarkup(record){
+ const p=record.payload||{},s=sheetForPayload(p),raw=p.row??p.values??p.data??p;
+ let fields=Array.isArray(raw)?raw.map((v,i)=>({key:s?.columns?.[i]||("Column "+(i+1)),value:v})):raw&&typeof raw==="object"?Object.entries(raw).filter(([k])=>!["sheet","sheetName","sheet_name","worksheet"].includes(k)).map(([key,value])=>({key,value:Array.isArray(value)?value.join(", "):typeof value==="object"?JSON.stringify(value):value})):[{key:"Details",value:raw}];
+ fields=fields.filter(x=>x.value!==null&&x.value!==undefined&&String(x.value).trim()!=="");
+ return '<article class="kb-global-result"><div class="kb-result-meta"><span>'+esc(s?.group||"Knowledge Bank")+'</span><span>Sheet '+esc(s?String(s.no).padStart(2,"0"):"")+'</span></div><h4>'+esc(s?.name||p.sheet||"Knowledge Bank record")+'</h4><div class="kb-result-fields">'+fields.slice(0,12).map(x=>'<div><b>'+esc(x.key)+'</b><span>'+esc(x.value)+'</span></div>').join("")+'</div></article>';
+}
+async function runGlobalSearch(){
+ const q=$("kbGlobalSearch").value.trim().toLowerCase(),out=$("kbGlobalResults");
+ if(!q){out.innerHTML='<div class="kb-empty">Search across all Knowledge Bank sheets. Model Finder and Warranty Finder data are excluded.</div>';$("kbGlobalCount").textContent="";return}
+ const terms=q.split(/\s+/).filter(Boolean);out.innerHTML='<div class="kb-empty">Searching Knowledge Bank sheets…</div>';$("kbGlobalCount").textContent="Searching…";
+ try{const rows=await loadAllKnowledgeRows();const found=rows.filter(r=>{const t=payloadText(r.payload||{}).toLowerCase();return terms.every(term=>t.includes(term))});
+ $("kbGlobalCount").textContent=found.length.toLocaleString()+" matching Knowledge Bank records";
+ out.innerHTML=found.length?found.slice(0,200).map(resultMarkup).join(""):'<div class="kb-empty">No matching details found in Knowledge Bank. Try another keyword.</div>';
+ if(found.length>200)out.insertAdjacentHTML("beforeend",'<div class="kb-empty">Showing first 200 results. Add more specific keywords to narrow the results.</div>');
+ }catch(e){out.innerHTML='<div class="kb-empty">Search could not be completed: '+esc(e.message||e)+'</div>';$("kbGlobalCount").textContent="Search error"}
+}
+
 window.renderKnowledgeBank=()=>{renderNav();if(selected)openSheet(selected)};
 $("kbSearch").addEventListener("input",e=>{search=e.target.value.trim().toLowerCase();renderNav()});
+$("kbGlobalSearchForm").addEventListener("submit",e=>{e.preventDefault();runGlobalSearch()});
+$("kbGlobalClear").onclick=()=>{$("kbGlobalSearch").value="";runGlobalSearch();$("kbGlobalSearch").focus()};
 $("kbSearchClear").onclick=()=>{$("kbSearch").value="";search="";renderNav();$("kbSearch").focus()};
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)&&!$("knowledgeWorkspace").classList.contains("hidden")){e.preventDefault();$("kbSearch").focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)&&!$("knowledgeWorkspace").classList.contains("hidden")){e.preventDefault();$("kbGlobalSearch").focus()}});
 renderNav();
 })();

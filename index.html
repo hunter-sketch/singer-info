@@ -96,6 +96,12 @@
   <aside class="kb-sidebar"><div class="kb-side-title">SHEET DIRECTORY <span>23</span></div><div id="kbNavigation"></div></aside>
   <div class="kb-content">
    <div class="kb-searchbar"><span>⌕</span><input id="kbSearch" type="search" placeholder="Search sheet name, topic or source field..."><button id="kbSearchClear" type="button">Clear</button></div>
+   <form id="kbGlobalSearchForm" class="kb-global-search">
+    <div class="kb-global-title"><div><small>KNOWLEDGE BANK ONLY</small><b>Search all knowledge</b><span>Search across every sheet and group</span></div><span class="kb-global-icon">⌕</span></div>
+    <div class="kb-global-input"><input id="kbGlobalSearch" type="search" placeholder="e.g. Water Leakage, AC error, washing machine..." autocomplete="off"><button type="submit">Search</button><button id="kbGlobalClear" type="button" class="kb-global-clear">Clear</button></div>
+    <div class="kb-global-status"><span id="kbGlobalCount"></span><span>Only Knowledge Bank records</span></div>
+    <div id="kbGlobalResults"><div class="kb-empty">Search across all Knowledge Bank sheets. Model Finder and Warranty Finder data are excluded.</div></div>
+   </form>
    <div id="kbWelcome" class="kb-welcome"><div class="kb-welcome-icon">▤</div><h3>All knowledge, inside Singer Info</h3><p>Choose a sheet from the left menu. Its original name and order are preserved. Model Finder and Warranty Finder remain separate.</p><div class="kb-welcome-stats"><span><b>23</b> Sheets</span><span><b>7</b> Groups</span><span><b>01–23</b> Source order</span></div></div>
    <div id="kbSheetView" class="hidden"><div class="kb-sheet-heading"><span id="kbSerial"></span><div><small id="kbGroup"></small><h3 id="kbSheetTitle"></h3><p id="kbSheetDesc"></p></div></div><div class="kb-columns" id="kbColumns"></div><div class="kb-data-head"><div><small>ORIGINAL SOURCE CONTENT</small><h4>Sheet records</h4></div><span id="kbRecordCount">Loading…</span></div><div id="kbRows" class="kb-rows"></div></div>
   </div>
@@ -144,5 +150,5 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/app.js?v=20261219-nullguard2"></script>
-<script src="assets/knowledge-sidebar.js?v=20261219-kb1"></script>
+<script src="assets/knowledge-sidebar.js?v=20261220-global-search1"></script>
 </body></html>
