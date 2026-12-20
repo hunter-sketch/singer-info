@@ -1293,3 +1293,48 @@ body:not(.theme-dark) .dqm-card .copybtn,
 body:not(.theme-dark) .dqm-card button{
  color:#126c7e!important;
 }
+
+
+/* LIGHT THEME OVERRIDES — remove legacy dark-only warranty component colors */
+body:not(.theme-dark) .detail-eyebrow{
+ background:linear-gradient(120deg,#e6f3f8,#dceef5)!important;
+ color:#15516a!important;border-color:#b9d8e4!important;
+ box-shadow:0 4px 12px rgba(18,75,103,.08)!important;
+}
+body:not(.theme-dark) .modelpanel .detailgrid .warranty-detailrow,
+body:not(.theme-dark) .modelpanel .warranty-detailrow{
+ background:linear-gradient(135deg,#eaf5f8,#f4fafc)!important;
+ border:1px solid #c7dfe8!important;
+}
+body:not(.theme-dark) .modelpanel .warranty-detailrow b{
+ color:#356477!important;text-shadow:none!important;
+}
+body:not(.theme-dark) .modelpanel .warranty-detailrow span{
+ color:#173e55!important;text-shadow:none!important;
+}
+body:not(.theme-dark) .modelpanel .warranty-periods>span{
+ color:#294b63!important;
+}
+body:not(.theme-dark) .modelpanel .warranty-status{
+ background:linear-gradient(135deg,#fff,#f7fbfd)!important;
+ border:1px solid #d8e5ec!important;color:#29465d!important;
+ box-shadow:0 3px 10px rgba(20,55,80,.05)!important;
+}
+body:not(.theme-dark) .modelpanel .warranty-status b{color:#183b55!important}
+body:not(.theme-dark) .modelpanel .warranty-status small{color:#5b7185!important}
+body:not(.theme-dark) .modelpanel .status.active{
+ background:#e2f8ed!important;border:1px solid #b9e8d0!important;color:#087447!important;
+}
+body:not(.theme-dark) .modelpanel .status.expired{
+ background:#ffebeb!important;border:1px solid #f3c7c7!important;color:#a92332!important;
+}
+body:not(.theme-dark) .modelpanel .no-warranty{
+ background:#fff6e8!important;border:1px solid #f0d9ad!important;color:#754b16!important;
+}
+body:not(.theme-dark) .modelpanel .clear-date-btn{
+ background:#e8f0f5!important;border:1px solid #c7d7e2!important;color:#24445b!important;
+}
+body:not(.theme-dark) .modelpanel .clear-date-btn:hover{background:#dceaf1!important}
+body.theme-dark .modelpanel .detail-eyebrow{
+ background:linear-gradient(120deg,#174b78,#176c83)!important;color:#e8f8ff!important;
+}
