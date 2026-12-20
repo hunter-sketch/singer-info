@@ -1338,3 +1338,26 @@ body:not(.theme-dark) .modelpanel .clear-date-btn:hover{background:#dceaf1!impor
 body.theme-dark .modelpanel .detail-eyebrow{
  background:linear-gradient(120deg,#174b78,#176c83)!important;color:#e8f8ff!important;
 }
+
+
+/* Dedicated Inbound and DQM development landing page */
+.query-knowledge-tiles .query-knowledge-card{
+ display:flex;width:100%;text-align:left;font:inherit;cursor:pointer;
+}
+.query-knowledge-tiles .query-knowledge-card:focus-visible{outline:3px solid #4d9ce8;outline-offset:4px}
+.maintenance-card{position:relative;overflow:hidden;isolation:isolate}
+.maintenance-card:before,.maintenance-card:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.maintenance-card:before{width:280px;height:280px;top:-145px;right:-85px;border:1px solid rgba(104,192,218,.22);box-shadow:0 0 0 22px rgba(104,192,218,.035),0 0 0 48px rgba(104,192,218,.025)}
+.maintenance-card:after{width:180px;height:180px;bottom:-115px;left:-65px;background:radial-gradient(circle,rgba(58,157,190,.16),transparent 70%)}
+.maintenance-icon{animation:siIconFloat 4s ease-in-out infinite}
+.maintenance-card h2{letter-spacing:-.6px}
+.maintenance-status{animation:siAccentGlow 3s ease-in-out infinite}
+body:not(.theme-dark) .maintenance-card{background:linear-gradient(145deg,#f4faff,#eaf4fb);border-color:#c9dce9;box-shadow:0 18px 45px rgba(25,72,105,.10)}
+body:not(.theme-dark) .maintenance-card h2{color:#183b55}
+body:not(.theme-dark) .maintenance-card p{color:#536d82}
+body:not(.theme-dark) .maintenance-card h3{color:#167d91}
+body:not(.theme-dark) .maintenance-eyebrow{color:#247d98}
+body:not(.theme-dark) .maintenance-icon{background:#e1f3f7;border-color:#b9dfe8;color:#16859a}
+body:not(.theme-dark) .maintenance-status{background:#e4f4f5;border-color:#b8dfe1;color:#147886}
+.query-knowledge-tiles .query-knowledge-card{border:1px solid transparent}
+@media(prefers-reduced-motion:reduce){.maintenance-icon,.maintenance-status{animation:none!important}}
