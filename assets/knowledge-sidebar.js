@@ -67,7 +67,7 @@ async function openSheet(no){
  selected=no;const s=sheets.find(x=>x.no===no);if(!s)return;renderNav();
  $("kbWelcome").classList.add("hidden");$("kbSheetView").classList.remove("hidden");
  $("kbSerial").textContent=String(s.no).padStart(2,"0");$("kbGroup").textContent=s.group;$("kbSheetTitle").textContent=s.name;$("kbSheetDesc").textContent=s.desc;
- $("kbColumns").innerHTML=s.columns.map(c=>'<span>'+esc(c)+'</span>').join("");
+ $("kbColumns").innerHTML=s.columns.filter(c=>!/^visual reference images?$/i.test(c.trim())).map(c=>'<span>'+esc(c)+'</span>').join("");
  $("kbRows").innerHTML='<div class="kb-empty">Loading source records…</div>';$("kbRecordCount").textContent="Loading…";
  const sb=window.__singerInfoSupabase;
  if(!sb){$("kbRows").innerHTML='<div class="kb-empty">The source database is not available right now. Please reload and try again.</div>';$("kbRecordCount").textContent="Unavailable";return}
