@@ -45,7 +45,7 @@ function setView(v){
   }
   return;
 }
- $('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();
+ $('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();if(v==='models'||v==='warranty')window.dispatchEvent(new Event('finder-view-ready'));
 }
 function searchableModels(){
  const records=(DB.models||[]).map(m=>({...m,__dbRecordId:finderRecordIds.get(m)?.id||null,modelNameMatches:[...(m.modelNameMatches||[])]}));
@@ -331,7 +331,7 @@ function openInlineRecordEditor(model,warranty,modelRef,warrantyRef){
      });
      if(error)throw error;
     }
-    close();await loadLiveFinderData();toast('Model and warranty saved');
+    close();await loadLiveFinderData(true);toast('Model and warranty saved');
    }catch(error){message.textContent=error.message||'Save failed.'}
    finally{save.disabled=false}
   };
@@ -430,17 +430,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   }
   return rows;
  }
- async function loadLiveFinderData(){
-  try{
-   const [models,warranties]=await Promise.all([fetchAllFinderRecords('model'),fetchAllFinderRecords('warranty')]);
-   if(typeof DB!=='undefined'){
-    DB.models=models.map(x=>{const p=x.payload||{};finderRecordIds.set(p,{id:x.id,type:'model'});return p});
-    DB.warrantyRecords=warranties.map(x=>{const p=x.payload||{};finderRecordIds.set(p,{id:x.id,type:'warranty'});return p});
-    el('modelCount').textContent=DB.models.length.toLocaleString()+' records';
-    el('warrantyCount').textContent=DB.warrantyRecords.length.toLocaleString()+' records';
-    if(view==='models'||view==='warranty')render();
-   }
-  }catch(e){console.warn('Live finder data unavailable; static database remains active.',e)}
+ let finderLiveDataLoaded=false,finderLiveDataPromise=null;
+ async function loadLiveFinderData(force=false){
+  if(finderLiveDataPromise)return finderLiveDataPromise;
+  if(finderLiveDataLoaded&&!force)return;
+  finderLiveDataPromise=(async()=>{
+   try{
+    const [models,warranties]=await Promise.all([fetchAllFinderRecords('model'),fetchAllFinderRecords('warranty')]);
+    if(typeof DB!=='undefined'){
+     DB.models=models.map(x=>{const p=x.payload||{};finderRecordIds.set(p,{id:x.id,type:'model'});return p});
+     DB.warrantyRecords=warranties.map(x=>{const p=x.payload||{};finderRecordIds.set(p,{id:x.id,type:'warranty'});return p});
+     el('modelCount').textContent=DB.models.length.toLocaleString()+' records';
+     el('warrantyCount').textContent=DB.warrantyRecords.length.toLocaleString()+' records';
+     finderLiveDataLoaded=true;
+     if(view==='models'||view==='warranty')render();
+    }
+   }catch(e){console.warn('Live finder data unavailable; static database remains active.',e)}
+   finally{finderLiveDataPromise=null}
+  })();
+  return finderLiveDataPromise;
  }
  async function showAdmin(){
   el('adminModal')?.classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
@@ -502,19 +510,19 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   const submit=e.submitter;if(submit)submit.disabled=true;
   const {error}=await sb.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('id',editingRecord.id);
   if(submit)submit.disabled=false;if(error){el('adminEditMessage').textContent=error.message;return}
-  closeEdit();await loadAdminRecords();await loadLiveFinderData();
+  closeEdit();await loadAdminRecords();await loadLiveFinderData(true);
  };
  async function addRecord(){
   const type=el('adminType').value,source=prompt('New source ID (unique label):','new-'+Date.now());if(source===null)return;
   const raw=prompt('Enter record payload as JSON:',type==='model'?'{"sku":"","marketingCode":"","searchKeyword":"","brand":"","product":"","warranty":"","modelNameMatches":[]}':type==='warranty'?'{"model":"","product":"","category":"","warranty":""}':'{}');
   if(raw===null)return;let payload;try{payload=JSON.parse(raw)}catch(e){alert('Invalid JSON.');return}
   const {error}=await sb.from('app_records').insert({record_type:type,source_id:source,payload});
-  if(error){alert(error.message);return}adminPage=0;await loadAdminRecords();await loadLiveFinderData();
+  if(error){alert(error.message);return}adminPage=0;await loadAdminRecords();await loadLiveFinderData(true);
  }
  async function deleteRecord(id){
   if(!confirm('Delete record #'+id+'? This cannot be undone.'))return;
   const {error}=await sb.from('app_records').delete().eq('id',id);if(error){alert(error.message);return}
-  await loadAdminRecords();await loadLiveFinderData();
+  await loadAdminRecords();await loadLiveFinderData(true);
  }
  function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
  async function exportCsv(){
@@ -549,7 +557,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
    if(error){alert('Import paused safely after '+inserted+' new rows. '+skipped+' existing rows were skipped. Fix the reported issue and run the same CSV again; already imported source IDs will be skipped. Error: '+error.message);return}
    inserted+=Math.min(100,records.length-i);
   }
-  alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();await loadLiveFinderData();
+  alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();await loadLiveFinderData(true);
  }
  el('adminEditClose').onclick=closeEdit;el('adminEditCancel').onclick=closeEdit;
  el('adminAccountToggle').onclick=()=>el('adminAccountMenu')?.classList.toggle('hidden');
@@ -567,7 +575,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  const adminBtn=document.querySelector('.footer-admin');
  if(adminBtn){adminBtn.removeAttribute('aria-disabled');adminBtn.style.cursor='pointer';adminBtn.innerHTML='<span>♙</span><b>Admin Login</b><small>Secure access</small>';adminBtn.setAttribute('role','button');adminBtn.tabIndex=0;adminBtn.onclick=showAdmin;adminBtn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAdmin()}}}
  sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal')?.classList.contains('hidden')){el('adminPanel')?.classList.add('hidden')}});
- window.addEventListener('finder-db-ready',loadLiveFinderData);
+ window.addEventListener('finder-db-ready',()=>{if(view==='models'||view==='warranty')loadLiveFinderData()});\n window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
 })();
 
 
