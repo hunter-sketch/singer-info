@@ -794,3 +794,25 @@ body.theme-dark #knowledgeWorkspace .kb-record{background:#142b41;border-color:#
 body.theme-dark #knowledgeWorkspace .kb-record-field b{color:#9cb4c8}
 body.theme-dark #knowledgeWorkspace .kb-record-field span{color:#e2edf6}
 body.theme-dark footer{background:#06101e}
+
+
+/* Knowledge Bank compact spacing */
+#knowledgeWorkspace .kb-content{padding:12px;min-height:0}
+#knowledgeWorkspace .kb-global-search{margin-bottom:8px;padding:13px}
+#knowledgeWorkspace .kb-global-title{margin-bottom:8px}
+#knowledgeWorkspace .kb-global-status{margin:7px 1px}
+#knowledgeWorkspace .kb-sheet-heading{padding:7px 2px;gap:10px}
+#knowledgeWorkspace .kb-sheet-heading>span{width:42px;height:42px;border-radius:12px;font-size:17px}
+#knowledgeWorkspace .kb-sheet-heading h3{font-size:18px;margin:1px 0}
+#knowledgeWorkspace .kb-sheet-heading p{line-height:1.35}
+#knowledgeWorkspace .kb-columns{padding-bottom:8px}
+#knowledgeWorkspace .kb-data-head{margin:10px 0 7px}
+#knowledgeWorkspace .kb-image-gallery{margin:4px 0 12px}
+#knowledgeWorkspace .kb-image-card{padding:7px}
+#knowledgeWorkspace .kb-image-card img{max-height:460px}
+#knowledgeWorkspace .kb-columns:empty{display:none}
+@media(max-width:650px){
+ #knowledgeWorkspace .kb-content{padding:10px}
+ #knowledgeWorkspace .kb-global-search{padding:11px;margin-bottom:7px}
+ #knowledgeWorkspace .kb-sheet-heading{padding:6px 1px}
+}
