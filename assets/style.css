@@ -1535,3 +1535,41 @@ body.theme-dark.centers-view .sc-card{background:linear-gradient(155deg,#142740,
  .footer-horizon span,.site-footer .developer-contact:before,.site-footer .developer-contact:after,.site-footer .developer-avatar{animation:none!important}
  .site-footer .developer-contact-btn,.site-footer .developer-contact-btn span{transition:none!important}
 }
+
+
+/* Signature footer — precise baseline and edge alignment */
+.site-footer .footer-top{
+ display:flex;align-items:center;justify-content:space-between;
+}
+.site-footer .footer-brandline{align-items:center;min-height:46px}
+.site-footer .footer-brandline>span:last-child{display:flex;flex-direction:column;justify-content:center;min-height:46px}
+.site-footer .footer-brandline b{line-height:1.2;margin:0}
+.site-footer .footer-brandline small{line-height:1.25;margin-top:4px}
+.site-footer .footer-tagline{line-height:1.5}
+.site-footer .footer-admin{min-height:42px;align-items:center}
+.site-footer .developer-contact{box-sizing:border-box;align-items:center}
+.site-footer .developer-avatar{display:block;object-fit:cover;align-self:center}
+.site-footer .developer-details{display:flex;align-self:center;justify-content:center;min-width:0;line-height:1.45}
+.site-footer .developer-label,
+.site-footer .developer-name,
+.site-footer .developer-note,
+.site-footer .developer-mail{display:block;margin:0;text-align:left}
+.site-footer .developer-label{line-height:1.35}
+.site-footer .developer-name{line-height:1.35}
+.site-footer .developer-note,.site-footer .developer-mail{line-height:1.5}
+.site-footer .developer-contact-btn{align-self:center;line-height:1.2;white-space:nowrap}
+.site-footer .footer-bottom{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ justify-content:stretch;gap:12px;line-height:1.5;
+}
+.site-footer .footer-bottom>span{display:block;min-width:0;line-height:1.5}
+.site-footer .footer-bottom>span:last-child{text-align:right}
+@media(max-width:620px){
+ .site-footer .footer-top{align-items:flex-start}
+ .site-footer .footer-brandline>span:last-child{min-height:43px}
+ .site-footer .developer-contact{align-items:center;grid-template-columns:43px minmax(0,1fr)}
+ .site-footer .developer-details{align-self:center;justify-content:center}
+ .site-footer .developer-contact-btn{align-self:start;line-height:1.2}
+ .site-footer .footer-bottom{display:flex;align-items:flex-start;flex-direction:column;gap:5px}
+ .site-footer .footer-bottom>span:last-child{text-align:left}
+}
