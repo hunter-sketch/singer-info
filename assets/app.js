@@ -37,6 +37,7 @@ function setView(v){
   const [name,description]=labels[v]||['Singer Info','Information'];
   // The first render replaces this section's original markup; do not reference its removed crumb on later visits.
   $('#maintenanceWorkspace').innerHTML=`<div class="si-underdev-page">
+   <button class="maintenance-back" type="button" aria-label="Back to Dashboard">← <span>Back to Dashboard</span></button>
    <div class="si-underdev-top"><div class="si-underdev-brand"><span class="si-underdev-brandmark">S</span><span><b>SINGER</b><i>Info Portal</i></span></div><span class="si-underdev-live"><i></i> Maintenance Mode</span></div>
    <div class="si-underdev-main">
     <div class="si-underdev-art" aria-hidden="true"><div class="si-underdev-orbit"></div><div class="si-underdev-gear">⚙</div><div class="si-underdev-sign">WORK<br>IN PROGRESS</div><div class="si-underdev-cone"></div><div class="si-underdev-laptop"><span>⚙</span><i></i></div><div class="si-underdev-robot">🤖</div></div>
@@ -46,6 +47,7 @@ function setView(v){
    </div>
    <div class="si-underdev-footer"><div>TOGETHER FOR A BETTER SINGER EXPERIENCE</div><span>Designed and Developed by <b>Mahfuzur Rahman</b></span></div>
   </div>`;
+  $('#maintenanceWorkspace .maintenance-back').onclick=()=>setView('dashboard');
   return;
 }
 $('#sectionName').textContent=cfg[v][0];$('#sectionTitle').textContent=cfg[v][0];rows=getRows(v);render();if(v==='models'||v==='warranty')window.dispatchEvent(new Event('finder-view-ready'));
