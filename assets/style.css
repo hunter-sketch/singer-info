@@ -1958,3 +1958,8 @@ body:not(.theme-dark) .hero h1 span{
   color:transparent!important;
 }
 body:not(.theme-dark) .hero .eyebrow{color:#a9edff!important}
+
+
+/* Keep all supporting copy beneath the dashboard welcome heading white in Light Theme. */
+body:not(.theme-dark) .hero p,
+body:not(.theme-dark) .hero .hero-foot{color:#fff!important}
