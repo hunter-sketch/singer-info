@@ -2,7 +2,7 @@ const finderRecordIds=new WeakMap();
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null;
 const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null],'inbound-workspace':['Inbound Workspace',null],'dqm-workspace':['DQM Workspace',null]};
-const maintenanceViews=new Set(['shop-address','service-charge','shop-codes','inbound-workspace','dqm-workspace']);
+const maintenanceViews=new Set(['warranty','shop-address','service-charge','shop-codes','inbound-workspace','dqm-workspace']);
 const clean=x=>x==null?'':String(x).trim(), normalizeSearch=x=>clean(x).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g,''), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nonempty=r=>r?.some(x=>clean(x));
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
@@ -27,6 +27,7 @@ function setView(v){
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
  if(maintenanceViews.has(v)){
   const labels={
+   'warranty':['Warranty Finder','Warranty information'],
    'inbound-workspace':['Inbound','Inbound workspace'],
    'dqm-workspace':['DQM','DQM workspace'],
    'service-charge':['Service Charge','Service charge information'],
