@@ -1970,3 +1970,7 @@ body:not(.theme-dark) #maintenanceWorkspace .si-underdev-copy p,
 body:not(.theme-dark) #maintenanceWorkspace .si-underdev-copy .si-underdev-sub{
   color:#fff!important;
 }
+
+
+/* Light Theme: keep the word “Under” in the Under Development heading pure white. */
+body:not(.theme-dark) #maintenanceWorkspace .si-underdev-copy h1{color:#fff!important}
