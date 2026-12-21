@@ -33,6 +33,15 @@
     .si-m-refresh{margin-top:25px;min-height:45px;padding:0 22px;border:1px solid rgba(104,221,239,.35);border-radius:13px;background:linear-gradient(135deg,#147b9a,#155477);color:#effcff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(10,126,157,.18);transition:transform .2s,filter .2s}
     .si-m-refresh:hover{transform:translateY(-2px);filter:brightness(1.12)}
     .si-m-footer{margin-top:23px;color:#617e96;font-size:11px;letter-spacing:.04em}
+    .si-m-developer{display:flex;align-items:center;gap:11px;margin:22px auto 0;padding:11px 13px;width:min(100%,390px);text-align:left;border:1px solid rgba(105,191,220,.18);border-radius:14px;background:rgba(4,16,30,.48)}
+    .si-m-dev-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid rgba(95,220,239,.45);object-fit:cover}
+    .si-m-dev-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+    .si-m-dev-label{font-size:8px;font-weight:800;letter-spacing:.13em;color:#77dce9}
+    .si-m-dev-name{font-size:12px;font-weight:750;color:#e9f5ff}
+    .si-m-dev-mail{font-size:10px;color:#83dce9;text-decoration:none;overflow-wrap:anywhere}
+    .si-m-dev-link{flex:0 0 auto;padding:8px 10px;border:1px solid rgba(104,221,239,.25);border-radius:9px;background:rgba(40,160,190,.1);color:#dffaff;text-decoration:none;font-size:10px;font-weight:750}
+    .si-m-dev-link:hover{background:rgba(40,160,190,.2)}
+
     @keyframes si-m-spin{to{transform:rotate(360deg)}}@keyframes si-m-pulse{50%{opacity:.45;transform:scale(.78)}}
     @media(max-width:480px){#si-maintenance{padding:16px 12px}.si-m-card{border-radius:24px;padding:28px 20px}.si-m-visual{width:190px;height:180px;margin-bottom:14px}.si-m-robot{width:166px;height:166px}.si-m-copy{font-size:14px}}
     @media(prefers-reduced-motion:reduce){.si-m-ring,.si-m-ring2,.si-m-dot{animation:none}}
@@ -62,6 +71,11 @@
       <p class="si-m-note">আমরা ওয়েবসাইটে কিছু উন্নয়নমূলক কাজ করছি।<br>কাজ শেষ হলে আবার সবার জন্য চালু করা হবে।</p>
       <button class="si-m-refresh" type="button" onclick="location.reload()">Check Again ↻</button>
       <div class="si-m-footer">Thank you for your patience · Singer Info</div>
+      <div class="si-m-developer" aria-label="Developer contact">
+        <img class="si-m-dev-avatar" src="https://avatars.githubusercontent.com/u/186193147?v=4" alt="Developer profile">
+        <div class="si-m-dev-info"><span class="si-m-dev-label">DEVELOPED WITH CARE</span><span class="si-m-dev-name">Mahfuzur Rahman</span><a class="si-m-dev-mail" href="mailto:rahmahmahfuzur636@gmail.com">rahmahmahfuzur636@gmail.com</a></div>
+        <a class="si-m-dev-link" href="mailto:rahmahmahfuzur636@gmail.com">Contact ↗</a>
+      </div>
     </section>`;
   document.body.appendChild(screen);
 })();
