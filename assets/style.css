@@ -1858,3 +1858,24 @@ body:not(.theme-dark) #maintenanceWorkspace .maintenance-back{color:#17657b;bord
  #maintenanceWorkspace .si-underdev-footer{font-size:8px;letter-spacing:1px}
  #maintenanceWorkspace .si-underdev-footer span{font-size:11px}
 }
+
+
+/* Mobile drawer: force every navigation item onto its own full-width row. */
+@media (max-width: 900px){
+  .top #nav{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+  }
+  .top #nav > .nav,
+  .top #nav > .workspace-shortcut{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    align-self:stretch!important;
+  }
+}
