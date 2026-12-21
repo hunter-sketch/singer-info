@@ -1946,3 +1946,15 @@ body:not(.theme-dark) .site-footer .footer-bottom b{color:#087486!important}
 body:not(.theme-dark) .top #nav .nav{color:#405a72}
 body:not(.theme-dark) .top #nav .nav:hover,
 body:not(.theme-dark) .top #nav .nav.active{color:#087486}
+
+
+/* Preserve the original dashboard welcome hero typography in Light Theme.
+   The global light-theme heading contrast rule must not recolor this dark hero. */
+body:not(.theme-dark) .hero h1{color:#fff!important}
+body:not(.theme-dark) .hero h1 span{
+  background:linear-gradient(90deg,#9de9ff,#c4c2ff)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+}
+body:not(.theme-dark) .hero .eyebrow{color:#a9edff!important}
