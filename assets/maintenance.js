@@ -7,9 +7,10 @@
 
   const css = `
     :root{color-scheme:dark}
-    html,body{margin:0!important;min-height:100%;background:#06101f!important}
-    body{overflow:hidden!important}
-    #si-maintenance{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;padding:26px 18px;box-sizing:border-box;color:#edf6ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(24,104,145,.25),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(22,67,111,.22),transparent 38%),linear-gradient(145deg,#050d1a,#0a1a2e 55%,#071323)}
+    html,body{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;background:#06101f!important}
+    body{overflow:hidden!important;overscroll-behavior:none!important}
+    body>*:not(#si-maintenance){display:none!important;visibility:hidden!important}
+    #si-maintenance{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100svh!important;z-index:2147483647;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,3vh,26px) 18px;box-sizing:border-box;color:#edf6ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(24,104,145,.25),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(22,67,111,.22),transparent 38%),linear-gradient(145deg,#050d1a,#0a1a2e 55%,#071323)}
     #si-maintenance *{box-sizing:border-box}
     .si-m-card{position:relative;width:min(100%,650px);padding:clamp(26px,5vw,48px);text-align:center;border:1px solid rgba(111,204,235,.2);border-radius:30px;background:linear-gradient(145deg,rgba(16,38,61,.94),rgba(8,23,41,.96));box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.05);overflow:hidden}
     .si-m-card:before{content:"";position:absolute;inset:-1px auto auto 12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,#55d8ef,transparent);box-shadow:0 0 24px #38c9e8}
