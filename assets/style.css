@@ -1963,3 +1963,10 @@ body:not(.theme-dark) .hero .eyebrow{color:#a9edff!important}
 /* Keep all supporting copy beneath the dashboard welcome heading white in Light Theme. */
 body:not(.theme-dark) .hero p,
 body:not(.theme-dark) .hero .hero-foot{color:#fff!important}
+
+
+/* Under Development page: keep the explanatory text below its heading pure white in Light Theme. */
+body:not(.theme-dark) #maintenanceWorkspace .si-underdev-copy p,
+body:not(.theme-dark) #maintenanceWorkspace .si-underdev-copy .si-underdev-sub{
+  color:#fff!important;
+}
