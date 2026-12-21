@@ -2,7 +2,7 @@
    Set MAINTENANCE_MODE = true to show the under-development screen site-wide.
    Set it back to false to publish the normal website again. */
 (() => {
-  const MAINTENANCE_MODE = false;
+  const MAINTENANCE_MODE = true;
   if (!MAINTENANCE_MODE) return;
 
   const css = `
