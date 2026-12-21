@@ -1879,3 +1879,70 @@ body:not(.theme-dark) #maintenanceWorkspace .maintenance-back{color:#17657b;bord
     align-self:stretch!important;
   }
 }
+
+
+/* Light theme readability refinement: stronger foreground contrast without changing surfaces or dark mode. */
+body:not(.theme-dark){
+  color:#18324b!important;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.theme-dark) main{color:#18324b}
+body:not(.theme-dark) .brand{color:#173b5b}
+body:not(.theme-dark) .brand small{color:#526b82}
+body:not(.theme-dark) .nav{color:#405a72}
+body:not(.theme-dark) .nav:hover,
+body:not(.theme-dark) .nav.active{color:#075b9f;background:#e5f1fb}
+body:not(.theme-dark) .section-title h2,
+body:not(.theme-dark) h1,
+body:not(.theme-dark) h2,
+body:not(.theme-dark) h3{color:#173653}
+body:not(.theme-dark) .section-title small,
+body:not(.theme-dark) .crumb,
+body:not(.theme-dark) .section-title>span,
+body:not(.theme-dark) .count,
+body:not(.theme-dark) .match-note{color:#526b82!important;opacity:1}
+body:not(.theme-dark) .tile b,
+body:not(.theme-dark) .resulthead b,
+body:not(.theme-dark) .paneltop h3,
+body:not(.theme-dark) .model-name{color:#173653!important}
+body:not(.theme-dark) .tile small,
+body:not(.theme-dark) .tile strong,
+body:not(.theme-dark) .resultcard p,
+body:not(.theme-dark) .paneltop p,
+body:not(.theme-dark) .paneltop small,
+body:not(.theme-dark) .detailrow b,
+body:not(.theme-dark) .muted{color:#526b82!important;opacity:1!important}
+body:not(.theme-dark) .detailrow span,
+body:not(.theme-dark) .model-meta span{color:#203e58!important}
+body:not(.theme-dark) .resulthead span,
+body:not(.theme-dark) .dqm-tag{color:#285d7a}
+body:not(.theme-dark) .fieldsearch span,
+body:not(.theme-dark) .fieldsearch button{color:#526f89}
+body:not(.theme-dark) input,
+body:not(.theme-dark) select,
+body:not(.theme-dark) textarea,
+body:not(.theme-dark) .searchwrap input,
+body:not(.theme-dark) .fieldsearch input{color:#183b55}
+body:not(.theme-dark) input::placeholder,
+body:not(.theme-dark) textarea::placeholder{color:#687f94!important;opacity:1}
+body:not(.theme-dark) .empty{color:#526b82}
+body:not(.theme-dark) #pagination{color:#526b82}
+body:not(.theme-dark) .back,
+body:not(.theme-dark) #pagination button,
+body:not(.theme-dark) #dqmPagination button,
+body:not(.theme-dark) .textbtn,
+body:not(.theme-dark) .copybtn{color:#155d91}
+body:not(.theme-dark) .suggestion{color:#203e58}
+body:not(.theme-dark) .suggestion small{color:#5c7389}
+body:not(.theme-dark) footer small{color:#c0d2e4}
+body:not(.theme-dark) .footer-brand span,
+body:not(.theme-dark) .copyright{color:#c0d2e4}
+body:not(.theme-dark) .footer-contact a{color:#eaf5ff}
+body:not(.theme-dark) .site-footer .developer-note{color:#526b82!important}
+body:not(.theme-dark) .site-footer .developer-mail{color:#087486!important}
+body:not(.theme-dark) .site-footer .footer-bottom,
+body:not(.theme-dark) .site-footer .footer-bottom>span{color:#405d73!important}
+body:not(.theme-dark) .site-footer .footer-bottom b{color:#087486!important}
+body:not(.theme-dark) .top #nav .nav{color:#405a72}
+body:not(.theme-dark) .top #nav .nav:hover,
+body:not(.theme-dark) .top #nav .nav.active{color:#087486}
