@@ -45,7 +45,7 @@ function setView(v){
      <div class="si-underdev-status"><div>◷ <span>আনুমানিক সময়:<b>শীঘ্রই জানানো হবে</b></span></div><div>♡ <span>আপনাদের সহযোগিতার জন্য<b>ধন্যবাদ!</b></span></div></div>
     </div>
    </div>
-   <div class="si-underdev-footer"><div>TOGETHER FOR A BETTER SINGER EXPERIENCE</div><span>Designed and Developed by <b>Mahfuzur Rahman</b></span></div>
+   <div class="si-underdev-footer"><div>TOGETHER FOR A BETTER SINGER EXPERIENCE</div><span>Designed and Developed by <b>Team Hunter</b></span></div>
   </div>`;
   $('#maintenanceWorkspace .maintenance-back').onclick=()=>setView('dashboard');
   return;
