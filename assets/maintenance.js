@@ -5,7 +5,7 @@
 (() => {
   const hostname = window.location.hostname.toLowerCase();
   const IS_GITHUB_PAGES = hostname === "github.io" || hostname.endsWith(".github.io");
-  const MAINTENANCE_MODE = !IS_GITHUB_PAGES;
+  const MAINTENANCE_MODE = false; // Public website enabled
   if (!MAINTENANCE_MODE) return;
 
   const css = `
