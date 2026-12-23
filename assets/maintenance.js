@@ -48,6 +48,22 @@
     @keyframes si-m-spin{to{transform:rotate(360deg)}}@keyframes si-m-pulse{50%{opacity:.45;transform:scale(.78)}}
     @media(max-width:480px){#si-maintenance{padding:16px 12px}.si-m-card{border-radius:24px;padding:28px 20px}.si-m-visual{width:190px;height:180px;margin-bottom:14px}.si-m-robot{width:166px;height:166px}.si-m-copy{font-size:14px}}
     @media(prefers-reduced-motion:reduce){.si-m-ring,.si-m-ring2,.si-m-dot{animation:none}}
+    /* Refined bilingual maintenance experience */
+    #si-maintenance{background:radial-gradient(ellipse at 50% 0%,rgba(33,157,190,.24),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(64,100,185,.18),transparent 42%),linear-gradient(145deg,#030b17 0%,#081a2d 52%,#071326 100%)}
+    .si-m-card{width:min(100%,690px);padding:clamp(25px,5vw,50px);border:1px solid rgba(111,220,238,.24);border-radius:30px;background:linear-gradient(155deg,rgba(16,43,67,.97),rgba(7,22,40,.98));box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07)}
+    .si-m-brand{margin-bottom:20px;letter-spacing:.16em}
+    .si-m-visual{height:190px;margin-bottom:8px}
+    .si-m-status{padding:9px 15px;letter-spacing:.1em;background:rgba(41,179,195,.12);border-color:rgba(91,226,235,.3)}
+    .si-m-title{margin:20px 0 13px;font-size:clamp(29px,5.5vw,43px);line-height:1.22}
+    .si-m-title span{background:linear-gradient(90deg,#80eff2,#9abaff);background-clip:text;-webkit-background-clip:text}
+    .si-m-copy{max-width:520px;font-size:15px;line-height:1.9;color:#b7cadd}
+    .si-m-bangla{max-width:530px;margin:13px auto 0;color:#e2f3ff;font-size:clamp(15px,2.5vw,17px);font-weight:650;line-height:1.9;letter-spacing:0}
+    .si-m-note{max-width:500px;margin:0 auto;color:#8da9c0;font-size:13px;line-height:1.9}
+    .si-m-divider{margin:25px 0 19px}
+    .si-m-refresh{margin-top:23px;min-height:47px;padding:0 24px;border-radius:14px;background:linear-gradient(120deg,#087f9d,#1765a0);border-color:rgba(112,229,240,.48);font-size:13px}
+    .si-m-footer{margin-top:21px;font-size:11px}
+    .si-m-developer{margin-top:20px}
+    @media(max-width:480px){.si-m-card{padding:25px 18px;border-radius:24px}.si-m-visual{height:165px}.si-m-robot{width:155px;height:155px}.si-m-title{font-size:29px}.si-m-copy{font-size:13px;line-height:1.8}.si-m-bangla{font-size:15px}.si-m-note{font-size:12px}}
   `;
   const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
   const screen=document.createElement("main");screen.id="si-maintenance";screen.setAttribute("role","main");
@@ -67,17 +83,18 @@
         <path d="m30 150 15-7 13 9-7 15-16 3z" fill="url(#siRobotBlue)" stroke="#8cf6ff" stroke-width="2"/><path d="m179 150 12-7 10 11-7 15-14 1z" fill="url(#siRobotBlue)" stroke="#8cf6ff" stroke-width="2"/>
         <path d="M20 184h24M176 184h24" stroke="#55e8fa" stroke-width="3" stroke-linecap="round" opacity=".8"/>
       </svg></div>
-      <div class="si-m-status"><span class="si-m-dot"></span> UNDER DEVELOPMENT</div>
-      <h1 class="si-m-title" id="si-m-title">We’re making things<br><span>better for you.</span></h1>
-      <p class="si-m-copy">Singer Info Portal is currently being upgraded with new improvements. We’re working behind the scenes to make your experience smoother, faster, and more reliable.</p>
+      <div class="si-m-status"><span class="si-m-dot"></span> WEBSITE UNDER DEVELOPMENT · ওয়েবসাইটে কাজ চলছে</div>
+      <h1 class="si-m-title" id="si-m-title">আমরা তৈরি করছি<br><span>আরও উন্নত একটি অভিজ্ঞতা</span></h1>
+      <p class="si-m-copy">Singer Info Portal is temporarily unavailable while we improve the website. Our team is working to make your experience smoother, faster and more reliable.</p>
+      <p class="si-m-bangla" lang="bn">আমরা ওয়েবসাইটের তথ্য, ফিচার ও পারফরম্যান্স উন্নত করার কাজ করছি। কাজ সম্পন্ন হলে সবার জন্য আবার চালু করা হবে।</p>
       <div class="si-m-divider"></div>
-      <p class="si-m-note">আমরা ওয়েবসাইটে কিছু উন্নয়নমূলক কাজ করছি।<br>কাজ শেষ হলে আবার সবার জন্য চালু করা হবে।</p>
-      <button class="si-m-refresh" type="button" onclick="location.reload()">Check Again ↻</button>
-      <div class="si-m-footer">Thank you for your patience · Singer Info</div>
+      <p class="si-m-note" lang="bn">সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।<br>আপনার ধৈর্য ও সহযোগিতার জন্য ধন্যবাদ।</p>
+      <button class="si-m-refresh" type="button" onclick="location.reload()">আবার চেষ্টা করুন ↻</button>
+      <div class="si-m-footer">ধন্যবাদ আপনার সঙ্গে থাকার জন্য · SINGER INFO</div>
       <div class="si-m-developer" aria-label="Developer contact">
         <img class="si-m-dev-avatar" src="https://avatars.githubusercontent.com/u/186193147?v=4" alt="Developer profile">
-        <div class="si-m-dev-info"><span class="si-m-dev-label">DEVELOPED WITH CARE</span><span class="si-m-dev-name">Mahfuzur Rahman</span><a class="si-m-dev-mail" href="mailto:rahmahmahfuzur636@gmail.com">rahmahmahfuzur636@gmail.com</a></div>
-        <a class="si-m-dev-link" href="mailto:rahmahmahfuzur636@gmail.com">Contact ↗</a>
+        <div class="si-m-dev-info"><span class="si-m-dev-label">DESIGNED &amp; DEVELOPED WITH CARE</span><span class="si-m-dev-name">Mahfuzur Rahman</span><a class="si-m-dev-mail" href="mailto:rahmahmahfuzur636@gmail.com">rahmahmahfuzur636@gmail.com</a></div>
+        <a class="si-m-dev-link" href="mailto:rahmahmahfuzur636@gmail.com">যোগাযোগ ↗</a>
       </div>
     </section>`;
   document.body.appendChild(screen);
