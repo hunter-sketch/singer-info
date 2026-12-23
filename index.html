@@ -220,6 +220,50 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
 @media(max-width:850px){#siEmergencyRecovery{padding:20px}#siEmergencyRecovery .si-recovery-layout{grid-template-columns:1fr;gap:0}#siEmergencyRecovery .si-recovery-art{min-height:340px;max-height:380px}#siEmergencyRecovery .si-recovery-content{max-width:720px;margin:0 auto}#siEmergencyRecovery .si-recovery-alert{font-size:72px}#siEmergencyRecovery h2{font-size:clamp(27px,5vw,40px)}#siEmergencyRecovery .si-recovery-footer{margin-top:24px}}
 @media(max-width:560px){#siEmergencyRecovery{padding:16px 13px}#siEmergencyRecovery .si-recovery-top{align-items:flex-start}#siEmergencyRecovery .si-recovery-wordmark{font-size:19px;letter-spacing:2px;gap:8px}#siEmergencyRecovery .si-recovery-wordmark span{font-size:15px;padding-left:9px}#siEmergencyRecovery .si-recovery-status{padding:9px 11px;font-size:10px;gap:7px}#siEmergencyRecovery .si-status-dot{width:7px;height:7px}#siEmergencyRecovery .si-recovery-art{min-height:265px;max-height:280px}#siEmergencyRecovery .si-art-monitor{top:13%;height:60%}#siEmergencyRecovery .si-art-database{bottom:8%}#siEmergencyRecovery .si-art-cone{transform:scale(.7);transform-origin:bottom left}#siEmergencyRecovery .si-recovery-robot{width:58%;bottom:3%}#siEmergencyRecovery .si-recovery-content{padding:0}#siEmergencyRecovery .si-recovery-alert{font-size:62px;margin-bottom:7px}#siEmergencyRecovery h2{font-size:26px;margin-bottom:12px}#siEmergencyRecovery p{font-size:14px;line-height:1.75}#siEmergencyRecovery .si-recovery-divider{margin:23px 0 19px}#siEmergencyRecovery .si-recovery-actions{grid-template-columns:1fr;gap:10px}#siEmergencyRecovery .si-recovery-actions a,#siEmergencyRecovery .si-recovery-actions button{min-height:65px;font-size:14px}#siEmergencyRecovery .si-action-icon{font-size:24px}#siEmergencyRecovery .si-recovery-footer{margin-top:22px;font-size:13px}#siEmergencyRecovery .si-recovery-credit{margin-top:17px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#siEmergencyRecovery *{animation:none!important;transition:none!important}}
+
+/* Isolate recovery layout from global site component styles */
+#siEmergencyRecovery{width:100%!important;min-height:100vh!important;min-height:100dvh!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;padding:28px clamp(20px,4.2vw,64px)!important;margin:0!important;border:0!important;border-radius:0!important}
+#siEmergencyRecovery.si-visible{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important}
+#siEmergencyRecovery header.si-recovery-top{position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important;max-width:1500px!important;min-height:58px!important;margin:0 auto 18px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#siEmergencyRecovery .si-recovery-wordmark{display:flex!important;flex-direction:row!important;align-items:center!important;white-space:nowrap!important}
+#siEmergencyRecovery .si-recovery-wordmark span{display:inline-block!important}
+#siEmergencyRecovery main.si-recovery-layout{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;grid-auto-flow:row!important;align-items:center!important;justify-content:normal!important;gap:clamp(28px,4vw,64px)!important;width:100%!important;max-width:1450px!important;min-width:0!important;min-height:0!important;flex:1 0 auto!important;margin:auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#siEmergencyRecovery section.si-recovery-art{position:relative!important;display:block!important;flex:none!important;width:100%!important;min-width:0!important;height:480px!important;min-height:480px!important;max-height:none!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}
+#siEmergencyRecovery section.si-recovery-content{position:relative!important;display:block!important;flex:none!important;width:100%!important;max-width:720px!important;min-width:0!important;margin:0 auto!important;padding:12px 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#siEmergencyRecovery .si-recovery-alert{display:block!important;position:relative!important;width:100%!important;margin:0 auto 14px!important;padding:0!important;text-align:center!important}
+#siEmergencyRecovery h2{display:block!important;position:relative!important;width:100%!important;max-width:720px!important;margin:0 auto 20px!important;padding:0!important;text-align:center!important;white-space:normal!important}
+#siEmergencyRecovery p{display:block!important;position:relative!important;width:100%!important;max-width:690px!important;margin:0 auto!important;padding:0!important;text-align:center!important;white-space:normal!important}
+#siEmergencyRecovery .si-recovery-divider{display:block!important;width:100%!important;max-width:none!important;margin:35px 0 28px!important;padding:0!important}
+#siEmergencyRecovery .si-recovery-actions{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)!important;grid-auto-flow:row!important;align-items:stretch!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important}
+#siEmergencyRecovery .si-recovery-actions a,#siEmergencyRecovery .si-recovery-actions button{position:relative!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;white-space:normal!important}
+#siEmergencyRecovery .si-recovery-actions .si-recovery-backup[hidden]{display:none!important}
+#siEmergencyRecovery footer.si-recovery-footer{position:relative!important;inset:auto!important;display:block!important;flex:0 0 auto!important;width:100%!important;max-width:1050px!important;margin:28px auto 0!important;padding:0!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#siEmergencyRecovery .si-recovery-credit{display:block!important;width:100%!important;margin:25px auto 0!important}
+@media(max-width:850px){
+ #siEmergencyRecovery{padding:20px!important}
+ #siEmergencyRecovery main.si-recovery-layout{grid-template-columns:minmax(0,1fr)!important;gap:0!important;max-width:720px!important;flex:1 0 auto!important}
+ #siEmergencyRecovery section.si-recovery-art{height:340px!important;min-height:340px!important;max-height:380px!important}
+ #siEmergencyRecovery section.si-recovery-content{max-width:720px!important;margin:0 auto!important}
+ #siEmergencyRecovery footer.si-recovery-footer{margin-top:24px!important}
+}
+@media(max-width:560px){
+ #siEmergencyRecovery{padding:16px 13px!important}
+ #siEmergencyRecovery header.si-recovery-top{align-items:center!important;gap:8px!important;min-height:42px!important;margin-bottom:8px!important}
+ #siEmergencyRecovery .si-recovery-wordmark{font-size:18px!important;letter-spacing:2px!important;gap:8px!important}
+ #siEmergencyRecovery .si-recovery-wordmark span{font-size:14px!important;padding-left:8px!important}
+ #siEmergencyRecovery .si-recovery-status{padding:8px 9px!important;font-size:9px!important;gap:6px!important}
+ #siEmergencyRecovery main.si-recovery-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #siEmergencyRecovery section.si-recovery-art{height:260px!important;min-height:260px!important;max-height:280px!important}
+ #siEmergencyRecovery section.si-recovery-content{padding:0!important}
+ #siEmergencyRecovery .si-recovery-alert{font-size:58px!important;margin-bottom:7px!important}
+ #siEmergencyRecovery h2{font-size:25px!important;line-height:1.4!important;margin-bottom:12px!important}
+ #siEmergencyRecovery p{font-size:14px!important;line-height:1.8!important}
+ #siEmergencyRecovery .si-recovery-divider{margin:22px 0 18px!important}
+ #siEmergencyRecovery .si-recovery-actions{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #siEmergencyRecovery .si-recovery-actions a,#siEmergencyRecovery .si-recovery-actions button{min-height:64px!important;font-size:14px!important}
+ #siEmergencyRecovery footer.si-recovery-footer{margin-top:22px!important;font-size:13px!important}
+ #siEmergencyRecovery .si-recovery-credit{margin-top:16px!important;font-size:12px!important}
+}
 </style>
 <script>
 (()=>{
