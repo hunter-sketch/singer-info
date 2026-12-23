@@ -316,9 +316,23 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
  };
  window.addEventListener('error',event=>{
   const target=event.target;
-  if(event.error||(target&&(target.tagName==='SCRIPT'||target.tagName==='LINK')))showRecovery('app-error');
+  // Only failures of this site's own application scripts should open the recovery screen.
+  // Ignore browser extensions, third-party CDNs, images, stylesheets and unrelated page errors.
+  if(event.error&&event.filename){
+   try{
+    const failed=new URL(event.filename,window.location.href);
+    const ownApp=failed.origin===window.location.origin&&
+     /^\\/assets\\/(app|controls|knowledge-sidebar|maintenance)\\.js$/.test(failed.pathname);
+    if(ownApp)showRecovery('app-error');
+   }catch(_error){}
+  }else if(target&&target.tagName==='SCRIPT'&&target.src){
+   try{
+    const failed=new URL(target.src,window.location.href);
+    if(failed.origin===window.location.origin&&
+      /^\\/assets\\/(app|controls|knowledge-sidebar|maintenance)\\.js$/.test(failed.pathname))showRecovery('app-error');
+   }catch(_error){}
+  }
  },true);
- window.addEventListener('unhandledrejection',()=>showRecovery('app-error'));
  window.addEventListener('si:show-recovery',event=>showRecovery(event.detail?.reason==='cloudflare-overload'?'cloudflare-overload':'app-error'));
  if(demoMode){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showRecovery,{once:true});else showRecovery();}
 })();
