@@ -18,11 +18,13 @@ function setView(v){
  document.body.classList.toggle('centers-view',v==='centers');
  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
- $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
+ $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#agentLoginWorkspace')?.classList.toggle('hidden',v!=='agent-login');$('#agentDeskWorkspace')?.classList.toggle('hidden',v!=='agent-desk');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='agent-login'||v==='agent-desk'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm');$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge');$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
  $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
  // Start every newly opened workspace at its heading instead of retaining the dashboard scroll offset.
  window.scrollTo(0,0);
  if(v==='dashboard')return;
+ if(v==='agent-login'){const field=$('#agentIdInput');if(field){field.value='';field.focus()}$('#agentLoginMessage').textContent='';return}
+ if(v==='agent-desk'){const agentId=sessionStorage.getItem('singerAgentId')||'';if(!agentId){setView('agent-login');return}$('#activeAgentId').textContent=agentId;return}
  if(v==='dqm'){renderDqm();return}
  if(v==='knowledge'){window.renderKnowledgeBank?.();return}
  if(maintenanceViews.has(v)){
@@ -400,7 +402,7 @@ function closeMobileNav(){
  $('#nav')?.classList.remove('open');document.body.classList.remove('nav-drawer-open');
  $('#menu')?.setAttribute('aria-expanded','false');
 }
-document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
+document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});document.addEventListener('keydown',e=>{const card=e.target.closest?.('.si-agent-entry');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setView('agent-login')}});$('#agentLoginForm')?.addEventListener('submit',e=>{e.preventDefault();const id=clean($('#agentIdInput')?.value);if(!id){$('#agentLoginMessage').textContent='Please enter your Agent ID.';return}sessionStorage.setItem('singerAgentId',id);setView('agent-desk')});$('#agentSwitchId')?.addEventListener('click',()=>{sessionStorage.removeItem('singerAgentId');setView('agent-login')});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 if($('#globalSearch')){$('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};}if($('#searchBtn'))$('#searchBtn').onclick=()=>$('#globalSearch')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
 if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
