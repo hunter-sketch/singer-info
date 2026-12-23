@@ -2463,3 +2463,65 @@ body:not(.theme-dark) .theme-toggle.si-header-theme:hover{background:#edf6ff;bor
  .theme-toggle.si-header-theme{right:12px;padding:8px 10px;gap:6px}
  .theme-toggle.si-header-theme .theme-toggle-label{font-size:9px}
 }
+
+
+/* Light theme contrast correction — mobile and desktop */
+body:not(.theme-dark){
+  background:#f3f7fc!important;
+  color:#172b45!important;
+}
+/* The navigation rail intentionally stays navy in light mode; keep every label readable. */
+body:not(.theme-dark) .si-sidebar,
+body:not(.theme-dark) .si-sidebar .sidebar-bottom{color:#edf5ff!important}
+body:not(.theme-dark) .si-sidebar .brand,
+body:not(.theme-dark) .si-sidebar .brand b,
+body:not(.theme-dark) .si-sidebar .brand small{color:#f3f7ff!important}
+body:not(.theme-dark) .si-sidebar #nav .nav,
+body:not(.theme-dark) .si-sidebar .nav{color:#d8e5f5!important;opacity:1!important}
+body:not(.theme-dark) .si-sidebar #nav .nav:hover,
+body:not(.theme-dark) .si-sidebar #nav .nav.active,
+body:not(.theme-dark) .si-sidebar .nav:hover,
+body:not(.theme-dark) .si-sidebar .nav.active{background:#1857a8!important;color:#fff!important;border-color:#4d91e8!important}
+body:not(.theme-dark) .si-sidebar .sidebar-version{background:#1a2c58!important;color:#d4e2f5!important}
+body:not(.theme-dark) .si-sidebar .sidebar-version b{color:#fff!important}
+/* Keep the saturated dashboard cards, but use high-contrast text and controls inside them. */
+body:not(.theme-dark) .si-dashboard .si-work-card,
+body:not(.theme-dark) .si-dashboard .si-overview,
+body:not(.theme-dark) .si-dashboard .si-recent,
+body:not(.theme-dark) .si-dashboard .si-quickbar{color:#f8fbff!important}
+body:not(.theme-dark) .si-dashboard .si-card-head h2,
+body:not(.theme-dark) .si-dashboard .si-card-head p,
+body:not(.theme-dark) .si-dashboard .si-overview h3,
+body:not(.theme-dark) .si-dashboard .si-recent h3,
+body:not(.theme-dark) .si-dashboard .si-stats strong,
+body:not(.theme-dark) .si-dashboard .si-stats span,
+body:not(.theme-dark) .si-dashboard .si-recent button,
+body:not(.theme-dark) .si-dashboard .si-recent button span{color:#f8fbff!important;opacity:1!important}
+body:not(.theme-dark) .si-dashboard .si-card-open,
+body:not(.theme-dark) .si-dashboard .si-open-btn{background:#071a43!important;color:#fff!important;border:1px solid #ffffff70!important;opacity:1!important}
+body:not(.theme-dark) .si-dashboard .si-card-inner{background:#f5f3ff!important;color:#172554!important}
+body:not(.theme-dark) .si-dashboard .si-card-inner small{color:#27366b!important;opacity:1!important}
+body:not(.theme-dark) .si-dashboard .si-card-inner .si-pills button,
+body:not(.theme-dark) .si-dashboard .si-card-inner .si-pills span{background:#ded8ff!important;color:#29205f!important}
+body:not(.theme-dark) .si-dashboard .si-search-shortcut{background:#071d35b8!important;color:#fff!important;border-color:#ffffff70!important}
+body:not(.theme-dark) .si-dashboard .si-quickbar button{background:#1b3568!important;color:#fff!important;border-color:#5272ad!important}
+body:not(.theme-dark) .si-dashboard .si-quickbar .si-view-tools{background:#2455dc!important;color:#fff!important}
+body:not(.theme-dark) .si-dashboard .si-stats>div{border-color:#53678d!important}
+/* Inputs and secondary copy on light surfaces */
+body:not(.theme-dark) .si-dashboard .si-agent-split{color:#102b58!important}
+body:not(.theme-dark) .si-dashboard .si-agent-split small{color:#344e7a!important}
+body:not(.theme-dark) .si-dashboard .si-agent-split em{color:#405777!important}
+body:not(.theme-dark) input,
+body:not(.theme-dark) textarea,
+body:not(.theme-dark) select{color:#172b45}
+body:not(.theme-dark) input::placeholder,
+body:not(.theme-dark) textarea::placeholder{color:#52677f!important;opacity:1!important}
+@media(max-width:900px){
+  body:not(.theme-dark) .si-sidebar #nav .nav,
+  body:not(.theme-dark) .si-sidebar .nav{font-size:14px!important;min-height:39px}
+}
+@media(max-width:560px){
+  body:not(.theme-dark) .si-dashboard .si-card-head p{font-size:12px!important;line-height:1.5}
+  body:not(.theme-dark) .si-dashboard .si-card-inner small{font-size:11px!important}
+  body:not(.theme-dark) .si-dashboard .si-quickbar button{font-size:11px!important}
+}
