@@ -2388,3 +2388,52 @@ body.theme-dark .agent-desk-shell .agent-link-icon{background:#1a3b58;color:#81d
  .agent-desk-shell .agent-link-card small{font-size:10px}
  .agent-desk-shell .agent-link-icon{width:38px;height:38px;flex-basis:38px}
 }
+
+
+/* Agent Roster — refined access and directory cards */
+#agentRosterLoginWorkspace .agent-portal-shell{width:min(100%,980px);min-height:68vh;margin:0 auto;justify-content:flex-start;padding:26px 18px 42px}
+#agentRosterLoginWorkspace .agent-login-card{position:relative;width:min(100%,480px);margin:48px auto 0;padding:38px 40px 34px;border:1px solid #cfe0ef;border-radius:24px;background:linear-gradient(155deg,#fff 0%,#f7fbff 100%);box-shadow:0 22px 60px rgba(19,55,91,.13);overflow:hidden}
+#agentRosterLoginWorkspace .agent-login-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0879dc,#11b7c1)}
+#agentRosterLoginWorkspace .agent-portal-mark{width:62px;height:62px;border-radius:19px;box-shadow:0 9px 22px rgba(8,121,220,.2)}
+#agentRosterLoginWorkspace .agent-login-card h1{font-size:32px;letter-spacing:-.7px}
+#agentRosterLoginWorkspace .agent-login-card>p{line-height:1.65}
+#agentRosterLoginForm{display:grid;gap:10px;margin-top:27px;text-align:left}
+#agentRosterLoginForm label{font-size:12px;font-weight:800;letter-spacing:.35px;color:var(--ink)}
+#agentRosterIdInput{width:100%;min-height:49px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+#agentRosterIdInput:focus{border-color:#2396cf;box-shadow:0 0 0 4px rgba(35,150,207,.13)}
+#agentRosterLoginForm button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:49px;margin-top:7px;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(110deg,#0879dc,#079eae);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 9px 20px rgba(8,121,220,.18);transition:transform .18s,box-shadow .18s}
+#agentRosterLoginForm button:hover{transform:translateY(-2px);box-shadow:0 13px 24px rgba(8,121,220,.24)}
+#agentRosterLoginMessage{display:block;min-height:18px;margin-top:3px;color:#d97735;font-size:12px;text-align:center}
+#agentRosterLoginWorkspace .agent-portal-foot{margin:18px auto 0;text-align:center}
+#agentRosterWorkspace{width:min(100%,1120px);margin:0 auto;padding:26px 18px 42px}
+#agentRosterWorkspace .agent-roster-head{position:relative;overflow:hidden;margin:16px 0 22px;padding:27px 30px;border-color:#cfe0ef;background:linear-gradient(115deg,#f0f8ff 0%,#fff 58%,#effbf8 100%);box-shadow:0 12px 30px rgba(19,55,91,.07)}
+#agentRosterWorkspace .agent-roster-head:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#1684d6,#17b5a2)}
+#agentRosterWorkspace .agent-roster-head h1{font-size:32px;letter-spacing:-.7px}
+#agentRosterWorkspace .agent-roster-head .agent-portal-back{white-space:nowrap;background:#fff;border-color:#d8e5ef;font-weight:750}
+#agentRosterWorkspace .agent-roster-empty{position:relative;max-width:900px;margin:25px auto 0;padding:42px 34px 30px;border:1px solid #d6e5ef;border-radius:24px;background:linear-gradient(155deg,#fff 0%,#f8fbff 100%);box-shadow:0 18px 46px rgba(19,55,91,.09);overflow:hidden}
+#agentRosterWorkspace .agent-roster-empty:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#1784d5,#1ab7a7)}
+#agentRosterWorkspace .agent-roster-empty-icon{width:72px;height:72px;margin-bottom:18px;border-radius:21px;background:linear-gradient(145deg,#e3f2ff,#e4f8f2);color:#1477b9;font-size:32px}
+#agentRosterWorkspace .agent-roster-status{padding:7px 13px;background:#fff5df;color:#986313;border:1px solid #f2dfb7}
+#agentRosterWorkspace .agent-roster-empty h2{margin:16px 0 8px;font-size:25px;letter-spacing:-.4px}
+#agentRosterWorkspace .agent-roster-empty>p{font-size:14px;line-height:1.75}
+#agentRosterWorkspace .agent-roster-placeholder{max-width:640px;margin:27px auto 0;padding:22px 20px;border:1px solid #dce8f1;border-radius:17px;background:#f2f7fc}
+#agentRosterWorkspace .agent-roster-placeholder span{letter-spacing:1.6px}
+#agentRosterWorkspace .agent-roster-placeholder b{font-size:16px}
+#agentRosterWorkspace .agent-roster-placeholder small{font-size:12px;line-height:1.6}
+#agentRosterWorkspace .agent-roster-footnote{margin-top:20px;font-size:12px;line-height:1.7}
+body.theme-dark #agentRosterLoginWorkspace .agent-login-card,body.theme-dark #agentRosterWorkspace .agent-roster-empty{background:linear-gradient(155deg,#142a42,#102035);border-color:#2b4965}
+body.theme-dark #agentRosterWorkspace .agent-roster-head{background:linear-gradient(115deg,#142a42,#102035 58%,#12332f);border-color:#2b4965}
+body.theme-dark #agentRosterWorkspace .agent-roster-head .agent-portal-back{background:#18334d;border-color:#36536d;color:#eaf4ff}
+body.theme-dark #agentRosterWorkspace .agent-roster-empty-icon{background:#1a3b58;color:#81d8ef}
+body.theme-dark #agentRosterWorkspace .agent-roster-placeholder{background:#0c1a2c;border-color:#2b4965}
+body.theme-dark #agentRosterWorkspace .agent-roster-status{background:#45371d;border-color:#6d5528;color:#f5d28a}
+@media(max-width:600px){
+ #agentRosterLoginWorkspace .agent-portal-shell{padding:18px 12px 30px}
+ #agentRosterLoginWorkspace .agent-login-card{margin:34px auto 0;padding:32px 21px 27px;border-radius:20px}
+ #agentRosterWorkspace{padding:18px 12px 30px}
+ #agentRosterWorkspace .agent-roster-head{padding:21px 18px;gap:16px}
+ #agentRosterWorkspace .agent-roster-head h1{font-size:27px}
+ #agentRosterWorkspace .agent-roster-empty{margin-top:18px;padding:33px 18px 25px;border-radius:20px}
+ #agentRosterWorkspace .agent-roster-empty h2{font-size:21px;line-height:1.35}
+ #agentRosterWorkspace .agent-roster-placeholder{padding:18px 13px}
+}
