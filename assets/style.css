@@ -2525,3 +2525,58 @@ body:not(.theme-dark) textarea::placeholder{color:#52677f!important;opacity:1!im
   body:not(.theme-dark) .si-dashboard .si-card-inner small{font-size:11px!important}
   body:not(.theme-dark) .si-dashboard .si-quickbar button{font-size:11px!important}
 }
+
+/* Final Light Theme correction: dashboard cards must switch to light surfaces. */
+body:not(.theme-dark) .si-dashboard .si-work-card,
+body:not(.theme-dark) .si-dashboard .si-overview,
+body:not(.theme-dark) .si-dashboard .si-recent,
+body:not(.theme-dark) .si-dashboard .si-quickbar{
+  background:#ffffff!important;
+  color:#18324b!important;
+  border:1px solid #d8e3ee!important;
+  box-shadow:0 8px 24px rgba(26,55,88,.08)!important;
+}
+body:not(.theme-dark) .si-dashboard .si-card-head h2,
+body:not(.theme-dark) .si-dashboard .si-overview h3,
+body:not(.theme-dark) .si-dashboard .si-recent h3{
+  color:#173650!important;
+}
+body:not(.theme-dark) .si-dashboard .si-card-head p,
+body:not(.theme-dark) .si-dashboard .si-overview p,
+body:not(.theme-dark) .si-dashboard .si-recent p,
+body:not(.theme-dark) .si-dashboard .si-stats span{
+  color:#536b82!important;
+}
+body:not(.theme-dark) .si-dashboard .si-stats strong{color:#173650!important}
+body:not(.theme-dark) .si-dashboard .si-stats>div{border-color:#dce6ef!important}
+body:not(.theme-dark) .si-dashboard .si-recent button{
+  background:transparent!important;color:#29465d!important;border-top-color:#e1e9f0!important;
+}
+body:not(.theme-dark) .si-dashboard .si-recent button span{color:#087f91!important}
+body:not(.theme-dark) .si-dashboard .si-card-open,
+body:not(.theme-dark) .si-dashboard .si-open-btn{
+  background:#e8f3fa!important;color:#15527a!important;border:1px solid #c8dce9!important;
+}
+body:not(.theme-dark) .si-dashboard .si-quickbar button{
+  background:#edf4fa!important;color:#214765!important;border-color:#d4e1ec!important;
+}
+body:not(.theme-dark) .si-dashboard .si-quickbar .si-view-tools{
+  background:#e2efff!important;color:#174d91!important;border-color:#c5dcfb!important;
+}
+body:not(.theme-dark) .si-dashboard .si-card-inner{
+  background:#f4f8fc!important;color:#173650!important;border:1px solid #dce6ef!important;
+}
+body:not(.theme-dark) .si-dashboard .si-card-inner small{color:#536b82!important}
+body:not(.theme-dark) .si-dashboard .si-card-inner .si-pills button,
+body:not(.theme-dark) .si-dashboard .si-card-inner .si-pills span{
+  background:#e5effb!important;color:#234b78!important;
+}
+body:not(.theme-dark) .si-dashboard .si-search-shortcut{
+  background:#eef5fb!important;color:#214765!important;border-color:#d2e0ed!important;
+}
+body:not(.theme-dark) .si-dashboard .si-agent-split{color:#173650!important}
+body:not(.theme-dark) .si-dashboard .si-agent-split small,
+body:not(.theme-dark) .si-dashboard .si-agent-split em{color:#536b82!important}
+body:not(.theme-dark) .si-dashboard .si-agent-entry-note{
+  background:#edf5fb!important;color:#385a75!important;border-color:#d6e4ef!important;
+}
