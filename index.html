@@ -226,8 +226,9 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
  'use strict';
  let shown=false;
  const demoMode=new URLSearchParams(window.location.search).get('recovery-demo')==='1';
- const showRecovery=()=>{
-  if(shown||!document.body)return;
+ const showRecovery=(reason='app-error')=>{
+  if(shown){if(reason==='cloudflare-overload'){const backup=document.querySelector('#siEmergencyRecovery .si-recovery-backup');if(backup)backup.hidden=false;}return;}
+  if(!document.body)return;
   shown=true;
   const panel=document.createElement('div');
   panel.id='siEmergencyRecovery';
@@ -264,7 +265,7 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
      <div class="si-recovery-divider"></div>
      <div class="si-recovery-actions">
       <button type="button" id="siRecoveryRetry"><span class="si-action-icon">⟳</span><span class="si-action-copy">Try Again<small>আবার চেষ্টা করুন</small></span></button>
-      <a class="si-recovery-backup" href="https://hunter-sketch.github.io/singer-info/" target="_blank" rel="noopener noreferrer"><span class="si-action-icon">↗</span><span class="si-action-copy">Open Backup Website<small>GitHub Pages</small></span><span>›</span></a>
+      <a class="si-recovery-backup" href="https://hunter-sketch.github.io/singer-info/" target="_blank" rel="noopener noreferrer" hidden><span class="si-action-icon">↗</span><span class="si-action-copy">Open Backup Website<small>GitHub Pages</small></span><span>›</span></a>
      </div>
     </section>
    </main>
@@ -278,10 +279,10 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
  };
  window.addEventListener('error',event=>{
   const target=event.target;
-  if(event.error||(target&&(target.tagName==='SCRIPT'||target.tagName==='LINK')))showRecovery();
+  if(event.error||(target&&(target.tagName==='SCRIPT'||target.tagName==='LINK')))showRecovery('app-error');
  },true);
- window.addEventListener('unhandledrejection',showRecovery);
- window.addEventListener('si:show-recovery',showRecovery);
+ window.addEventListener('unhandledrejection',()=>showRecovery('app-error'));
+ window.addEventListener('si:show-recovery',event=>showRecovery(event.detail?.reason==='cloudflare-overload'?'cloudflare-overload':'app-error'));
  if(demoMode){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showRecovery,{once:true});else showRecovery();}
 })();
 </script>
