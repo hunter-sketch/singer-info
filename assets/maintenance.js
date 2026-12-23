@@ -5,8 +5,22 @@
 (() => {
   const hostname = window.location.hostname.toLowerCase();
   const IS_GITHUB_PAGES = hostname === "github.io" || hostname.endsWith(".github.io");
-  const MAINTENANCE_MODE = false; // Public website enabled
+  const MAINTENANCE_MODE = true; // Keep the public site under development; Agent Portal links remain available.
   if (!MAINTENANCE_MODE) return;
+  // Agent Portal is the only public workspace allowed through the maintenance gate.
+  if (window.location.hash === "#agent-desk") {
+    const returnToMaintenance = () => {
+      if (window.location.hash !== "#agent-desk") window.location.replace(window.location.pathname + window.location.search);
+    };
+    window.addEventListener("hashchange", returnToMaintenance);
+    document.addEventListener("click", event => {
+      const nav = event.target.closest && event.target.closest("[data-nav]");
+      if (nav && nav.dataset.nav !== "agent-desk") {
+        window.setTimeout(() => window.location.replace(window.location.pathname + window.location.search), 0);
+      }
+    }, true);
+    return;
+  }
 
   const css = `
     :root{color-scheme:dark}
@@ -33,7 +47,7 @@
     .si-m-copy{max-width:480px;margin:0 auto;color:#a9bed1;font-size:15px;line-height:1.85}
     .si-m-divider{height:1px;margin:30px 0 22px;background:linear-gradient(90deg,transparent,rgba(114,179,207,.25),transparent)}
     .si-m-note{color:#7793aa;font-size:12px;line-height:1.7}
-    .si-m-refresh{margin-top:25px;min-height:45px;padding:0 22px;border:1px solid rgba(104,221,239,.35);border-radius:13px;background:linear-gradient(135deg,#147b9a,#155477);color:#effcff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(10,126,157,.18);transition:transform .2s,filter .2s}
+    .si-m-agent-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:22px;padding:0 22px;border:1px solid rgba(111,235,235,.48);border-radius:13px;background:linear-gradient(135deg,#138da0,#235e9d);color:#f2ffff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.01em;box-shadow:0 9px 26px rgba(10,126,157,.22);transition:transform .2s,filter .2s}.si-m-agent-link:hover{transform:translateY(-2px);filter:brightness(1.12)}\n    .si-m-refresh{margin-top:25px;min-height:45px;padding:0 22px;border:1px solid rgba(104,221,239,.35);border-radius:13px;background:linear-gradient(135deg,#147b9a,#155477);color:#effcff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(10,126,157,.18);transition:transform .2s,filter .2s}
     .si-m-refresh:hover{transform:translateY(-2px);filter:brightness(1.12)}
     .si-m-footer{margin-top:23px;color:#617e96;font-size:11px;letter-spacing:.04em}
     .si-m-developer{display:flex;align-items:center;gap:11px;margin:22px auto 0;padding:11px 13px;width:min(100%,390px);text-align:left;border:1px solid rgba(105,191,220,.18);border-radius:14px;background:rgba(4,16,30,.48)}
@@ -102,7 +116,7 @@
       <h1 class="si-m-title" id="si-m-title">আমরা তৈরি করছি<br><span>আরও উন্নত একটি অভিজ্ঞতা</span></h1>
       <p class="si-m-copy">Singer Info Portal is temporarily unavailable while we improve the website. Our team is working to make your experience smoother, faster and more reliable.</p>
       <p class="si-m-bangla" lang="bn">আমরা ওয়েবসাইটের তথ্য, ফিচার ও পারফরম্যান্স উন্নত করার কাজ করছি। কাজ সম্পন্ন হলে সবার জন্য আবার চালু করা হবে।</p>
-      <div class="si-m-divider"></div>
+      <a class="si-m-agent-link" href="#agent-desk" target="_blank" rel="noopener">↗ &nbsp; Open Agent Portal</a>\n      <div class="si-m-divider"></div>
       <p class="si-m-note" lang="bn">সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।<br>আপনার ধৈর্য ও সহযোগিতার জন্য ধন্যবাদ।</p>
       <div class="si-m-footer">ধন্যবাদ আপনার সঙ্গে থাকার জন্য · SINGER INFO</div>
       <div class="si-m-developer" aria-label="Developer contact">
