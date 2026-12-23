@@ -2361,3 +2361,30 @@ body.theme-dark .si-agent-main-option.roster .si-agent-main-arrow{background:#1b
   .si-agent-main-icon{width:41px;height:41px;flex-basis:41px}
 }
 @media(prefers-reduced-motion:reduce){.si-agent-main-option{transition:none}}
+
+
+/* Agent Portal link-card workspace layout */
+.agent-desk-shell{width:min(100%,1120px);min-height:0;margin:0 auto;align-items:stretch;justify-content:flex-start;padding:26px 18px 38px}
+.agent-desk-shell>.agent-portal-back{align-self:flex-start}
+.agent-desk-shell .agent-desk-head{width:100%;margin:20px 0 24px}
+.agent-desk-shell .agent-link-section{width:100%;margin:22px 0}
+.agent-desk-shell .agent-link-card{position:relative;overflow:hidden}
+.agent-desk-shell .agent-link-card:after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#2783dc,#27bdc6);opacity:.0;transition:opacity .2s}
+.agent-desk-shell .agent-link-card:hover:after{opacity:1}
+.agent-desk-shell .agent-link-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:21px}
+.agent-desk-shell .agent-link-card b{font-size:14px}
+.agent-desk-shell .agent-link-card small{line-height:1.5}
+body.theme-dark .agent-desk-shell .agent-link-card{background:linear-gradient(145deg,#142a42,#0f2035);border-color:#2b4965}
+body.theme-dark .agent-desk-shell .agent-link-card b{color:#eff7ff}
+body.theme-dark .agent-desk-shell .agent-link-card small{color:#a9bfd3}
+body.theme-dark .agent-desk-shell .agent-link-icon{background:#1a3b58;color:#81d8ef}
+@media(max-width:560px){
+ .agent-desk-shell{padding:18px 13px 28px}
+ .agent-desk-shell .agent-desk-head{margin:15px 0 18px}
+ .agent-desk-shell .agent-link-section{margin:18px 0}
+ .agent-desk-shell .agent-link-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .agent-desk-shell .agent-link-card{min-height:148px;padding:13px}
+ .agent-desk-shell .agent-link-card b{font-size:12px}
+ .agent-desk-shell .agent-link-card small{font-size:10px}
+ .agent-desk-shell .agent-link-icon{width:38px;height:38px;flex-basis:38px}
+}
