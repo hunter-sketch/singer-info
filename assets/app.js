@@ -8,7 +8,7 @@ const nonempty=r=>r?.some(x=>clean(x));
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
 function getRows(v){let names=cfg[v]?.[1]||Object.keys(DB.sheets||{});if(v==='all'){names=names.filter(n=>!['17 Service Center','Area Maps & Shop Address','Shop Code','Service Charge'].includes(n));return [...names.flatMap(sheetRows),...getServiceCenters().map(center=>({sheet:'17 Service Center',center,search:[center.code,center.fullCode,center.name,center.address,center.locality,center.area,center.phone,center.phone2,center.email,...center.bn].join(' ')}))]}return names?names.flatMap(sheetRows):[]}
 function clearWorkspace(){
- $('#sectionSearch').value='';$('#modelPanel')?.classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';$('#globalSearch').value='';$('#suggestions')?.classList.add('hidden');
+ $('#sectionSearch').value='';$('#modelPanel')?.classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';if($('#globalSearch'))$('#globalSearch').value='';$('#suggestions')?.classList.add('hidden');
 }
 function setView(v){
  // Root landing page does not mount Knowledge Bank or maintenance workspaces.
@@ -393,7 +393,7 @@ function renderDqm(){
 }
 function init(){
  Promise.all([fetch('data/database.json?v=20261218-3').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}),fetch('data/dqm.json?v=20261218-2').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()})]).then(([db,dqm])=>{
- DB=db;DQM=dqm;const savedView=location.hash.slice(1);setView(cfg[savedView]||savedView==='dashboard'||savedView==='dqm'?savedView:'dashboard');$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
+ DB=db;DQM=dqm;const savedView=location.hash.slice(1);setView(cfg[savedView]||savedView==='dashboard'||savedView==='dqm'?savedView:'dashboard');$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';if($('#centerCount'))$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
  }).catch(e=>{console.error('Singer Info initialization failed:',e);$('#loadError').textContent='Database could not load: '+(e?.message||String(e))+' — Please check your connection and reload.';$('#loadError')?.classList.remove('hidden')});
 }
 function closeMobileNav(){
@@ -401,7 +401,7 @@ function closeMobileNav(){
  $('#menu')?.setAttribute('aria-expanded','false');
 }
 document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||v==='dashboard'||v==='dqm'||v==='knowledge'))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
-$('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};$('#searchBtn').onclick=()=>$('#globalSearch').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+if($('#globalSearch')){$('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};}if($('#searchBtn'))$('#searchBtn').onclick=()=>$('#globalSearch')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
 if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
  $('#nav')?.classList.toggle('open',opening);
