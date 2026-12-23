@@ -1,8 +1,11 @@
 /* Singer Info temporary maintenance gate.
-   Set MAINTENANCE_MODE = true to show the under-development screen site-wide.
-   Set it back to false to publish the normal website again. */
+   Cloudflare/public domains show the under-development screen.
+   GitHub Pages stays accessible for private development checks.
+   Remove this hostname exception when the public site is ready. */
 (() => {
-  const MAINTENANCE_MODE = false;
+  const hostname = window.location.hostname.toLowerCase();
+  const IS_GITHUB_PAGES = hostname === "github.io" || hostname.endsWith(".github.io");
+  const MAINTENANCE_MODE = !IS_GITHUB_PAGES;
   if (!MAINTENANCE_MODE) return;
 
   const css = `
