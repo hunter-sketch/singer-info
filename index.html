@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081426">
 <meta name="description" content="Singer Info — product model, warranty, service and DQM message finder.">
 <title>Singer Info | Product & Warranty Finder</title>
-<link rel="stylesheet" href="assets/style.css?v=20261221-underdev-compact1">
+<link rel="stylesheet" href="assets/style.css?v=20261223-dashboard-v1">
 <style>
 .developer-contact{position:relative;isolation:isolate;overflow:hidden;max-width:1172px;margin:20px auto 0;padding:17px 20px;display:flex;align-items:center;gap:16px;border:1px solid #315777;border-radius:18px;background:linear-gradient(112deg,#142b46,#10243b 62%,#1a2d4b);box-shadow:0 12px 32px #0003}
 .developer-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 15%,#4dd7e81c 48%,transparent 78%);transform:translateX(-110%);animation:dev-sheen 6s ease-in-out infinite}
@@ -39,41 +39,47 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
 </style>
 </head>
 <body>
-<header class="top">
-<a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>Singer <em>Info</em></b><small>PRODUCT & SERVICE PORTAL</small></span></a>
-<nav id="nav">
-<button class="nav active" data-nav="dashboard">Dashboard</button><button class="nav" data-nav="models">Model Finder</button><button class="nav" data-nav="warranty">Warranty Finder</button><button class="nav" data-nav="centers">Service Centers</button><button class="nav" data-nav="all">All Information</button><button class="nav" data-nav="dqm">DQM Messages</button><button class="nav" data-nav="knowledge">Knowledge Bank</button><button class="workspace-shortcut inbound-shortcut" type="button" data-nav="inbound-workspace" title="Open Inbound workspace"><span aria-hidden="true">↘</span>Inbound</button><button class="workspace-shortcut dqm-shortcut" type="button" data-nav="dqm-workspace" title="Open DQM workspace"><span aria-hidden="true">✦</span>DQM</button>
-</nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><span class="theme-toggle-icon">☾</span><span class="theme-toggle-label">Dark mode</span></button><button class="menu" id="menu" aria-label="Open menu">☰</button>
-</header>
+<aside class="top si-sidebar">
+<a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>SINGER</b><small>INFO WORKSPACE</small></span></a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="nav" aria-label="Main navigation">
+<button class="nav active" data-nav="dashboard"><span>⌂</span>Home</button>
+<button class="nav" data-nav="models"><span>⌕</span>Model Finder</button>
+<button class="nav" data-nav="warranty"><span>◷</span>Warranty Finder</button>
+<button class="nav" data-nav="centers"><span>⌖</span>Service Centers</button>
+<button class="nav" data-nav="dqm"><span>▣</span>DQM Messages</button>
+<button class="nav" data-nav="knowledge"><span>▤</span>Knowledge Bank</button>
+<div class="nav-separator"></div>
+<button class="nav" data-nav="all"><span>▦</span>All Information</button>
+<button class="nav" type="button" data-nav="inbound-workspace"><span>♧</span>Inbound &amp; Outbound</button>
+<button class="nav" type="button" data-nav="dqm-workspace"><span>✦</span>DQM Workspace</button>
+</nav>
+<div class="sidebar-bottom"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><span class="theme-toggle-icon">☾</span><span class="theme-toggle-label">Theme</span></button><div class="sidebar-version">SINGER Info<br><b>Agent Workspace</b></div></div>
+</aside>
 <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
 
 <main>
 <div id="loadError" class="load-error"></div>
-<section id="home" class="welcome">
-<div class="hero">
-<div class="eyebrow">SINGER INFORMATION WORKSPACE</div>
-<h1>Welcome to <span>Singer Info</span></h1>
-<p>Find product models, check warranty coverage, explore service information and quickly copy DQM messages — all in one simple workspace.</p>
-<div class="searchwrap"><input id="globalSearch" placeholder="Search model, SKU, material or marketing code..." autocomplete="off"><button id="searchBtn">Search ↗</button><div id="suggestions" class="suggestions hidden"></div></div>
-<div class="hero-foot">Fast search · Clear information · Easy warranty checking</div>
+<section id="home" class="welcome si-dashboard">
+<div class="si-dashboard-hero">
+<div class="si-hero-copy"><div class="eyebrow">SINGER BANGLADESH · CALL CENTER</div><h1>Welcome to <span>Singer</span> Info</h1><p>One trusted place for every agent — product knowledge, scripts, trackers and daily tools. Choose where you work today.</p></div>
+<div class="si-hero-brand"><strong>SINGER</strong><span>Trusted by Millions</span></div>
+<div class="si-hero-sweep"></div>
 </div>
-<div class="section-title"><div><small>YOUR WORKSPACE</small><h2>Quick access</h2></div><span>Choose a section to get started</span></div>
-<div class="tiles">
-<button class="tile tblue" data-nav="models"><i>⌕</i><b>Model Finder</b><small>Search model, SKU & product</small><strong id="modelCount">Loading…</strong></button>
-<button class="tile tviolet" data-nav="warranty"><i>◷</i><b>Warranty Finder</b><small>Check product warranty & expiry</small><strong id="warrantyCount">Loading…</strong></button>
-<button class="tile tgreen" data-nav="centers"><i>⌖</i><b>Service Centers</b><small>Find service locations</small><strong id="centerCount">Loading…</strong></button>
-<button class="tile tnavy" data-nav="all"><i>✦</i><b>All Information</b><small>Search across available sections</small><strong>Explore database</strong></button>
-<button class="tile tdqm" data-nav="dqm"><i>✉</i><b>DQM Messages</b><small>Search Bangla & English messages</small><strong id="dqmCountTile">Loading…</strong></button>
-<button class="tile tgreen" data-nav="service-charge"><i>৳</i><b>Service Charge</b><small>View service charge information</small><strong>Under Development</strong></button>
-<button class="tile tviolet" data-nav="shop-address"><i>⌖</i><b>Shop Address</b><small>View shop location information</small><strong>Under Development</strong></button>
-<button class="tile tblue" data-nav="shop-codes"><i>⌗</i><b>Shop Codes</b><small>View shop code information</small><strong>Under Development</strong></button>
+<div class="si-dashboard-grid">
+<article class="si-work-card si-agent-card">
+<div class="si-card-head"><span class="si-card-icon">♙</span><div><h2>Agent Desk</h2><p>Login portals, trackers and roster</p></div><span class="si-card-open">Agent tools</span></div>
+<div class="si-agent-split">
+<div><b>♙ &nbsp;Agent Login</b><small>Access your portals and tools</small><div class="si-pills"><a href="https://voiceapp.singerbd.com:9073" target="_blank" rel="noopener">Cube</a><a href="https://scrm.singerbd.com:9073" target="_blank" rel="noopener">Agent Panel</a><a href="https://sirius-crm.beko.com" target="_blank" rel="noopener">Sirius</a></div></div>
+<div><b>▦ &nbsp;Agent Roster</b><small>Weekly shift roster &amp; summary</small><div class="si-pills"><span>Shift Plan</span><span>Roster</span><span>My Schedule</span></div><em>Roster integration needs its verified source and access rules.</em></div>
+</div></article>
+<article class="si-work-card si-dqm-card"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>DQM</h2><p>Messages, wrap-up and guidelines</p></div><button class="si-open-btn" data-nav="dqm">Open →</button></div><div class="si-card-inner"><div class="si-pills"><button data-nav="dqm">Messages</button><span>Wrap-up</span><span>Templates</span><span>Tracker</span></div><small>⚡ Quick Copy · Bangla / English · AC Messages</small></div></article>
+<article class="si-work-card si-knowledge-card"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>Knowledge Bank</h2><p>Technical information &amp; FAQ</p></div><button class="si-open-btn" data-nav="knowledge">Open →</button></div><div class="si-pills"><span>23 Sheets</span><span>FAQs</span><span>Troubleshooting</span><span>Guides</span></div><button class="si-search-shortcut" data-nav="knowledge">⌕ &nbsp;Search across all knowledge...</button></article>
+<article class="si-work-card si-service-card"><div class="si-card-head"><span class="si-card-icon">⌖</span><div><h2>Service Directory</h2><p>Centers, shops &amp; service info</p></div><button class="si-open-btn" data-nav="centers">Open →</button></div><div class="si-pills"><button data-nav="centers">Service Centers</button><span>Shop Address</span><span>Service Charge</span></div><button class="si-search-shortcut" data-nav="centers">⌕ &nbsp;Search by area, shop or code...</button></article>
+<article class="si-work-card si-all-card"><div class="si-card-head"><span class="si-card-icon">▦</span><div><h2>All Information</h2><p>Everything in one place</p></div><button class="si-open-btn" data-nav="all">Open →</button></div><div class="si-pills"><span>Models</span><span>Warranty</span><span>Service</span><span>More...</span></div><button class="si-search-shortcut" data-nav="all">⌕ &nbsp;Search anything...</button></article>
 </div>
-</div>
-<div class="section-title query-knowledge-title"><div><small>KNOWLEDGE WORKSPACES</small><h2>Choose Your Workspace</h2></div><span>Dedicated spaces for Inbound and DQM information</span></div>
-<div class="tiles query-knowledge-tiles" aria-label="Query knowledge sections">
- <button id="inboundKnowledgeCard" type="button" data-nav="inbound-workspace" class="tile tblue query-knowledge-card inbound-knowledge-card"><i>🎧</i><b>Inbound</b><small>Model &amp; warranty finder, customer Q&amp;A, service charges, FLS check points and service contacts.</small><span class="query-knowledge-status">UNDER DEVELOPMENT</span></button>
- <button id="dqmKnowledgeCard" type="button" data-nav="dqm-workspace" class="tile tdqm query-knowledge-card dqm-knowledge-card"><i>💬</i><b>DQM</b><small>Chat scripts in Bangla and English, wrap-up tags, trackers, forms and guideline links.</small><span class="query-knowledge-status">UNDER DEVELOPMENT</span></button>
-</div>
+<div class="si-quickbar"><b>⚡ Quick Tools:</b><button data-nav="models">⌕ Model Finder</button><button data-nav="warranty">♢ Warranty Check</button><button data-nav="service-charge">৳ Service Charge</button><button data-nav="dqm">▣ DQM Copy</button><button data-nav="centers">⌖ Shop Search</button><button data-nav="inbound-workspace">✓ FLS Check</button><button class="si-view-tools" data-nav="all">View All Tools →</button></div>
+<div class="si-bottom-grid"><section class="si-overview"><h3>▥ &nbsp;System Overview</h3><div class="si-stats"><div><strong id="modelCount">Loading…</strong><span>Models</span></div><div><strong id="kbStat">8,165</strong><span>Knowledge Bank</span></div><div><strong id="warrantyCount">Loading…</strong><span>Warranty Records</span></div><div><strong id="dqmCountTile">Loading…</strong><span>DQM Records</span></div></div></section><section class="si-recent"><h3>◴ &nbsp;Quick Access</h3><button data-nav="models">Model Finder <span>Open →</span></button><button data-nav="warranty">Warranty Finder <span>Open →</span></button><button data-nav="centers">Service Centers <span>Open →</span></button></section></div>
 </section>
 <section id="workspace" class="hidden">
 <div class="crumb"><span>SINGER INFO</span> / <b id="sectionName">Model Finder</b></div>
