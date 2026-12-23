@@ -2180,3 +2180,47 @@ body:not(.theme-dark) .si-recent button{font-size:13px!important;line-height:1.5
   body:not(.theme-dark) .si-pills span,
   body:not(.theme-dark) .si-pills button{font-size:12px!important}
 }
+
+
+/* Agent Desk portal */
+.si-agent-entry{cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.si-agent-entry:hover{transform:translateY(-3px);border-color:#7bb8ed;box-shadow:0 14px 30px #0002}
+.si-agent-entry:focus-visible{outline:3px solid #48b9d5;outline-offset:3px}
+.si-agent-entry-note{padding:13px 15px;border-radius:12px;background:#eef6ff;color:#385a7e;font-size:13px;line-height:1.6}
+.agent-portal-shell{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 12px}
+.agent-portal-back{align-self:flex-start;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 14px;cursor:pointer}
+.agent-login-card{width:min(100%,420px);margin:auto;padding:34px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 18px 48px #0002;text-align:center}
+.agent-portal-mark{width:54px;height:54px;margin:0 auto 16px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#0879dc,#0aaec1);color:white;font-size:30px;font-weight:900}
+.agent-portal-eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--cyan)}
+.agent-login-card h1,.agent-desk-head h1{margin:8px 0;color:var(--ink);font-size:30px}
+.agent-login-card>p,.agent-desk-head p{margin:0;color:var(--muted);font-size:14px}
+#agentLoginForm{display:grid;gap:10px;margin-top:25px;text-align:left}
+#agentLoginForm label{font-size:13px;font-weight:750;color:var(--ink)}
+#agentIdInput{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink);font:inherit;outline:none}
+#agentIdInput:focus{border-color:#2b9bd4;box-shadow:0 0 0 3px #2b9bd422}
+#agentLoginForm button{margin-top:5px;padding:13px;border:0;border-radius:10px;background:linear-gradient(135deg,#0879dc,#0aaec1);color:white;font:inherit;font-weight:800;cursor:pointer}
+#agentLoginMessage{min-height:17px;color:#e28b50;font-size:12px;text-align:center}
+.agent-portal-foot{margin-top:24px;color:var(--muted);font-size:12px}
+.agent-desk-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:12px 0 30px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.agent-session{display:grid;gap:4px;min-width:130px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.agent-session span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.agent-session b{font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.agent-session button,.agent-desk-footer button{border:0;background:transparent;color:var(--blue);text-align:left;padding:5px 0;cursor:pointer;font-weight:700}
+.agent-link-section{margin:26px 0}
+.agent-link-section h2{margin:0;color:var(--ink);font-size:20px}
+.agent-link-section h2 span{margin-right:8px;color:var(--cyan);font-size:12px;letter-spacing:1px}
+.agent-link-section>p{margin:3px 0 15px;color:var(--muted);font-size:13px}
+.agent-link-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.agent-link-card{min-width:0;min-height:155px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.agent-link-card:hover{transform:translateY(-3px);border-color:#45a7d1;box-shadow:0 12px 28px #0002}
+.agent-link-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--surface-3);color:var(--cyan);font-size:20px}
+.agent-link-card b{font-size:15px;overflow-wrap:anywhere}
+.agent-link-card small{color:var(--muted);font-size:12px}
+.agent-link-open{margin-top:auto;padding-top:8px;color:var(--blue);font-size:12px;font-weight:800}
+.agent-desk-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 10px;padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:850px){.agent-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.agent-login-card{padding:25px 20px}.agent-desk-head{align-items:stretch;flex-direction:column;padding:18px}.agent-link-grid{grid-template-columns:1fr 1fr;gap:9px}.agent-link-card{min-height:145px;padding:13px}.agent-link-card b{font-size:13px}.agent-link-card small{font-size:11px}.agent-desk-footer{align-items:flex-start;flex-direction:column}}
+body.theme-light .agent-login-card,body.theme-light .agent-desk-head,body.theme-light .agent-link-card{background:#fff;color:#172f51;border-color:#dce6f2}
+body.theme-light .agent-login-card h1,body.theme-light .agent-desk-head h1,body.theme-light .agent-link-section h2,body.theme-light .agent-link-card b{color:#172f51}
+body.theme-light .agent-link-icon{background:#edf5ff;color:#1768b8}
+body.theme-light .si-agent-entry-note{background:#eef6ff;color:#385a7e}
