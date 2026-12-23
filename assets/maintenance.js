@@ -49,8 +49,8 @@
     @media(max-width:480px){#si-maintenance{padding:16px 12px}.si-m-card{border-radius:24px;padding:28px 20px}.si-m-visual{width:190px;height:180px;margin-bottom:14px}.si-m-robot{width:166px;height:166px}.si-m-copy{font-size:14px}}
     @media(prefers-reduced-motion:reduce){.si-m-ring,.si-m-ring2,.si-m-dot{animation:none}}
     /* Refined bilingual maintenance experience */
-    #si-maintenance{background:radial-gradient(ellipse at 50% 0%,rgba(33,157,190,.24),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(64,100,185,.18),transparent 42%),linear-gradient(145deg,#030b17 0%,#081a2d 52%,#071326 100%)}
-    .si-m-card{width:min(100%,690px);padding:clamp(25px,5vw,50px);border:1px solid rgba(111,220,238,.24);border-radius:30px;background:linear-gradient(155deg,rgba(16,43,67,.97),rgba(7,22,40,.98));box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07)}
+    #si-maintenance{display:flex;align-items:center;justify-content:center;overflow-x:hidden;overflow-y:auto;padding:clamp(20px,4vh,42px) 16px;background:radial-gradient(ellipse at 50% 0%,rgba(33,157,190,.24),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(64,100,185,.18),transparent 42%),linear-gradient(145deg,#030b17 0%,#081a2d 52%,#071326 100%)}
+    .si-m-card{flex:0 0 auto;width:min(100%,690px);margin:auto;padding:clamp(25px,5vw,50px);border:1px solid rgba(111,220,238,.24);border-radius:30px;background:linear-gradient(155deg,rgba(16,43,67,.97),rgba(7,22,40,.98));box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07)}
     .si-m-brand{margin-bottom:20px;letter-spacing:.16em}
     .si-m-visual{height:190px;margin-bottom:8px}
     .si-m-status{padding:9px 15px;letter-spacing:.1em;background:rgba(41,179,195,.12);border-color:rgba(91,226,235,.3)}
@@ -60,10 +60,9 @@
     .si-m-bangla{max-width:530px;margin:13px auto 0;color:#e2f3ff;font-size:clamp(15px,2.5vw,17px);font-weight:650;line-height:1.9;letter-spacing:0}
     .si-m-note{max-width:500px;margin:0 auto;color:#8da9c0;font-size:13px;line-height:1.9}
     .si-m-divider{margin:25px 0 19px}
-    .si-m-refresh{margin-top:23px;min-height:47px;padding:0 24px;border-radius:14px;background:linear-gradient(120deg,#087f9d,#1765a0);border-color:rgba(112,229,240,.48);font-size:13px}
     .si-m-footer{margin-top:21px;font-size:11px}
     .si-m-developer{margin-top:20px}
-    @media(max-width:480px){.si-m-card{padding:25px 18px;border-radius:24px}.si-m-visual{height:165px}.si-m-robot{width:155px;height:155px}.si-m-title{font-size:29px}.si-m-copy{font-size:13px;line-height:1.8}.si-m-bangla{font-size:15px}.si-m-note{font-size:12px}}
+    @media(max-width:600px){#si-maintenance{align-items:flex-start;padding:18px 12px max(22px,env(safe-area-inset-bottom))}.si-m-card{width:min(100%,480px);margin:auto;padding:24px 18px;border-radius:24px}.si-m-visual{height:155px;width:180px;margin-bottom:8px}.si-m-robot{width:150px;height:150px}.si-m-title{font-size:clamp(26px,7vw,31px)}.si-m-copy{font-size:13px;line-height:1.8}.si-m-bangla{font-size:15px}.si-m-note{font-size:12px}.si-m-divider{margin:20px 0 15px}.si-m-developer{width:100%;margin-top:17px}}
   `;
   const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
   const screen=document.createElement("main");screen.id="si-maintenance";screen.setAttribute("role","main");
@@ -89,7 +88,6 @@
       <p class="si-m-bangla" lang="bn">আমরা ওয়েবসাইটের তথ্য, ফিচার ও পারফরম্যান্স উন্নত করার কাজ করছি। কাজ সম্পন্ন হলে সবার জন্য আবার চালু করা হবে।</p>
       <div class="si-m-divider"></div>
       <p class="si-m-note" lang="bn">সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।<br>আপনার ধৈর্য ও সহযোগিতার জন্য ধন্যবাদ।</p>
-      <button class="si-m-refresh" type="button" onclick="location.reload()">আবার চেষ্টা করুন ↻</button>
       <div class="si-m-footer">ধন্যবাদ আপনার সঙ্গে থাকার জন্য · SINGER INFO</div>
       <div class="si-m-developer" aria-label="Developer contact">
         <img class="si-m-dev-avatar" src="https://avatars.githubusercontent.com/u/186193147?v=4" alt="Developer profile">
