@@ -5,22 +5,8 @@
 (() => {
   const hostname = window.location.hostname.toLowerCase();
   const IS_GITHUB_PAGES = hostname === "github.io" || hostname.endsWith(".github.io");
-  const MAINTENANCE_MODE = true; // Keep the public site under development; Agent Portal links remain available.
+  const MAINTENANCE_MODE = false; // Keep the main website frontend visible; individual sections use in-app maintenance pages.
   if (!MAINTENANCE_MODE) return;
-  // Agent Portal is the only public workspace allowed through the maintenance gate.
-  if (window.location.hash === "#agent-desk") {
-    const returnToMaintenance = () => {
-      if (window.location.hash !== "#agent-desk") window.location.replace(window.location.pathname + window.location.search);
-    };
-    window.addEventListener("hashchange", returnToMaintenance);
-    document.addEventListener("click", event => {
-      const nav = event.target.closest && event.target.closest("[data-nav]");
-      if (nav && nav.dataset.nav !== "agent-desk") {
-        window.setTimeout(() => window.location.replace(window.location.pathname + window.location.search), 0);
-      }
-    }, true);
-    return;
-  }
 
   const css = `
     :root{color-scheme:dark}
