@@ -174,34 +174,52 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
 </div>
 
 <style id="emergency-recovery-style">
-#siEmergencyRecovery{position:fixed;z-index:2147483647;inset:0;display:none;align-items:center;justify-content:center;overflow:auto;padding:22px;background:radial-gradient(ellipse at 50% 8%,#173c59 0,rgba(5,13,27,.97) 54%,#050b16 100%);backdrop-filter:blur(14px);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#edf6ff}
-#siEmergencyRecovery.si-visible{display:flex}
-#siEmergencyRecovery .si-recovery-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,490px);padding:clamp(24px,5vw,38px);border:1px solid #47708c88;border-radius:26px;background:linear-gradient(145deg,#142e49f5,#0c1b2df7 72%);box-shadow:0 28px 100px #0009,0 0 55px #36c8dc12;text-align:center}
-#siEmergencyRecovery .si-recovery-card:before{content:"";position:absolute;z-index:-1;inset:-60% -30%;background:conic-gradient(from 0deg,transparent 0 72%,#4dd7e814 82%,transparent 92%);animation:siRecoveryOrbit 18s linear infinite}
-#siEmergencyRecovery .si-recovery-card:after{content:"";position:absolute;z-index:-1;inset:1px;border-radius:25px;background:linear-gradient(145deg,#142e49,#0c1b2d 72%)}
-#siEmergencyRecovery .si-recovery-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:25px;color:#dcecf8;font-size:12px;font-weight:850;letter-spacing:2px}
-#siEmergencyRecovery .si-recovery-brandmark{width:28px;height:28px;display:grid;place-items:center;border:1px solid #56d6e477;border-radius:9px;background:#4dd7e817;color:#79e4ee;font-size:16px;letter-spacing:0}
-#siEmergencyRecovery .si-recovery-icon{position:relative;width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #f7bd5b66;border-radius:24px;background:linear-gradient(145deg,#f5ad321e,#f5ad3208);color:#ffd17a;font-size:31px;box-shadow:0 0 0 9px #f5ad3208,0 0 36px #f5ad3220}
-#siEmergencyRecovery .si-recovery-icon:after{content:"";position:absolute;inset:-9px;border:1px solid #f5ad3238;border-radius:30px;animation:siRecoveryPulse 2.4s ease-out infinite}#siEmergencyRecovery .si-recovery-visual{position:relative;width:170px;height:160px;margin:0 auto 16px;display:grid;place-items:center}#siEmergencyRecovery .si-recovery-ring{position:absolute;inset:9px 3px;border:1px solid #58cfea3b;border-radius:50%;animation:siRecoveryOrbit 18s linear infinite}#siEmergencyRecovery .si-recovery-ring:before,#siEmergencyRecovery .si-recovery-ring:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#6be5f3;box-shadow:0 0 15px #54d8ee}#siEmergencyRecovery .si-recovery-ring:before{top:12px;left:20px}#siEmergencyRecovery .si-recovery-ring:after{right:5px;bottom:28px;width:6px;height:6px}#siEmergencyRecovery .si-recovery-ring2{position:absolute;inset:21px 17px;border:1px dashed #5bb8dc55;border-radius:50%;animation:siRecoveryOrbit 24s linear infinite reverse}#siEmergencyRecovery .si-recovery-robot{position:relative;z-index:1;width:150px;height:150px;overflow:visible;filter:drop-shadow(0 10px 20px #00bee633);animation:siRecoveryFloat 4s ease-in-out infinite}@keyframes siRecoveryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-#siEmergencyRecovery .si-recovery-kicker{margin:0 0 9px;color:#75dce8;font-size:10px;font-weight:850;letter-spacing:2px}
-#siEmergencyRecovery h2{margin:0 0 12px;font-size:clamp(22px,5vw,29px);line-height:1.35;letter-spacing:-.45px}
-#siEmergencyRecovery p{margin:0 auto 22px;max-width:390px;color:#b9cadd;font-size:14px;line-height:1.85}
-#siEmergencyRecovery .si-recovery-progress{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 24px;color:#9fb4c8;font-size:11px}
-#siEmergencyRecovery .si-recovery-progress i{width:5px;height:5px;border-radius:50%;background:#61dce8;animation:siRecoveryDots 1.2s ease-in-out infinite}
-#siEmergencyRecovery .si-recovery-progress i:nth-child(2){animation-delay:.18s}
-#siEmergencyRecovery .si-recovery-progress i:nth-child(3){animation-delay:.36s}
-#siEmergencyRecovery .si-recovery-actions{display:grid;gap:10px}
-#siEmergencyRecovery a,#siEmergencyRecovery button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border:1px solid #4dd7e877;border-radius:13px;background:linear-gradient(110deg,#65e0e8,#8ce8df);color:#08202c;font:800 13px system-ui;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease,border-color .2s ease}
-#siEmergencyRecovery a:hover,#siEmergencyRecovery button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-#siEmergencyRecovery a.si-recovery-secondary,#siEmergencyRecovery button{background:#18334d;color:#e5f5ff;border-color:#42627e}
-#siEmergencyRecovery .si-recovery-repo{background:transparent!important;color:#bcd1e3!important;border-color:#36516a!important}
-#siEmergencyRecovery .si-recovery-note{display:block;margin-top:18px;color:#829bb4;font-size:11px;line-height:1.7}
-#siEmergencyRecovery .si-recovery-demo{display:inline-flex;margin-top:13px;padding:5px 9px;border:1px solid #6edbe755;border-radius:99px;background:#4dd7e812;color:#85e6ed;font-size:9px;font-weight:800;letter-spacing:1.3px}
-@keyframes siRecoveryPulse{0%{transform:scale(.92);opacity:.8}75%,100%{transform:scale(1.22);opacity:0}}
-@keyframes siRecoveryDots{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
-@keyframes siRecoveryOrbit{to{transform:rotate(360deg)}}
+#siEmergencyRecovery{position:fixed;z-index:2147483647;inset:0;display:none;overflow:auto;padding:24px 4vw;background:radial-gradient(ellipse at 12% 55%,#09275a 0,transparent 40%),radial-gradient(ellipse at 88% 20%,#101f61 0,transparent 38%),linear-gradient(135deg,#02091d,#06112c 55%,#03091c);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f7ff}
+#siEmergencyRecovery.si-visible{display:flex;flex-direction:column}
+#siEmergencyRecovery *{box-sizing:border-box}
+#siEmergencyRecovery .si-recovery-top{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;max-width:1500px;margin:0 auto 18px}
+#siEmergencyRecovery .si-recovery-wordmark{display:flex;align-items:center;gap:16px;color:#fff;font-size:clamp(23px,3.2vw,42px);font-weight:800;letter-spacing:5px}
+#siEmergencyRecovery .si-recovery-wordmark span{font-size:clamp(18px,2.5vw,32px);font-weight:350;letter-spacing:0;color:#c6d2f1;border-left:2px solid #aab8d8;padding-left:17px}
+#siEmergencyRecovery .si-recovery-status{display:inline-flex;align-items:center;gap:11px;padding:13px 18px;border:1px solid #13c98c88;border-radius:99px;background:#063b3544;color:#f2fffb;font-size:14px;font-weight:750;white-space:nowrap}
+#siEmergencyRecovery .si-status-dot{width:10px;height:10px;border-radius:50%;background:#16e69c;box-shadow:0 0 16px #16e69c}
+#siEmergencyRecovery .si-recovery-layout{width:100%;max-width:1450px;flex:1;min-height:0;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(25px,5vw,76px)}
+#siEmergencyRecovery .si-recovery-art{position:relative;min-height:480px;display:grid;place-items:center;isolation:isolate}
+#siEmergencyRecovery .si-recovery-art:before{content:"";position:absolute;z-index:-1;width:80%;height:65%;left:8%;bottom:7%;border-radius:50%;background:#075cff30;filter:blur(45px)}
+#siEmergencyRecovery .si-art-monitor{position:absolute;left:7%;top:17%;width:76%;height:57%;border:7px solid #287ee9;border-radius:28px;background:linear-gradient(145deg,#132d77,#071a4a);box-shadow:0 0 35px #087cff55,inset 0 0 35px #286aff35;transform:perspective(900px) rotateY(-9deg) rotateZ(-2deg)}
+#siEmergencyRecovery .si-art-monitor:before{content:"";position:absolute;inset:12px;border:1px solid #4f8bff66;border-radius:15px}
+#siEmergencyRecovery .si-art-warning{position:absolute;left:25%;top:34%;font-size:clamp(60px,8vw,110px);line-height:1;color:#ff5283;text-shadow:0 0 28px #ff3c7d77}
+#siEmergencyRecovery .si-art-database{position:absolute;left:0;bottom:14%;width:24%;height:34%;border-radius:14px;background:linear-gradient(90deg,#092a72,#1352c3);box-shadow:inset 0 0 0 2px #2777ff,0 15px 35px #0008}
+#siEmergencyRecovery .si-art-database:before,#siEmergencyRecovery .si-art-database:after{content:"";position:absolute;left:0;width:100%;height:25%;border:2px solid #246de7;border-radius:50%;background:#1243a0}
+#siEmergencyRecovery .si-art-database:before{top:22%}#siEmergencyRecovery .si-art-database:after{top:57%}
+#siEmergencyRecovery .si-art-cone{position:absolute;left:17%;bottom:3%;width:0;height:0;border-left:39px solid transparent;border-right:39px solid transparent;border-bottom:115px solid #ff9b28;filter:drop-shadow(0 10px 8px #0008)}
+#siEmergencyRecovery .si-art-cone:after{content:"";position:absolute;left:-29px;top:56px;width:58px;height:14px;background:#fff;border-radius:3px}
+#siEmergencyRecovery .si-recovery-robot{position:absolute;z-index:2;left:31%;bottom:7%;width:min(54%,360px);height:auto;filter:drop-shadow(0 18px 30px #007eff55);animation:siRecoveryFloat 4s ease-in-out infinite}
+#siEmergencyRecovery .si-art-tools{position:absolute;right:7%;bottom:15%;width:43%;height:25%;border:4px solid #328cff;border-radius:22px;background:linear-gradient(135deg,#0b58cf,#1235a0);transform:rotate(8deg);box-shadow:0 15px 35px #0007}
+#siEmergencyRecovery .si-art-tools:after{content:"⚒";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(42px,6vw,72px);color:#7eeaff}
+#siEmergencyRecovery .si-art-spark{position:absolute;color:#ffd64e;font-size:58px;left:63%;top:7%;transform:rotate(-12deg)}
+#siEmergencyRecovery .si-recovery-content{max-width:720px;padding:12px 0}
+#siEmergencyRecovery .si-recovery-alert{display:block;margin:0 auto 14px;text-align:center;font-size:clamp(74px,9vw,118px);line-height:1;color:#ffcf36;text-shadow:0 8px 28px #ffb00033}
+#siEmergencyRecovery h2{margin:0 auto 20px;text-align:center;font-size:clamp(30px,4.1vw,54px);font-weight:850;line-height:1.34;letter-spacing:-1px;color:#f8f9ff}
+#siEmergencyRecovery h2 span{color:#ffd437}
+#siEmergencyRecovery p{max-width:690px;margin:0 auto;text-align:center;color:#d5def2;font-size:clamp(16px,1.65vw,22px);font-weight:550;line-height:1.9}
+#siEmergencyRecovery .si-recovery-divider{height:2px;margin:35px 0 28px;background:linear-gradient(90deg,transparent,#294b9c 18%,#9d54ff 50%,#294b9c 82%,transparent);position:relative}
+#siEmergencyRecovery .si-recovery-divider:after{content:"⌁";position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);padding:0 12px;background:#07112d;color:#a58cff;font-size:42px;line-height:1}
+#siEmergencyRecovery .si-recovery-actions{display:grid;grid-template-columns:.85fr 1.25fr;gap:16px}
+#siEmergencyRecovery .si-recovery-actions a,#siEmergencyRecovery .si-recovery-actions button{min-height:88px;display:flex;align-items:center;justify-content:center;gap:13px;padding:15px 18px;border:2px solid #397bff;border-radius:50px;background:linear-gradient(115deg,#158cf2,#272ee1);color:#fff;font:800 17px system-ui;text-decoration:none;cursor:pointer;box-shadow:0 12px 32px #092b9b55;transition:transform .2s,filter .2s}
+#siEmergencyRecovery .si-recovery-actions a:hover,#siEmergencyRecovery .si-recovery-actions button:hover{transform:translateY(-3px);filter:brightness(1.12)}
+#siEmergencyRecovery .si-recovery-actions .si-recovery-backup{border-color:#7957ef;background:transparent;box-shadow:none}
+#siEmergencyRecovery .si-action-icon{font-size:31px;flex:0 0 auto}
+#siEmergencyRecovery .si-action-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+#siEmergencyRecovery .si-action-copy small{font-size:12px;font-weight:550;color:#d4e1ff}
+#siEmergencyRecovery .si-recovery-footer{width:100%;max-width:1050px;margin:30px auto 0;text-align:center;color:#b8c5e2;font-size:clamp(14px,1.5vw,19px)}
+#siEmergencyRecovery .si-recovery-footer strong{color:#ff4770}
+#siEmergencyRecovery .si-recovery-credit{margin-top:28px;color:#b9c9e8;font-size:14px}
+#siEmergencyRecovery .si-recovery-credit b{color:#50c9ff}
+#siEmergencyRecovery .si-recovery-demo{display:block;width:max-content;margin:14px auto 0;padding:5px 10px;border:1px solid #6edbe755;border-radius:99px;color:#85e6ed;font-size:9px;font-weight:800;letter-spacing:1.3px}
+@keyframes siRecoveryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:850px){#siEmergencyRecovery{padding:20px}#siEmergencyRecovery .si-recovery-layout{grid-template-columns:1fr;gap:0}#siEmergencyRecovery .si-recovery-art{min-height:340px;max-height:380px}#siEmergencyRecovery .si-recovery-content{max-width:720px;margin:0 auto}#siEmergencyRecovery .si-recovery-alert{font-size:72px}#siEmergencyRecovery h2{font-size:clamp(27px,5vw,40px)}#siEmergencyRecovery .si-recovery-footer{margin-top:24px}}
+@media(max-width:560px){#siEmergencyRecovery{padding:16px 13px}#siEmergencyRecovery .si-recovery-top{align-items:flex-start}#siEmergencyRecovery .si-recovery-wordmark{font-size:19px;letter-spacing:2px;gap:8px}#siEmergencyRecovery .si-recovery-wordmark span{font-size:15px;padding-left:9px}#siEmergencyRecovery .si-recovery-status{padding:9px 11px;font-size:10px;gap:7px}#siEmergencyRecovery .si-status-dot{width:7px;height:7px}#siEmergencyRecovery .si-recovery-art{min-height:265px;max-height:280px}#siEmergencyRecovery .si-art-monitor{top:13%;height:60%}#siEmergencyRecovery .si-art-database{bottom:8%}#siEmergencyRecovery .si-art-cone{transform:scale(.7);transform-origin:bottom left}#siEmergencyRecovery .si-recovery-robot{width:58%;bottom:3%}#siEmergencyRecovery .si-recovery-content{padding:0}#siEmergencyRecovery .si-recovery-alert{font-size:62px;margin-bottom:7px}#siEmergencyRecovery h2{font-size:26px;margin-bottom:12px}#siEmergencyRecovery p{font-size:14px;line-height:1.75}#siEmergencyRecovery .si-recovery-divider{margin:23px 0 19px}#siEmergencyRecovery .si-recovery-actions{grid-template-columns:1fr;gap:10px}#siEmergencyRecovery .si-recovery-actions a,#siEmergencyRecovery .si-recovery-actions button{min-height:65px;font-size:14px}#siEmergencyRecovery .si-action-icon{font-size:24px}#siEmergencyRecovery .si-recovery-footer{margin-top:22px;font-size:13px}#siEmergencyRecovery .si-recovery-credit{margin-top:17px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#siEmergencyRecovery *{animation:none!important;transition:none!important}}
-@media(max-width:480px){#siEmergencyRecovery{padding:14px}#siEmergencyRecovery .si-recovery-card{border-radius:21px}#siEmergencyRecovery .si-recovery-brand{margin-bottom:21px}#siEmergencyRecovery p{font-size:13px}}
 </style>
 <script>
 (()=>{
@@ -217,7 +235,41 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
   panel.setAttribute('role','alertdialog');
   panel.setAttribute('aria-modal','true');
   panel.setAttribute('aria-labelledby','siRecoveryTitle');
-  panel.innerHTML='<div class="si-recovery-card"><div class="si-recovery-brand"><span class="si-recovery-brandmark">S</span><span>SINGER INFO</span></div><div class="si-recovery-visual" aria-hidden="true"><div class="si-recovery-ring"></div><div class="si-recovery-ring2"></div><svg class="si-recovery-robot" viewBox="0 0 220 220"><defs><linearGradient id="siRecoveryShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#91b5d4"/></linearGradient><linearGradient id="siRecoveryBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7af5ff"/><stop offset="1" stop-color="#078bbd"/></linearGradient><linearGradient id="siRecoveryVisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173653"/><stop offset="1" stop-color="#061426"/></linearGradient></defs><path d="M109 31 119 12l7 2-5 25" fill="none" stroke="#b9d9ed" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="12" r="9" fill="#54e8fa" stroke="#bafaff" stroke-width="3"/><path d="M48 81c-13-8-17 7-12 17l10 19c5 9 18 9 23 0l7-12M171 82c13-8 17 7 12 17l-10 19c-5 9-18 9-23 0l-7-12" fill="none" stroke="#a9c7df" stroke-width="12" stroke-linecap="round"/><rect x="65" y="62" width="90" height="75" rx="27" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/><rect x="75" y="75" width="70" height="48" rx="17" fill="url(#siRecoveryVisor)" stroke="#4bd9ef" stroke-width="2"/><path d="M91 97q7-12 14 0M115 97q7-12 14 0" fill="none" stroke="#6cf1ff" stroke-width="5" stroke-linecap="round"/><path d="M101 108q9 8 18 0" fill="none" stroke="#6cf1ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="65" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/><circle cx="155" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/><path d="M83 139h54l13 42q-34 20-80 0z" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/><circle cx="110" cy="158" r="12" fill="#0b2b47" stroke="#39d9f2" stroke-width="4"/><circle cx="110" cy="158" r="4" fill="#8effff"/><path d="M84 177 74 198q-2 8 7 9h24q8-3 5-11l-7-18M136 177l10 21q2 8-7 9h-24q-8-3-5-11l7-18" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/><path d="m48 140-16 21q-5 8 4 13l10 4 18-25M172 140l16 21q5 8-4 13l-10 4-18-25" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="5" stroke-linecap="round"/><path d="m30 150 15-7 13 9-7 15-16 3z" fill="url(#siRecoveryBlue)" stroke="#8cf6ff" stroke-width="2"/><path d="m179 150 12-7 10 11-7 15-14 1z" fill="url(#siRecoveryBlue)" stroke="#8cf6ff" stroke-width="2"/><path d="M20 184h24M176 184h24" stroke="#55e8fa" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></div><div class="si-recovery-kicker">SERVICE RECOVERY IN PROGRESS</div><h2 id="siRecoveryTitle">সাময়িক সমস্যার জন্য আমরা আন্তরিকভাবে দুঃখিত</h2><p>আপনার Singer Info ওয়েবসাইটটি পুনরুদ্ধারের কাজ চলছে। আমাদের টিম দ্রুত সমস্যাটি সমাধানে কাজ করছে। আমরা দ্রুত সমস্যাটি সমাধানের চেষ্টা করছি, শীঘ্রই আপনি আবার ব্যবহার করতে পারবেন।</p><div class="si-recovery-progress"><i></i><i></i><i></i><span>ওয়েবসাইট পুনরুদ্ধার করা হচ্ছে</span></div><div class="si-recovery-actions"><a href="https://hunter-sketch.github.io/singer-info/" target="_blank" rel="noopener noreferrer">ব্যাকআপ ওয়েবসাইট ব্যবহার করুন ↗</a><button type="button" id="siRecoveryRetry">আবার চেষ্টা করুন</button></div><small class="si-recovery-note">আপনার সংরক্ষিত তথ্য অক্ষত আছে। সাময়িক অসুবিধার জন্য আন্তরিকভাবে দুঃখিত।</small>'+(demoMode?'<span class="si-recovery-demo">PREVIEW MODE · DEMO ONLY</span>':'')+'</div>';
+  panel.innerHTML=`
+   <header class="si-recovery-top">
+    <div class="si-recovery-wordmark">SINGER <span>Info Portal</span></div>
+    <div class="si-recovery-status"><i class="si-status-dot"></i> Service Restoring...</div>
+   </header>
+   <main class="si-recovery-layout">
+    <section class="si-recovery-art" aria-label="Singer Info service recovery illustration">
+     <div class="si-art-database"></div><div class="si-art-monitor"></div>
+     <div class="si-art-warning">⚠</div><div class="si-art-cone"></div><div class="si-art-tools"></div><div class="si-art-spark">!</div>
+     <svg class="si-recovery-robot" viewBox="0 0 220 220" role="img" aria-label="Singer Info support robot">
+      <defs><linearGradient id="siRecoveryShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#91b5d4"/></linearGradient><linearGradient id="siRecoveryBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7af5ff"/><stop offset="1" stop-color="#078bbd"/></linearGradient><linearGradient id="siRecoveryVisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173653"/><stop offset="1" stop-color="#061426"/></linearGradient></defs>
+      <path d="M109 31 119 12l7 2-5 25" fill="none" stroke="#b9d9ed" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="12" r="9" fill="#54e8fa" stroke="#bafaff" stroke-width="3"/>
+      <path d="M48 81c-13-8-17 7-12 17l10 19c5 9 18 9 23 0l7-12M171 82c13-8 17 7 12 17l-10 19c-5 9-18 9-23 0l-7-12" fill="none" stroke="#a9c7df" stroke-width="12" stroke-linecap="round"/>
+      <rect x="65" y="62" width="90" height="75" rx="27" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/><rect x="75" y="75" width="70" height="48" rx="17" fill="url(#siRecoveryVisor)" stroke="#4bd9ef" stroke-width="2"/>
+      <path d="M91 97q7-12 14 0M115 97q7-12 14 0" fill="none" stroke="#6cf1ff" stroke-width="5" stroke-linecap="round"/><path d="M101 108q9 8 18 0" fill="none" stroke="#6cf1ff" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="65" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/><circle cx="155" cy="99" r="12" fill="#dcecff" stroke="#36c8e8" stroke-width="4"/>
+      <path d="M83 139h54l13 42q-34 20-80 0z" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/><circle cx="110" cy="158" r="12" fill="#0b2b47" stroke="#39d9f2" stroke-width="4"/><circle cx="110" cy="158" r="4" fill="#8effff"/>
+      <path d="M84 177 74 198q-2 8 7 9h24q8-3 5-11l-7-18M136 177l10 21q2 8-7 9h-24q-8-3-5-11l7-18" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="3"/>
+      <path d="m48 140-16 21q-5 8 4 13l10 4 18-25M172 140l16 21q5 8-4 13l-10 4-18-25" fill="url(#siRecoveryShell)" stroke="#7da9ca" stroke-width="5" stroke-linecap="round"/>
+      <path d="m30 150 15-7 13 9-7 15-16 3z" fill="url(#siRecoveryBlue)" stroke="#8cf6ff" stroke-width="2"/><path d="m179 150 12-7 10 11-7 15-14 1z" fill="url(#siRecoveryBlue)" stroke="#8cf6ff" stroke-width="2"/>
+     </svg>
+    </section>
+    <section class="si-recovery-content">
+     <div class="si-recovery-alert" aria-hidden="true">⚠</div>
+     <h2 id="siRecoveryTitle">সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে <span>দুঃখিত।</span></h2>
+     <p>আপনার Singer Info ওয়েবসাইটটি পুনরুদ্ধারের কাজ চলছে। আমাদের টিম দ্রুত সমস্যাটি সমাধান করছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।</p>
+     <div class="si-recovery-divider"></div>
+     <div class="si-recovery-actions">
+      <button type="button" id="siRecoveryRetry"><span class="si-action-icon">⟳</span><span class="si-action-copy">Try Again<small>আবার চেষ্টা করুন</small></span></button>
+      <a class="si-recovery-backup" href="https://hunter-sketch.github.io/singer-info/" target="_blank" rel="noopener noreferrer"><span class="si-action-icon">↗</span><span class="si-action-copy">Open Backup Website<small>GitHub Pages</small></span><span>›</span></a>
+     </div>
+    </section>
+   </main>
+   <footer class="si-recovery-footer"><strong>♥</strong> Together for a Better Support Experience<div class="si-recovery-credit">Designed and Developed by <b>Mahfuzur Rahman</b></div></footer>
+   `+(demoMode?'<span class="si-recovery-demo">PREVIEW MODE · DEMO ONLY</span>':'');
   document.body.appendChild(panel);
   panel.querySelector('#siRecoveryRetry')?.addEventListener('click',()=>{
    if(demoMode){const clean=new URL(window.location.href);clean.searchParams.delete('recovery-demo');window.location.replace(clean.toString());}
