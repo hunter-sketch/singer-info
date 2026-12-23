@@ -264,6 +264,12 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
  #siEmergencyRecovery footer.si-recovery-footer{margin-top:22px!important;font-size:13px!important}
  #siEmergencyRecovery .si-recovery-credit{margin-top:16px!important;font-size:12px!important}
 }
+
+/* Use the exact uploaded Singer recovery artwork, without CSS-drawn substitutes */
+#siEmergencyRecovery .si-recovery-art{display:flex!important;align-items:center!important;justify-content:center!important;min-height:480px!important;height:480px!important;overflow:visible!important}
+#siEmergencyRecovery .si-recovery-robot{position:relative!important;display:block!important;inset:auto!important;width:100%!important;max-width:680px!important;height:auto!important;max-height:100%!important;object-fit:contain!important;margin:0 auto!important;filter:drop-shadow(0 18px 34px #007eff55)!important;animation:none!important}
+@media(max-width:850px){#siEmergencyRecovery .si-recovery-art{height:auto!important;min-height:0!important;max-height:none!important;padding:8px 0 18px!important}#siEmergencyRecovery .si-recovery-robot{width:100%!important;max-width:520px!important;max-height:none!important}}
+@media(max-width:560px){#siEmergencyRecovery .si-recovery-art{padding:0 0 14px!important}#siEmergencyRecovery .si-recovery-robot{width:100%!important;max-width:390px!important}}
 </style>
 <script>
 (()=>{
@@ -287,8 +293,7 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
    </header>
    <main class="si-recovery-layout">
     <section class="si-recovery-art" aria-label="Singer Info service recovery illustration">
-     <div class="si-art-database"></div><div class="si-art-monitor"></div>
-     <div class="si-art-warning">⚠</div><div class="si-art-cone"></div><div class="si-art-tools"></div><div class="si-art-spark">!</div>
+     <img class="si-recovery-robot" src="assets/singer-recovery.webp.jpeg" alt="Singer Info recovery robot illustration" fetchpriority="high">
      <svg class="si-recovery-robot" viewBox="0 0 220 220" role="img" aria-label="Singer Info support robot">
       <defs><linearGradient id="siRecoveryShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#91b5d4"/></linearGradient><linearGradient id="siRecoveryBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7af5ff"/><stop offset="1" stop-color="#078bbd"/></linearGradient><linearGradient id="siRecoveryVisor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173653"/><stop offset="1" stop-color="#061426"/></linearGradient></defs>
       <path d="M109 31 119 12l7 2-5 25" fill="none" stroke="#b9d9ed" stroke-width="7" stroke-linecap="round"/><circle cx="128" cy="12" r="9" fill="#54e8fa" stroke="#bafaff" stroke-width="3"/>
