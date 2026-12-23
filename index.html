@@ -67,12 +67,10 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
 <div class="si-hero-sweep"></div>
 </div>
 <div class="si-dashboard-grid">
-<article class="si-work-card si-agent-card">
-<div class="si-card-head"><span class="si-card-icon">♙</span><div><h2>Agent Desk</h2><p>Login portals, trackers and roster</p></div><span class="si-card-open">Agent tools</span></div>
-<div class="si-agent-split">
-<div><b>♙ &nbsp;Agent Login</b><small>Access your portals and tools</small><div class="si-pills"><a href="https://voiceapp.singerbd.com:9073" target="_blank" rel="noopener">Cube</a><a href="https://scrm.singerbd.com:9073" target="_blank" rel="noopener">Agent Panel</a><a href="https://sirius-crm.beko.com" target="_blank" rel="noopener">Sirius</a></div></div>
-<div><b>▦ &nbsp;Agent Roster</b><small>Weekly shift roster &amp; summary</small><div class="si-pills"><span>Shift Plan</span><span>Roster</span><span>My Schedule</span></div><em>Roster integration needs its verified source and access rules.</em></div>
-</div></article>
+<article class="si-work-card si-agent-card si-agent-entry" role="button" tabindex="0" data-nav="agent-login" aria-label="Open Agent Desk">
+<div class="si-card-head"><span class="si-card-icon">♙</span><div><h2>Agent Desk</h2><p>Agent portals, sheets and daily tools</p></div><span class="si-card-open">Open Agent Desk →</span></div>
+<div class="si-agent-entry-note">এক জায়গা থেকেই প্রয়োজনীয় Agent Portal ও Google Sheets ব্যবহার করুন।</div>
+</article>
 <article class="si-work-card si-dqm-card"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>DQM</h2><p>Messages, wrap-up and guidelines</p></div><button class="si-open-btn" data-nav="dqm">Open →</button></div><div class="si-card-inner"><div class="si-pills"><button data-nav="dqm">Messages</button><span>Wrap-up</span><span>Templates</span><span>Tracker</span></div><small>⚡ Quick Copy · Bangla / English · AC Messages</small></div></article>
 <article class="si-work-card si-knowledge-card"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>Knowledge Bank</h2><p>Technical information &amp; FAQ</p></div><button class="si-open-btn" data-nav="knowledge">Open →</button></div><div class="si-pills"><span>23 Sheets</span><span>FAQs</span><span>Troubleshooting</span><span>Guides</span></div><button class="si-search-shortcut" data-nav="knowledge">⌕ &nbsp;Search across all knowledge...</button></article>
 <article class="si-work-card si-service-card"><div class="si-card-head"><span class="si-card-icon">⌖</span><div><h2>Service Directory</h2><p>Centers, shops &amp; service info</p></div><button class="si-open-btn" data-nav="centers">Open →</button></div><div class="si-pills"><button data-nav="centers">Service Centers</button><span>Shop Address</span><span>Service Charge</span></div><button class="si-search-shortcut" data-nav="centers">⌕ &nbsp;Search by area, shop or code...</button></article>
@@ -80,6 +78,47 @@ body.theme-dark #knowledgeWorkspace .kb-source-pill{background:#173b54!important
 </div>
 <div class="si-quickbar"><b>⚡ Quick Tools:</b><button data-nav="models">⌕ Model Finder</button><button data-nav="warranty">♢ Warranty Check</button><button data-nav="service-charge">৳ Service Charge</button><button data-nav="dqm">▣ DQM Copy</button><button data-nav="centers">⌖ Shop Search</button><button data-nav="inbound-workspace">✓ FLS Check</button><button class="si-view-tools" data-nav="all">View All Tools →</button></div>
 <div class="si-bottom-grid"><section class="si-overview"><h3>▥ &nbsp;System Overview</h3><div class="si-stats"><div><strong id="modelCount">Loading…</strong><span>Models</span></div><div><strong id="kbStat">8,165</strong><span>Knowledge Bank</span></div><div><strong id="warrantyCount">Loading…</strong><span>Warranty Records</span></div><div><strong id="dqmCountTile">Loading…</strong><span>DQM Records</span></div></div></section><section class="si-recent"><h3>◴ &nbsp;Quick Access</h3><button data-nav="models">Model Finder <span>Open →</span></button><button data-nav="warranty">Warranty Finder <span>Open →</span></button><button data-nav="centers">Service Centers <span>Open →</span></button></section></div>
+</section>
+<section id="agentLoginWorkspace" class="hidden">
+ <div class="agent-portal-shell">
+  <button class="agent-portal-back" type="button" data-nav="dashboard">← Back to Home</button>
+  <div class="agent-login-card">
+   <div class="agent-portal-mark">S</div>
+   <div class="agent-portal-eyebrow">SINGER INFO · AGENT ACCESS</div>
+   <h1>Agent Desk</h1>
+   <p>Enter your Agent ID to continue to your work tools.</p>
+   <form id="agentLoginForm" autocomplete="off">
+    <label for="agentIdInput">Agent ID</label>
+    <input id="agentIdInput" name="agent-id" type="text" inputmode="text" maxlength="40" placeholder="Enter your Agent ID" autocomplete="off" required>
+    <button type="submit">Submit <span>→</span></button>
+    <small id="agentLoginMessage" role="status"></small>
+   </form>
+  </div>
+  <div class="agent-portal-foot">For SINGER | BEKO agents</div>
+ </div>
+</section>
+<section id="agentDeskWorkspace" class="hidden">
+ <div class="agent-desk-head">
+  <div><div class="agent-portal-eyebrow">SINGER INFO · AGENT WORKSPACE</div><h1>Agent Desk</h1><p>Quick access to your daily portals, sheets and forms.</p></div>
+  <div class="agent-session"><span>Agent ID</span><b id="activeAgentId">—</b><button type="button" id="agentSwitchId">Change ID</button></div>
+ </div>
+ <section class="agent-link-section"><h2><span>01</span> Main Links</h2><p>Frequently used agent portals</p>
+  <div class="agent-link-grid">
+   <a class="agent-link-card" href="https://voiceapp.singerbd.com:9073/singer/" target="_blank" rel="noopener"><span class="agent-link-icon">☎</span><b>Quick Call Agent</b><small>Call handling portal</small><span class="agent-link-open">Open portal ↗</span></a>
+   <a class="agent-link-card" href="https://sirius-crm.beko.com/" target="_blank" rel="noopener"><span class="agent-link-icon">▤</span><b>Sirius CRM</b><small>Customer relationship system</small><span class="agent-link-open">Open portal ↗</span></a>
+   <a class="agent-link-card" href="https://scrm.singerbd.com:9073/agent" target="_blank" rel="noopener"><span class="agent-link-icon">♙</span><b>Agent Panel</b><small>Agent service panel</small><span class="agent-link-open">Open portal ↗</span></a>
+   <a class="agent-link-card" href="http://203.76.120.33:8566/welcome" target="_blank" rel="noopener"><span class="agent-link-icon">▦</span><b>HRMS Portal</b><small>Human resource portal</small><span class="agent-link-open">Open portal ↗</span></a>
+  </div>
+ </section>
+ <section class="agent-link-section"><h2><span>02</span> Sheets &amp; Forms</h2><p>Daily trackers and reporting links</p>
+  <div class="agent-link-grid agent-sheet-grid">
+   <a class="agent-link-card" href="https://docs.google.com/spreadsheets/d/1ZTWuSbcS6MZqCJaDJP5CItfgqZvQAZ5TIf83sCUtXcI/edit?gid=554788250#gid=554788250" target="_blank" rel="noopener"><span class="agent-link-icon">▧</span><b>AC Cleaning Sheet</b><small>Google Sheets</small><span class="agent-link-open">Open sheet ↗</span></a>
+   <a class="agent-link-card" href="https://docs.google.com/spreadsheets/d/1A-HuM2sZHmX7UKs_R2B50xsXWdrO4sE9iGPv6R6ixyY/edit?gid=1004791794#gid=1004791794" target="_blank" rel="noopener"><span class="agent-link-icon">▧</span><b>Abandon Call Survey</b><small>Google Sheets</small><span class="agent-link-open">Open sheet ↗</span></a>
+   <a class="agent-link-card" href="https://docs.google.com/spreadsheets/d/10VlPsJDRCj4Nkvbjomxf49QKkpV4KZpdUtjIr5a-0M8/edit?gid=0#gid=0" target="_blank" rel="noopener"><span class="agent-link-icon">▧</span><b>Mute Call Issue</b><small>Google Sheets</small><span class="agent-link-open">Open sheet ↗</span></a>
+   <a class="agent-link-card" href="https://docs.google.com/forms/d/1esfs4pBG95FVqS1DUSbMB_BzE2fL02HeloF7prmTRXM/viewform?edit_requested=true" target="_blank" rel="noopener"><span class="agent-link-icon">☷</span><b>Complaint of Service</b><small>Google Form</small><span class="agent-link-open">Open form ↗</span></a>
+  </div>
+ </section>
+ <div class="agent-desk-footer"><span>Agent tools in one place</span><button type="button" data-nav="dashboard">← Back to Home</button></div>
 </section>
 <section id="workspace" class="hidden">
 <div class="crumb"><span>SINGER INFO</span> / <b id="sectionName">Model Finder</b></div>
