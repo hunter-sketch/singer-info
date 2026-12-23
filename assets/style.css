@@ -2263,3 +2263,25 @@ body.theme-dark .agent-choice-card>b,body.theme-dark .agent-roster-empty h2,body
 body.theme-dark .portal-choice .agent-choice-icon{background:#173d60;color:#78c5ff}
 body.theme-dark .roster-choice .agent-choice-icon{background:#17453d;color:#7de0c0}
 body.theme-dark .agent-roster-placeholder{background:#0c1a2c}
+
+
+/* Agent Desk: keep both destinations visible on the home dashboard */
+.si-agent-entry{cursor:default}
+.si-agent-entry .si-card-head{margin-bottom:5px}
+.si-agent-main-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.si-agent-main-option{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 14px;border:1px solid #c9e1f5;border-radius:15px;background:linear-gradient(135deg,#eff7ff,#fff);color:#173451;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.si-agent-main-option:hover{transform:translateY(-2px);box-shadow:0 10px 24px #17345118}
+.si-agent-main-option.roster{border-color:#c6e8dc;background:linear-gradient(135deg,#effaf5,#fff)}
+.si-agent-main-icon{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#dceeff;color:#1267b5;font-size:22px}
+.si-agent-main-option.roster .si-agent-main-icon{background:#d9f4e9;color:#087e62}
+.si-agent-main-copy{display:grid;gap:4px;min-width:0}
+.si-agent-main-copy b{font-size:14px;font-weight:850;color:#173451}
+.si-agent-main-copy small{font-size:10px;line-height:1.4;color:#60758b}
+.si-agent-main-arrow{margin-left:auto;white-space:nowrap;font-size:10px;font-weight:850;color:#1267b5}
+.si-agent-main-option.roster .si-agent-main-arrow{color:#087e62}
+body.theme-dark .si-agent-main-option{background:linear-gradient(135deg,#142a46,#101e34);border-color:#2b4968}
+body.theme-dark .si-agent-main-copy b{color:#f1f7ff}
+body.theme-dark .si-agent-main-copy small{color:#a8bbd0}
+body.theme-dark .si-agent-main-option .si-agent-main-icon{background:#173d60;color:#78c5ff}
+body.theme-dark .si-agent-main-option.roster .si-agent-main-icon{background:#17453d;color:#7de0c0}
+@media(max-width:560px){.si-agent-main-options{grid-template-columns:1fr;gap:9px}.si-agent-main-option{padding:13px}.si-agent-main-arrow{font-size:10px}}
