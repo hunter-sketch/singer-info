@@ -2437,3 +2437,29 @@ body.theme-dark #agentRosterWorkspace .agent-roster-status{background:#45371d;bo
  #agentRosterWorkspace .agent-roster-empty h2{font-size:21px;line-height:1.35}
  #agentRosterWorkspace .agent-roster-placeholder{padding:18px 13px}
 }
+
+
+/* Always-visible theme control in the page header */
+.theme-toggle.si-header-theme{
+ position:fixed!important;top:15px;right:22px;z-index:80;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:40px;margin:0;padding:9px 14px;
+ border:1px solid #365477;border-radius:12px;
+ background:linear-gradient(135deg,#172d4b,#10223a);
+ color:#edf6ff;box-shadow:0 7px 22px #02081735;
+}
+.theme-toggle.si-header-theme:hover{background:#203e60;border-color:#5b8db8}
+.theme-toggle.si-header-theme .theme-toggle-icon{font-size:17px}
+.theme-toggle.si-header-theme .theme-toggle-label{font-size:11px;font-weight:800}
+body:not(.theme-dark) .theme-toggle.si-header-theme{
+ background:#fff;color:#1b4166;border-color:#d4e1ee;box-shadow:0 7px 22px #183a6518;
+}
+body:not(.theme-dark) .theme-toggle.si-header-theme:hover{background:#edf6ff;border-color:#a9c9e5}
+@media(max-width:900px){
+ .theme-toggle.si-header-theme{top:12px;right:14px;min-height:39px;padding:8px 12px}
+ .theme-toggle.si-header-theme .theme-toggle-label{display:inline;font-size:10px}
+}
+@media(max-width:420px){
+ .theme-toggle.si-header-theme{right:12px;padding:8px 10px;gap:6px}
+ .theme-toggle.si-header-theme .theme-toggle-label{font-size:9px}
+}
