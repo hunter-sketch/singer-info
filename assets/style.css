@@ -2877,3 +2877,45 @@ body:not(.theme-dark) #knowledgeWorkspace .kb-sidebar{
   background:linear-gradient(180deg,#ffffff,#f7fafc)!important;
   border-color:#dbe5ee!important;box-shadow:0 5px 18px rgba(27,56,101,.07)!important;
 }
+
+
+/* LIGHT THEME DASHBOARD HERO: high-contrast typography on a light surface. */
+body:not(.theme-dark) #home .si-dashboard-hero{
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(66,153,225,.16),transparent 38%),
+    linear-gradient(115deg,#ffffff 0%,#f2f7fc 58%,#eaf3fb 100%)!important;
+  border:1px solid #d5e3ef!important;
+  box-shadow:0 14px 34px rgba(31,67,104,.10)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy .eyebrow{
+  color:#17647d!important;-webkit-text-fill-color:#17647d!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1{
+  color:#173650!important;-webkit-text-fill-color:#173650!important;
+  text-shadow:none!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1 span{
+  color:#0878bd!important;-webkit-text-fill-color:#0878bd!important;
+  background:none!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy p{
+  color:#4b6278!important;-webkit-text-fill-color:#4b6278!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand strong{
+  color:#173650!important;-webkit-text-fill-color:#173650!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand span{
+  color:#58748d!important;-webkit-text-fill-color:#58748d!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand{
+  opacity:1!important;visibility:visible!important;filter:none!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero:before{
+  border-color:rgba(8,120,189,.12)!important;
+  box-shadow:0 0 0 14px rgba(8,120,189,.035),0 0 0 28px rgba(8,120,189,.02)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-sweep{
+  background:linear-gradient(90deg,transparent,#0878bd,#159b91)!important;
+}
