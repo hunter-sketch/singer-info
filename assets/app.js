@@ -645,6 +645,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  el('adminImport').onchange=e=>{if(e.target.files[0])importCsv(e.target.files[0]);e.target.value=''};
  el('adminPrev').onclick=()=>{if(adminPage>0){adminPage--;loadAdminRecords()}};
  el('adminNext').onclick=()=>{adminPage++;loadAdminRecords()};
+ const sidebarAdminBtn=el('sidebarAdminAccess');if(sidebarAdminBtn)sidebarAdminBtn.onclick=showAdmin;
  const adminBtn=document.querySelector('.footer-admin');
  if(adminBtn){adminBtn.removeAttribute('aria-disabled');adminBtn.style.cursor='pointer';adminBtn.innerHTML='<span>♙</span><b>Admin Login</b><small>Secure access</small>';adminBtn.setAttribute('role','button');adminBtn.tabIndex=0;adminBtn.onclick=showAdmin;adminBtn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAdmin()}}}
  sb.auth.onAuthStateChange((_event,session)=>{if(!session&& !el('adminModal')?.classList.contains('hidden')){el('adminPanel')?.classList.add('hidden')}});
