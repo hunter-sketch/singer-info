@@ -2695,3 +2695,59 @@ body:not(.theme-dark) input,body:not(.theme-dark) textarea,body:not(.theme-dark)
 }
 body:not(.theme-dark) input::placeholder,body:not(.theme-dark) textarea::placeholder{color:#71869a!important;opacity:1!important}
 body:not(.theme-dark) .load-error{color:#b42318!important}
+
+
+/* Light Theme typography: stronger, crisp near-black foreground */
+body:not(.theme-dark){--ink:#111827!important;--muted:#475569!important;color:#111827!important}
+body:not(.theme-dark) main,
+body:not(.theme-dark) main p,
+body:not(.theme-dark) main li,
+body:not(.theme-dark) main label,
+body:not(.theme-dark) main .muted,
+body:not(.theme-dark) main .count,
+body:not(.theme-dark) main small{color:#334155}
+body:not(.theme-dark) main h1,
+body:not(.theme-dark) main h2,
+body:not(.theme-dark) main h3,
+body:not(.theme-dark) main h4,
+body:not(.theme-dark) .section-title h2,
+body:not(.theme-dark) .paneltop h3,
+body:not(.theme-dark) .tile b,
+body:not(.theme-dark) .resulthead b,
+body:not(.theme-dark) .model-name,
+body:not(.theme-dark) .detailrow span{color:#111827!important}
+body:not(.theme-dark) .section-title small,
+body:not(.theme-dark) .crumb,
+body:not(.theme-dark) .tile small,
+body:not(.theme-dark) .tile strong,
+body:not(.theme-dark) .resultcard p,
+body:not(.theme-dark) .dqm-message,
+body:not(.theme-dark) .detailrow b,
+body:not(.theme-dark) .datebox div,
+body:not(.theme-dark) .warranty-periods,
+body:not(.theme-dark) .warranty-status{color:#475569!important}
+body:not(.theme-dark) .hero h1,
+body:not(.theme-dark) .hero h2{color:#111827!important}
+body:not(.theme-dark) .hero p,
+body:not(.theme-dark) .hero-foot{color:#334155!important}
+body:not(.theme-dark) .si-dashboard .si-card-head h2,
+body:not(.theme-dark) .si-dashboard .si-overview h3,
+body:not(.theme-dark) .si-dashboard .si-recent h3,
+body:not(.theme-dark) .si-dashboard .si-stats strong{color:#111827!important}
+body:not(.theme-dark) .si-dashboard .si-card-head p,
+body:not(.theme-dark) .si-dashboard .si-overview p,
+body:not(.theme-dark) .si-dashboard .si-recent p,
+body:not(.theme-dark) .si-dashboard .si-stats span{color:#475569!important}
+body:not(.theme-dark) .agent-choice-card>b,
+body:not(.theme-dark) .agent-roster-head h1,
+body:not(.theme-dark) .agent-roster-empty h2,
+body:not(.theme-dark) .si-agent-main-copy b{color:#111827!important}
+body:not(.theme-dark) .agent-choice-card>small,
+body:not(.theme-dark) .agent-roster-head p,
+body:not(.theme-dark) .agent-roster-empty>p,
+body:not(.theme-dark) .si-agent-main-copy small{color:#475569!important}
+body:not(.theme-dark) input,
+body:not(.theme-dark) textarea,
+body:not(.theme-dark) select{color:#111827!important}
+body:not(.theme-dark) input::placeholder,
+body:not(.theme-dark) textarea::placeholder{color:#64748b!important}
