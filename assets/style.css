@@ -3201,3 +3201,39 @@ body>footer.site-footer .footer-wrap{
     margin-left:0!important;
   }
 }
+
+
+/* Footer legal/credit line: give both labels breathing room from the right edge. */
+body>footer.site-footer .footer-bottom{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:24px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:15px clamp(18px,2.4vw,36px) 18px!important;
+}
+body>footer.site-footer .footer-bottom>span:first-child{
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+}
+body>footer.site-footer .footer-bottom>span:last-child{
+  min-width:0!important;
+  margin:0!important;
+  text-align:right!important;
+  overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  body>footer.site-footer .footer-bottom{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:6px!important;
+    justify-items:center!important;
+    padding:13px 16px 17px!important;
+  }
+  body>footer.site-footer .footer-bottom>span:first-child,
+  body>footer.site-footer .footer-bottom>span:last-child{
+    width:100%!important;
+    text-align:center!important;
+  }
+}
