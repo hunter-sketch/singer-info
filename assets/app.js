@@ -483,18 +483,28 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   await checkAdmin();
  }
  async function loadAdminRecords(){
-  const type=el('adminType').value,q=el('adminSearch').value.trim().toLowerCase();
-  const {data,error}=await sb.from('app_records').select('id,record_type,source_id,payload,updated_at').eq('record_type',type).order('id',{ascending:true}).range(0,4999);
-  if(error){el('adminRecords').textContent=error.message;return}
-  const matches=(data||[]).filter(r=>!q||String(r.source_id||'').toLowerCase().includes(q)||JSON.stringify(r.payload||{}).toLowerCase().includes(q));
-  adminTotal=matches.length;adminRows=matches.slice(adminPage*pageSize,(adminPage+1)*pageSize);
-  el('adminRecords').innerHTML=adminRows.map(r=>{const p=r.payload||{};const title=r.record_type==='model'?(p.marketingCode||p.sku||p.searchKeyword):(r.record_type==='warranty'?(p.model||p.product):(p.title||p.model||p.name||p.product||p.message||p.subject));const detail=r.record_type==='model'?[p.sku,p.product,p.brand].filter(Boolean).join(' · '):(r.record_type==='warranty'?[p.product,p.category].filter(Boolean).join(' · '):(r.record_type==='dqm'?(p.message||p.description||p.query||'DQM entry'):'Database row'));return '<article class="admin-record"><div><b>#'+r.id+' · '+escapeHtml(title||('Record '+r.source_id))+'</b><small>'+escapeHtml(detail||('Source ID: '+r.source_id))+' · Updated '+new Date(r.updated_at).toLocaleString()+'</small></div><div class="admin-record-actions"><button data-edit="'+r.id+'">Edit JSON</button><button class="admin-delete" data-delete="'+r.id+'">Delete</button></div></article>'}).join('')||'<p>No records found.</p>';
-  el('adminPage').textContent=(adminPage+1)+' / '+Math.max(1,Math.ceil(adminTotal/pageSize))+' · '+adminTotal+' records';
-  el('adminPrev').disabled=adminPage===0;el('adminNext').disabled=(adminPage+1)*pageSize>=adminTotal;
-  el('adminRecords').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(Number(b.dataset.edit)));
-  el('adminRecords').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(Number(b.dataset.delete)));
- }
- function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+   const type=el('adminType').value,q=el('adminSearch').value.trim().toLowerCase();
+   let data,error;
+   if(type==='singerbd_product'){
+    const result=await sb.from('singerbd_products').select('id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload,updated_at').order('id',{ascending:true}).range(0,4999);
+    data=result.data;error=result.error;
+    data=(data||[]).map(r=>({id:r.id,record_type:type,source_id:r.singerbd_sku,payload:{singerbd_sku:r.singerbd_sku,model_name:r.model_name,material_name:r.material_name,warranty:r.warranty,category:r.category,brand:r.brand,product_url:r.product_url,source_payload:r.source_payload||{}},updated_at:r.updated_at}));
+    const imp=el('adminImport')?.closest('.admin-import');if(imp)imp.style.display='none';
+   }else{
+    const result=await sb.from('app_records').select('id,record_type,source_id,payload,updated_at').eq('record_type',type).order('id',{ascending:true}).range(0,4999);
+    data=result.data;error=result.error;
+    const imp=el('adminImport')?.closest('.admin-import');if(imp)imp.style.display='';
+   }
+   if(error){el('adminRecords').textContent=error.message;return}
+   const matches=(data||[]).filter(r=>!q||String(r.source_id||'').toLowerCase().includes(q)||JSON.stringify(r.payload||{}).toLowerCase().includes(q));
+   adminTotal=matches.length;adminRows=matches.slice(adminPage*pageSize,(adminPage+1)*pageSize);
+   el('adminRecords').innerHTML=adminRows.map(r=>{const p=r.payload||{};const title=r.record_type==='singerbd_product'?(p.model_name||p.singerbd_sku):(r.record_type==='model'?(p.marketingCode||p.sku||p.searchKeyword):(r.record_type==='warranty'?(p.model||p.product):(p.title||p.model||p.name||p.product||p.message||p.subject)));const detail=r.record_type==='singerbd_product'?[p.singerbd_sku,p.material_name,p.warranty].filter(Boolean).join(' · '):(r.record_type==='model'?[p.sku,p.product,p.brand].filter(Boolean).join(' · '):(r.record_type==='warranty'?[p.product,p.category].filter(Boolean).join(' · '):(r.record_type==='dqm'?(p.message||p.description||p.query||'DQM entry'):'Database row')));return '<article class="admin-record"><div><b>#'+r.id+' · '+escapeHtml(title||('Record '+r.source_id))+'</b><small>'+escapeHtml(detail||('Source ID: '+r.source_id))+' · Updated '+new Date(r.updated_at).toLocaleString()+'</small></div><div class="admin-record-actions"><button data-edit="'+r.id+'">Edit</button><button class="admin-delete" data-delete="'+r.id+'">Delete</button></div></article>'}).join('')||'<p>No records found.</p>';
+   el('adminPage').textContent=(adminPage+1)+' / '+Math.max(1,Math.ceil(adminTotal/pageSize))+' · '+adminTotal+' records';
+   el('adminPrev').disabled=adminPage===0;el('adminNext').disabled=(adminPage+1)*pageSize>=adminTotal;
+   el('adminRecords').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(Number(b.dataset.edit)));
+   el('adminRecords').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(Number(b.dataset.delete)));
+  }
+  function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  let editingRecord=null;
  function closeEdit(){el('adminEditModal')?.classList.add('hidden');editingRecord=null}
  async function editRecord(id){
@@ -509,38 +519,64 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   el('adminEditMessage').textContent='';el('adminEditModal')?.classList.remove('hidden');
  }
  el('adminEditForm').onsubmit=async e=>{
-  e.preventDefault();if(!editingRecord)return;const original=editingRecord.payload||{},payload={};
-  Object.entries(original).forEach(([key,value],i)=>{const input=el('adminEditFields').querySelector('[data-field="'+i+'"]');if(!input)return;
-   if(typeof value==='boolean')payload[key]=input.checked;
-   else if(value!==null&&typeof value==='object'){try{payload[key]=JSON.parse(input.value)}catch(err){el('adminEditMessage').textContent='Invalid JSON in '+key;return}}
-   else if(typeof value==='number')payload[key]=input.value===''?null:Number(input.value);
-   else payload[key]=input.value;
-  });
-  const submit=e.submitter;if(submit)submit.disabled=true;
-  const {error}=await sb.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('id',editingRecord.id);
-  if(submit)submit.disabled=false;if(error){el('adminEditMessage').textContent=error.message;return}
-  closeEdit();await loadAdminRecords();await loadLiveFinderData(true);
- };
- async function addRecord(){
-  const type=el('adminType').value,source=prompt('New source ID (unique label):','new-'+Date.now());if(source===null)return;
-  const raw=prompt('Enter record payload as JSON:',type==='model'?'{"sku":"","marketingCode":"","searchKeyword":"","brand":"","product":"","warranty":"","modelNameMatches":[]}':type==='warranty'?'{"model":"","product":"","category":"","warranty":""}':'{}');
-  if(raw===null)return;let payload;try{payload=JSON.parse(raw)}catch(e){alert('Invalid JSON.');return}
-  const {error}=await sb.from('app_records').insert({record_type:type,source_id:source,payload});
-  if(error){alert(error.message);return}adminPage=0;await loadAdminRecords();await loadLiveFinderData(true);
- }
- async function deleteRecord(id){
-  if(!confirm('Delete record #'+id+'? This cannot be undone.'))return;
-  const {error}=await sb.from('app_records').delete().eq('id',id);if(error){alert(error.message);return}
-  await loadAdminRecords();await loadLiveFinderData(true);
- }
- function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+   e.preventDefault();if(!editingRecord)return;const original=editingRecord.payload||{},payload={};let invalid='';
+   Object.entries(original).forEach(([key,value],i)=>{const input=el('adminEditFields').querySelector('[data-field="'+i+'"]');if(!input)return;
+    if(typeof value==='boolean')payload[key]=input.checked;
+    else if(value!==null&&typeof value==='object'){try{payload[key]=JSON.parse(input.value)}catch(err){invalid='Invalid JSON in '+key}}
+    else if(typeof value==='number')payload[key]=input.value===''?null:Number(input.value);
+    else payload[key]=input.value;
+   });
+   if(invalid){el('adminEditMessage').textContent=invalid;return}
+   const editedType=editingRecord.record_type;
+   if(editedType==='singerbd_product'&&(!payload.singerbd_sku||!payload.model_name||!payload.category||!payload.product_url)){el('adminEditMessage').textContent='SKU, Model Name, Category and Product URL are required.';return}
+   const submit=e.submitter;if(submit)submit.disabled=true;
+   let error;
+   if(editedType==='singerbd_product'){
+    const row={singerbd_sku:payload.singerbd_sku,model_name:payload.model_name,material_name:payload.material_name||null,warranty:payload.warranty||null,category:payload.category,brand:payload.brand||null,product_url:payload.product_url,source_payload:payload.source_payload||{},updated_at:new Date().toISOString()};
+    const result=editingRecord.id?await sb.from('singerbd_products').update(row).eq('id',editingRecord.id):await sb.from('singerbd_products').insert(row);
+    error=result.error;
+   }else{
+    const result=await sb.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('id',editingRecord.id);error=result.error;
+   }
+   if(submit)submit.disabled=false;if(error){el('adminEditMessage').textContent=error.message;return}
+   closeEdit();await loadAdminRecords();if(editedType!=='singerbd_product')await loadLiveFinderData(true);
+  };
+  async function addRecord(){
+   const type=el('adminType').value;
+   if(type==='singerbd_product'){
+    editingRecord={id:null,record_type:type,payload:{singerbd_sku:'',model_name:'',material_name:'',warranty:'',category:'',brand:'Singer',product_url:'',source_payload:{}}};
+    el('adminEditTitle').textContent='Add SingerBD product';
+    el('adminEditFields').innerHTML=Object.entries(editingRecord.payload).map(([key,value],i)=>{const label=escapeHtml(key.replace(/([A-Z])/g,' $1').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase()));if(value!==null&&typeof value==='object')return '<label class="admin-edit-field admin-edit-wide">'+label+'<textarea data-field="'+i+'" rows="4">'+escapeHtml(JSON.stringify(value,null,2))+'</textarea><small>JSON object</small></label>';return '<label class="admin-edit-field">'+label+'<input data-field="'+i+'" type="text" value="'+escapeHtml(value)+'" '+(['singerbd_sku','model_name','category','product_url'].includes(key)?'required':'')+'></label>'}).join('');
+    el('adminEditMessage').textContent='';el('adminEditModal')?.classList.remove('hidden');return;
+   }
+   const source=prompt('New source ID (unique label):','new-'+Date.now());if(source===null)return;
+   const raw=prompt('Enter record payload as JSON:',type==='model'?'{"sku":"","marketingCode":"","searchKeyword":"","brand":"","product":"","warranty":"","modelNameMatches":[]}':type==='warranty'?'{"model":"","product":"","category":"","warranty":""}':'{}');
+   if(raw===null)return;let payload;try{payload=JSON.parse(raw)}catch(e){alert('Invalid JSON.');return}
+   const {error}=await sb.from('app_records').insert({record_type:type,source_id:source,payload});
+   if(error){alert(error.message);return}adminPage=0;await loadAdminRecords();await loadLiveFinderData(true);
+  }
+  async function deleteRecord(id){
+   if(!confirm('Delete record #'+id+'? This cannot be undone.'))return;
+   const type=el('adminType').value;
+   const result=type==='singerbd_product'?await sb.from('singerbd_products').delete().eq('id',id):await sb.from('app_records').delete().eq('id',id);
+   if(result.error){alert(result.error.message);return}
+   await loadAdminRecords();if(type!=='singerbd_product')await loadLiveFinderData(true);
+  }
+  function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
  async function exportCsv(){
-  const type=el('adminType').value;const {data,error}=await sb.from('app_records').select('id,record_type,source_id,payload').eq('record_type',type).order('id');
-  if(error){alert(error.message);return}
-  const csv=['id,record_type,source_id,payload',...(data||[]).map(r=>[r.id,r.record_type,r.source_id,JSON.stringify(r.payload)].map(csvCell).join(','))].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='singer-info-'+type+'.csv';a.click();URL.revokeObjectURL(a.href);
- }
- async function importCsv(file){
+   const type=el('adminType').value;let data,error,headers,rows;
+   if(type==='singerbd_product'){
+    const result=await sb.from('singerbd_products').select('id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload').order('id');data=result.data;error=result.error;
+    headers=['id','singerbd_sku','model_name','material_name','warranty','category','brand','product_url','source_payload'];rows=(data||[]).map(r=>headers.map(k=>r[k]));
+   }else{
+    const result=await sb.from('app_records').select('id,record_type,source_id,payload').eq('record_type',type).order('id');data=result.data;error=result.error;
+    headers=['id','record_type','source_id','payload'];rows=(data||[]).map(r=>headers.map(k=>r[k]));
+   }
+   if(error){alert(error.message);return}
+   const csv=[headers.join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n');
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='singer-info-'+type+'.csv';a.click();URL.revokeObjectURL(a.href);
+  }
+  async function importCsv(file){
   const text=await file.text(),lines=text.split(/\r?\n/).filter(Boolean);if(lines.length<2)return alert('CSV is empty.');
   const parseLine=line=>{let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&q&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){out.push(v);v=''}else v+=c}out.push(v);return out};
   const headers=parseLine(lines[0]),idx=Object.fromEntries(headers.map((h,i)=>[h,i]));
