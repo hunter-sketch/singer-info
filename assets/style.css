@@ -2808,3 +2808,33 @@ body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link.active *{
 body:not(.theme-dark) #knowledgeWorkspace .kb-side-title span{
   background:#dceff0!important;border:1px solid #b8dfe1!important;
 }
+
+
+/* FIX: the generic Light Theme .top rule was turning the fixed main sidebar white.
+   Keep the primary navigation rail navy in Light Theme, matching the existing design. */
+body:not(.theme-dark) aside.top.si-sidebar{
+  background:linear-gradient(180deg,#101e43,#0c1938 70%,#101d40)!important;
+  border-right:1px solid #263968!important;border-bottom:0!important;
+  box-shadow:10px 0 35px #02081755!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .brand{
+  color:#fff!important;border-bottom-color:#263968!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .brand b{color:#fff!important}
+body:not(.theme-dark) aside.top.si-sidebar .brand small{color:#a8bbdf!important}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav{
+  color:#c8d6f0!important;background:transparent!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav:hover,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav.active{
+  background:linear-gradient(100deg,#0755d7,#0644ad)!important;color:#fff!important;
+  box-shadow:0 7px 20px #0058e744!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .nav-separator{background:#2b3b67!important}
+body:not(.theme-dark) aside.top.si-sidebar .theme-toggle{
+  background:#172952!important;color:#e5efff!important;border-color:#2d4275!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .sidebar-version{
+  background:#1a2c58!important;color:#a9bddb!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .sidebar-version b{color:#fff!important}
