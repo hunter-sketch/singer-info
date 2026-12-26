@@ -471,7 +471,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   el('adminLogin')?.classList.add('hidden');el('adminPanel')?.classList.remove('hidden');
   finderAdminSession=true;
   const currentUser=(await sb.auth.getUser()).data.user;el('adminWelcome').textContent='Logged in as '+(currentUser.email||'Admin');el('adminDisplayName').value=currentUser.user_metadata?.display_name||'Admin';
-  adminPage=0;await loadAdminRecords();
+  adminPage=0;await Promise.all([loadAdminRecords(),loadAdminDashboard()]);
  }
  async function signIn(){
   const email=el('adminEmail').value.trim(),password=el('adminPassword').value;
@@ -482,7 +482,32 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   if(error){msg(error.message,true);return}
   await checkAdmin();
  }
- async function loadAdminRecords(){
+ async function loadAdminDashboard(){
+    const status=el('adminDbStatus'),refresh=el('adminRefresh');
+    if(status)status.textContent='Refreshing live data…';
+    if(refresh)refresh.disabled=true;
+    const jobs=[
+     ['adminCountModels','app_records','model'],
+     ['adminCountWarranty','app_records','warranty'],
+     ['adminCountKnowledge','app_records','knowledge_row'],
+     ['adminCountOther','app_records','sheet_row'],
+     ['adminCountDqm','app_records','dqm'],
+     ['adminCountProducts','singerbd_products',null]
+    ];
+    const results=await Promise.all(jobs.map(async([target,table,type])=>{
+     let query=sb.from(table).select('id',{count:'exact',head:true});
+     if(type)query=query.eq('record_type',type);
+     const {count,error}=await query;
+     return {target,count,error};
+    }));
+    const failed=results.filter(x=>x.error);
+    results.forEach(({target,count,error})=>{const node=el(target);if(node)node.textContent=error?'—':Number(count||0).toLocaleString()});
+    const total=results.reduce((sum,x)=>sum+(x.error?0:Number(x.count||0)),0);
+    if(status)status.textContent=failed.length?'Some database counts unavailable':'Database connected · '+total.toLocaleString()+' records';
+    if(el('adminLastRefresh'))el('adminLastRefresh').textContent='Last refreshed: '+new Date().toLocaleString();
+    if(refresh)refresh.disabled=false;
+   }
+   async function loadAdminRecords(){
    const type=el('adminType').value,q=el('adminSearch').value.trim().toLowerCase();
    let data,error;
    if(type==='singerbd_product'){
@@ -612,7 +637,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  el('adminSignIn').onclick=signIn;el('adminPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};
  el('adminClose').onclick=()=>el('adminModal')?.classList.add('hidden');
  el('adminSignOut').onclick=async()=>{await sb.auth.signOut();el('adminPanel')?.classList.add('hidden');el('adminLogin')?.classList.remove('hidden');msg('Signed out.')};
- el('adminType').onchange=()=>{adminPage=0;loadAdminRecords()};el('adminSearch').oninput=()=>{adminPage=0;loadAdminRecords()};
+ el('adminType').onchange=()=>{adminPage=0;loadAdminRecords()};
+  el('adminSearch').oninput=()=>{adminPage=0;loadAdminRecords()};
+  el('adminRefresh').onclick=async()=>{await Promise.all([loadAdminDashboard(),loadAdminRecords()])};
+  document.querySelectorAll('[data-admin-type]').forEach(button=>button.onclick=()=>{el('adminType').value=button.dataset.adminType;adminPage=0;el('adminSearch').value='';loadAdminRecords();document.querySelector('.admin-controls')?.scrollIntoView({behavior:'smooth',block:'start'})});
  el('adminAdd').onclick=addRecord;el('adminExport').onclick=exportCsv;
  el('adminImport').onchange=e=>{if(e.target.files[0])importCsv(e.target.files[0]);e.target.value=''};
  el('adminPrev').onclick=()=>{if(adminPage>0){adminPage--;loadAdminRecords()}};
