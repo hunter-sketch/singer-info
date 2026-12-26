@@ -3284,3 +3284,35 @@ body:not(.theme-dark) #home>.si-quickbar:hover{
   filter:none!important;
   box-shadow:0 7px 18px rgba(17,24,39,.09)!important;
 }
+
+
+/* FINAL LIGHT THEME TYPOGRAPHY CLARITY FIX — keep existing card palettes. */
+body:not(.theme-dark) main,
+body:not(.theme-dark) main :where(section,article,form,table){
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body:not(.theme-dark) main :where(p,small,label,li,td,th,.muted,.hint,.description,.subtext,.field-label,.form-hint,.result-meta,.model-meta){
+  opacity:1!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  text-shadow:none!important;
+}
+body:not(.theme-dark) main :where(p,small,label,li,td,th,.muted,.hint,.description,.subtext,.field-label,.form-hint,.result-meta,.model-meta){
+  font-weight:500;
+}
+body:not(.theme-dark) main :where(.muted,.hint,.description,.subtext,.field-label,.form-hint,.result-meta,.model-meta){
+  color:#475569!important;
+}
+body:not(.theme-dark) main :where(input,textarea,select,button){
+  opacity:1!important;
+  -webkit-text-fill-color:currentColor;
+}
+body:not(.theme-dark) main :where(input,textarea,select)::placeholder{
+  color:#64748b!important;opacity:1!important;
+}
+/* Preserve white typography on the saturated dashboard cards. */
+body:not(.theme-dark) #home .si-work-card,
+body:not(.theme-dark) #home .si-work-card :where(h2,p,small,b,strong,span){
+  text-shadow:none;
+}
