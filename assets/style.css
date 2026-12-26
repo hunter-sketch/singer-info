@@ -3408,3 +3408,33 @@ body:not(.theme-dark) .si-sidebar .sidebar-admin-copy small{color:#c4d8f2!import
  .admin-stat{padding:9px!important}
  .admin-stat strong{font-size:21px!important}
 }
+
+
+/* Compact Admin Login modal only; keep the authenticated dashboard wide */
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-dialog{
+  width:min(460px,100%);
+  max-height:min(560px,90vh);
+  padding:20px 22px;
+  border-radius:16px;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head{
+  padding-bottom:11px;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-login{
+  max-width:100%;
+  margin:16px auto 4px;
+  gap:11px;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-login label{
+  gap:6px;
+}
+@media(max-width:600px){
+  .admin-modal:has(#adminLogin:not(.hidden)){
+    padding:14px;
+  }
+  .admin-modal:has(#adminLogin:not(.hidden)) .admin-dialog{
+    width:100%;
+    padding:17px;
+    max-height:85vh;
+  }
+}
