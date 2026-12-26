@@ -3237,3 +3237,41 @@ body>footer.site-footer .footer-bottom>span:last-child{
     text-align:center!important;
   }
 }
+
+
+/* Light Theme: use restrained, colorful card borders without making the UI noisy. */
+body:not(.theme-dark) #home .si-dashboard-grid>.si-work-card{
+  border:1.5px solid #b9cafa!important;
+  box-shadow:inset 0 3px 0 #6d91e8,0 3px 12px rgba(35,75,145,.055)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-grid>.si-work-card:nth-child(2){
+  border-color:#a9dcd5!important;
+  box-shadow:inset 0 3px 0 #42a99a,0 3px 12px rgba(25,120,105,.055)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-grid>.si-work-card:nth-child(3){
+  border-color:#d1baf0!important;
+  box-shadow:inset 0 3px 0 #9b73d1,0 3px 12px rgba(100,65,150,.055)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-grid>.si-work-card:nth-child(4){
+  border-color:#f0c99e!important;
+  box-shadow:inset 0 3px 0 #dc984c,0 3px 12px rgba(150,95,35,.055)!important;
+}
+body:not(.theme-dark) #home .si-bottom-grid>.si-overview{
+  border:1.5px solid #b9d5f4!important;
+  box-shadow:inset 0 3px 0 #5796d5,0 3px 12px rgba(35,90,145,.05)!important;
+}
+body:not(.theme-dark) #home .si-bottom-grid>.si-recent{
+  border:1.5px solid #c9c0ed!important;
+  box-shadow:inset 0 3px 0 #8974c8,0 3px 12px rgba(85,65,145,.05)!important;
+}
+body:not(.theme-dark) #home>.si-quickbar{
+  border:1.5px solid #b8dcd9!important;
+  box-shadow:inset 0 3px 0 #4caaa1,0 3px 12px rgba(30,110,105,.05)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-grid>.si-work-card:hover,
+body:not(.theme-dark) #home .si-bottom-grid>.si-overview:hover,
+body:not(.theme-dark) #home .si-bottom-grid>.si-recent:hover,
+body:not(.theme-dark) #home>.si-quickbar:hover{
+  filter:saturate(1.08);
+  box-shadow:inset 0 3px 0 currentColor,0 7px 18px rgba(17,24,39,.09)!important;
+}
