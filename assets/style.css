@@ -2751,3 +2751,21 @@ body:not(.theme-dark) textarea,
 body:not(.theme-dark) select{color:#111827!important}
 body:not(.theme-dark) input::placeholder,
 body:not(.theme-dark) textarea::placeholder{color:#64748b!important}
+
+
+/* Sidebar menu typography: crisp contrast in Light Theme; preserve navy rail and Dark Theme. */
+body:not(.theme-dark) #knowledgeWorkspace .kb-side-title{color:#334155!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-side-title span{color:#075e68!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-group-title,
+body:not(.theme-dark) #knowledgeWorkspace .kb-group-title>span,
+body:not(.theme-dark) #knowledgeWorkspace .kb-group-title .kb-chevron{color:#172b40!important;opacity:1!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-group-title:hover{color:#075e68!important;background:#eaf4f6!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sheet-link,
+body:not(.theme-dark) #knowledgeWorkspace .kb-sheet-link span{color:#263b50!important;opacity:1!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sheet-link:hover{background:#eaf4f6!important;color:#075e68!important;border-color:#cfe5e8!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sheet-link.active{background:#dceff0!important;color:#064f59!important;border-color:#a9d5d9!important;box-shadow:inset 3px 0 #087f8b!important;font-weight:850!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sheet-link.active span{color:#075e68!important}
+body:not(.theme-dark) .si-sidebar #nav .nav,
+body:not(.theme-dark) .si-sidebar #nav .nav span{color:#edf5ff!important;opacity:1!important}
+body:not(.theme-dark) .si-sidebar #nav .nav:hover,
+body:not(.theme-dark) .si-sidebar #nav .nav.active{color:#fff!important}
