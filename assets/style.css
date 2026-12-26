@@ -3339,3 +3339,25 @@ body:not(.theme-dark) #home .si-work-card :where(h2,p,small,b,strong,span){
 .admin-controls{scroll-margin-top:14px}
 @media(max-width:760px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-dashboard-intro{align-items:flex-start;flex-direction:column}.admin-dashboard-tools{width:100%;justify-content:space-between}}
 @media(max-width:440px){.admin-dialog{padding:12px}.admin-dashboard{padding:12px}.admin-stat{padding:11px}.admin-stat strong{font-size:23px}.admin-dashboard-foot{flex-direction:column}}
+
+
+/* Sidebar Admin Access entry */
+.si-sidebar .sidebar-admin-access{
+ width:100%;display:flex;align-items:center;gap:10px;padding:12px 11px;
+ border:1px solid #3c6599;border-radius:12px;
+ background:linear-gradient(115deg,#173b70,#172b53);
+ color:#f5f8ff;text-align:left;cursor:pointer;
+ box-shadow:0 7px 18px #02081730;transition:transform .18s,border-color .18s,background .18s;
+}
+.si-sidebar .sidebar-admin-access:hover{
+ transform:translateY(-1px);border-color:#73b8ff;
+ background:linear-gradient(115deg,#20549a,#1a3768);
+}
+.si-sidebar .sidebar-admin-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:#4b91df2b;color:#9ed0ff;font-size:18px}
+.si-sidebar .sidebar-admin-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.si-sidebar .sidebar-admin-copy b{font-size:12px;font-weight:850;color:#fff}
+.si-sidebar .sidebar-admin-copy small{font-size:9px;color:#b9cce6;line-height:1.35}
+.si-sidebar .sidebar-admin-arrow{margin-left:auto;color:#8fc5ff;font-size:17px}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-access{background:linear-gradient(115deg,#173b70,#172b53)!important;border-color:#477db8!important;color:#fff!important}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-copy b{color:#fff!important}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-copy small{color:#c4d8f2!important}
