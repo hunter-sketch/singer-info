@@ -2769,3 +2769,42 @@ body:not(.theme-dark) .si-sidebar #nav .nav,
 body:not(.theme-dark) .si-sidebar #nav .nav span{color:#edf5ff!important;opacity:1!important}
 body:not(.theme-dark) .si-sidebar #nav .nav:hover,
 body:not(.theme-dark) .si-sidebar #nav .nav.active{color:#fff!important}
+
+/* FINAL FIX: force fully readable Knowledge Bank sidebar text in Light Theme.
+   Reset inherited fading effects on the sidebar itself and every menu label. */
+body:not(.theme-dark) #knowledgeWorkspace,
+body:not(.theme-dark) #knowledgeWorkspace .kb-sidebar,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation,
+body:not(.theme-dark) #knowledgeWorkspace .kb-group,
+body:not(.theme-dark) #knowledgeWorkspace .kb-group-items{
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace .kb-side-title,
+body:not(.theme-dark) #knowledgeWorkspace .kb-side-title span,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-group-title,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-group-title *,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link *{
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  color:#111827!important;-webkit-text-fill-color:#111827!important;
+  text-shadow:none!important;font-weight:750!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-group-title{
+  background:#f1f5f9!important;border:1px solid #d8e1eb!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link{
+  background:#fff!important;border:1px solid #e1e7ef!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link:hover,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link.active{
+  background:#dff3f3!important;border-color:#8fcbd0!important;
+  color:#064e55!important;-webkit-text-fill-color:#064e55!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link:hover *,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link.active *{
+  color:#064e55!important;-webkit-text-fill-color:#064e55!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace .kb-side-title span{
+  background:#dceff0!important;border:1px solid #b8dfe1!important;
+}
