@@ -2838,3 +2838,42 @@ body:not(.theme-dark) aside.top.si-sidebar .sidebar-version{
   background:#1a2c58!important;color:#a9bddb!important;
 }
 body:not(.theme-dark) aside.top.si-sidebar .sidebar-version b{color:#fff!important}
+
+
+/* LIGHT THEME SIDEBAR PALETTE: use light surfaces and dark labels, not the Dark Theme navy rail. */
+body:not(.theme-dark) aside.top.si-sidebar,
+body:not(.theme-dark) .si-dashboard .si-sidebar{
+  background:linear-gradient(180deg,#ffffff 0%,#f4f8fc 100%)!important;
+  border-right:1px solid #d9e4ef!important;
+  border-bottom:0!important;
+  box-shadow:8px 0 28px rgba(29,58,89,.08)!important;
+  color:#1e344b!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .brand{
+  color:#173650!important;border-bottom-color:#dce6ef!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .brand b{color:#173650!important}
+body:not(.theme-dark) aside.top.si-sidebar .brand small{color:#71869a!important}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav{
+  color:#405a72!important;background:transparent!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav span{color:#55718b!important}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav:hover,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav.active{
+  background:linear-gradient(100deg,#e6f0ff,#dceaff)!important;
+  color:#1556a6!important;box-shadow:inset 3px 0 #2876d7!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav:hover span,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav.active span{color:#1556a6!important}
+body:not(.theme-dark) aside.top.si-sidebar .nav-separator{background:#dce6ef!important}
+body:not(.theme-dark) aside.top.si-sidebar .theme-toggle{
+  background:#edf4fa!important;color:#294b68!important;border-color:#d4e1ec!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .sidebar-version{
+  background:#eaf1f7!important;color:#61788e!important;border:1px solid #dce6ef!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .sidebar-version b{color:#234765!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sidebar{
+  background:linear-gradient(180deg,#ffffff,#f7fafc)!important;
+  border-color:#dbe5ee!important;box-shadow:0 5px 18px rgba(27,56,101,.07)!important;
+}
