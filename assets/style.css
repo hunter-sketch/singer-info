@@ -2919,3 +2919,233 @@ body:not(.theme-dark) #home .si-dashboard-hero:before{
 body:not(.theme-dark) #home .si-dashboard-hero .si-hero-sweep{
   background:linear-gradient(90deg,transparent,#0878bd,#159b91)!important;
 }
+
+ 
+/* LIGHT THEME DESIGN SYSTEM — clean white canvas, ink typography, consistent geometry. */
+body:not(.theme-dark){
+  --si-page:#ffffff;--si-surface:#ffffff;--si-surface-soft:#f7f8fa;
+  --si-ink:#111318;--si-muted:#5d6673;--si-line:#e4e7ec;
+  --si-accent:#2457c5;--si-accent-soft:#edf3ff;
+  background:#fff!important;color:var(--si-ink)!important;
+}
+html:has(body:not(.theme-dark)){background:#fff!important;color-scheme:light}
+body:not(.theme-dark),body:not(.theme-dark) main,
+body:not(.theme-dark) .si-dashboard,
+body:not(.theme-dark) #home,
+body:not(.theme-dark) section:not(.hidden){
+  background-color:#fff;
+  color:#111318;
+}
+body:not(.theme-dark) main{background:transparent!important}
+body:not(.theme-dark) .si-dashboard{background:#fff!important}
+body:not(.theme-dark) .si-dashboard-hero{
+  background:#fff!important;border:1px solid #e4e7ec!important;
+  border-radius:16px!important;box-shadow:0 8px 26px rgba(17,24,39,.045)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy .eyebrow{
+  color:#586273!important;-webkit-text-fill-color:#586273!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1 span{
+  color:#111318!important;-webkit-text-fill-color:#111318!important;
+  background:none!important;text-shadow:none!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy p,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand span{
+  color:#5d6673!important;-webkit-text-fill-color:#5d6673!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand strong{
+  color:#111318!important;-webkit-text-fill-color:#111318!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero:before{
+  border-color:#e8ebf0!important;box-shadow:0 0 0 14px #f7f8fa,0 0 0 28px #fafbfc!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-sweep{
+  background:linear-gradient(90deg,transparent,#2457c5,#8b9bb8)!important;
+}
+body:not(.theme-dark) .si-work-card,
+body:not(.theme-dark) .si-overview,
+body:not(.theme-dark) .si-recent,
+body:not(.theme-dark) .si-quickbar,
+body:not(.theme-dark) .agent-choice-card,
+body:not(.theme-dark) .agent-link-card,
+body:not(.theme-dark) .agent-login-card,
+body:not(.theme-dark) .agent-roster-head,
+body:not(.theme-dark) .agent-roster-empty,
+body:not(.theme-dark) .resultcard,
+body:not(.theme-dark) .dqm-card,
+body:not(.theme-dark) .modelpanel,
+body:not(.theme-dark) .toolbar,
+body:not(.theme-dark) .dqm-toolbar,
+body:not(.theme-dark) .detailrow,
+body:not(.theme-dark) .warranty-status,
+body:not(.theme-dark) .service-card,
+body:not(.theme-dark) .center-card{
+  background:#fff!important;color:#111318!important;
+  border:1px solid #e4e7ec!important;border-radius:14px!important;
+  box-shadow:0 5px 18px rgba(17,24,39,.045)!important;
+}
+body:not(.theme-dark) .si-work-card:hover,
+body:not(.theme-dark) .agent-choice-card:hover,
+body:not(.theme-dark) .agent-link-card:hover,
+body:not(.theme-dark) .resultcard:hover,
+body:not(.theme-dark) .dqm-card:hover{
+  border-color:#c7d2e2!important;box-shadow:0 10px 24px rgba(17,24,39,.075)!important;
+}
+body:not(.theme-dark) .si-card-head h2,
+body:not(.theme-dark) .si-overview h3,
+body:not(.theme-dark) .si-recent h3,
+body:not(.theme-dark) .si-stats strong,
+body:not(.theme-dark) .agent-choice-card>b,
+body:not(.theme-dark) .agent-roster-head h1,
+body:not(.theme-dark) .agent-roster-empty h2,
+body:not(.theme-dark) .agent-link-card>b,
+body:not(.theme-dark) .resulthead b,
+body:not(.theme-dark) .paneltop h3,
+body:not(.theme-dark) .section-title h2,
+body:not(.theme-dark) main h1,
+body:not(.theme-dark) main h2,
+body:not(.theme-dark) main h3{
+  color:#111318!important;
+}
+body:not(.theme-dark) .si-card-head p,
+body:not(.theme-dark) .si-overview p,
+body:not(.theme-dark) .si-recent p,
+body:not(.theme-dark) .si-stats span,
+body:not(.theme-dark) .agent-choice-card>small,
+body:not(.theme-dark) .agent-roster-head p,
+body:not(.theme-dark) .agent-roster-empty>p,
+body:not(.theme-dark) .agent-link-card small,
+body:not(.theme-dark) .si-agent-main-copy small,
+body:not(.theme-dark) .resultcard p,
+body:not(.theme-dark) .dqm-message,
+body:not(.theme-dark) main small,
+body:not(.theme-dark) main p{
+  color:#5d6673!important;
+}
+body:not(.theme-dark) .si-card-icon,
+body:not(.theme-dark) .agent-choice-icon,
+body:not(.theme-dark) .agent-link-icon{
+  background:#f0f2f5!important;color:#202938!important;border-radius:10px!important;
+}
+body:not(.theme-dark) .si-card-inner,
+body:not(.theme-dark) .si-agent-entry-note{
+  background:#f7f8fa!important;color:#343b46!important;
+  border:1px solid #e8ebef!important;border-radius:10px!important;
+}
+body:not(.theme-dark) .si-pills span,
+body:not(.theme-dark) .si-pills button,
+body:not(.theme-dark) .resulthead span,
+body:not(.theme-dark) .dqm-tag,
+body:not(.theme-dark) .model-meta span{
+  background:#f1f3f6!important;color:#394150!important;
+  border:1px solid #e6e9ee!important;border-radius:7px!important;
+}
+body:not(.theme-dark) .si-quickbar button,
+body:not(.theme-dark) .si-search-shortcut,
+body:not(.theme-dark) .si-open-btn,
+body:not(.theme-dark) .si-card-open,
+body:not(.theme-dark) .agent-portal-back,
+body:not(.theme-dark) .textbtn,
+body:not(.theme-dark) .copybtn,
+body:not(.theme-dark) .back,
+body:not(.theme-dark) #pagination button,
+body:not(.theme-dark) #dqmPagination button,
+body:not(.theme-dark) .dqm-toolbar button{
+  background:#f4f5f7!important;color:#202938!important;
+  border:1px solid #e1e5eb!important;border-radius:9px!important;box-shadow:none!important;
+}
+body:not(.theme-dark) .si-quickbar .si-view-tools,
+body:not(.theme-dark) .si-agent-main-option .si-agent-main-arrow,
+body:not(.theme-dark) .agent-choice-card>em,
+body:not(.theme-dark) .agent-link-open{
+  color:#2457c5!important;
+}
+body:not(.theme-dark) button:hover,
+body:not(.theme-dark) .si-search-shortcut:hover,
+body:not(.theme-dark) .agent-portal-back:hover{
+  filter:brightness(.97);
+}
+body:not(.theme-dark) .si-agent-main-option{
+  background:#f8f9fb!important;border:1px solid #e4e7ec!important;
+  border-radius:11px!important;color:#111318!important;box-shadow:none!important;
+}
+body:not(.theme-dark) .si-agent-main-option:hover{
+  background:#f1f4f8!important;border-color:#cbd5e1!important;
+}
+body:not(.theme-dark) .si-sidebar,
+body:not(.theme-dark) aside.top.si-sidebar{
+  background:#fff!important;color:#111318!important;
+  border-right:1px solid #e4e7ec!important;box-shadow:4px 0 18px rgba(17,24,39,.035)!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar .brand,
+body:not(.theme-dark) aside.top.si-sidebar .brand b{color:#111318!important}
+body:not(.theme-dark) aside.top.si-sidebar .brand small{color:#687282!important}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav span{color:#424b59!important}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav:hover,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav.active{
+  background:#f0f3f8!important;color:#142b50!important;
+  box-shadow:inset 3px 0 #2457c5!important;border-radius:9px!important;
+}
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav:hover span,
+body:not(.theme-dark) aside.top.si-sidebar #nav .nav.active span{color:#2457c5!important}
+body:not(.theme-dark) aside.top.si-sidebar .theme-toggle,
+body:not(.theme-dark) aside.top.si-sidebar .sidebar-version{
+  background:#f5f6f8!important;color:#424b59!important;border:1px solid #e4e7ec!important;
+}
+body:not(.theme-dark) input,
+body:not(.theme-dark) textarea,
+body:not(.theme-dark) select{
+  background:#fff!important;color:#111318!important;border:1px solid #d8dde5!important;
+  border-radius:9px!important;box-shadow:none!important;
+}
+body:not(.theme-dark) input:focus,
+body:not(.theme-dark) textarea:focus,
+body:not(.theme-dark) select:focus{
+  outline:2px solid #c8d8fb!important;outline-offset:1px;border-color:#7898dc!important;
+}
+body:not(.theme-dark) .fieldsearch,
+body:not(.theme-dark) .searchwrap{
+  background:#fff!important;border:1px solid #dfe3e9!important;
+  border-radius:11px!important;box-shadow:none!important;
+}
+body:not(.theme-dark) .searchwrap button#searchBtn{
+  background:#171a21!important;color:#fff!important;border-radius:8px!important;box-shadow:none!important;
+}
+body:not(.theme-dark) .empty{background:#f8f9fb!important;color:#5d6673!important;border:1px dashed #d8dde5!important}
+body:not(.theme-dark) footer{
+  background:#f7f8fa!important;color:#424b59!important;
+  border-top:1px solid #e4e7ec!important;
+}
+body:not(.theme-dark) footer b,
+body:not(.theme-dark) .footer-brand b{color:#111318!important}
+body:not(.theme-dark) footer small,
+body:not(.theme-dark) .footer-brand span,
+body:not(.theme-dark) .copyright{color:#687282!important}
+body:not(.theme-dark) .footer-contact a{color:#303b4c!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-sidebar{
+  background:#fff!important;border-color:#e4e7ec!important;box-shadow:0 4px 16px rgba(17,24,39,.04)!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-group-title{
+  background:#f7f8fa!important;border:1px solid #e5e8ed!important;color:#202938!important;
+  border-radius:9px!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link{
+  background:#fff!important;border:1px solid #eceef2!important;color:#343b46!important;
+  border-radius:8px!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link.active,
+body:not(.theme-dark) #knowledgeWorkspace #kbNavigation .kb-sheet-link:hover{
+  background:#edf3ff!important;border-color:#cbd9f6!important;color:#183d82!important;
+}
+body:not(.theme-dark) .si-dashboard *,
+body:not(.theme-dark) .agent-portal-shell *{text-shadow:none}
+@media(max-width:700px){
+ body:not(.theme-dark) .si-work-card,
+ body:not(.theme-dark) .si-overview,
+ body:not(.theme-dark) .si-recent,
+ body:not(.theme-dark) .agent-choice-card,
+ body:not(.theme-dark) .agent-link-card{border-radius:12px!important}
+}
