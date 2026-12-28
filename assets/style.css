@@ -5215,3 +5215,33 @@ body.theme-dark .kb-dashboard-back:hover{border-color:#55b8d4;box-shadow:0 6px 1
  #knowledgeWorkspace .kb-heading-actions{width:100%!important;justify-content:flex-end!important;margin-left:0!important}
  #knowledgeWorkspace .kb-dashboard-back{margin-left:auto!important}
 }
+
+
+/* Light Theme — make warranty coverage rows easier to distinguish */
+body:not(.theme-dark) .warranty-status{
+  border:1px solid #cbdcf2!important;
+  box-shadow:0 3px 10px rgba(35,75,130,.07)!important;
+  color:#183653!important;
+}
+body:not(.theme-dark) .warranty-status:nth-child(1){
+  background:linear-gradient(110deg,#eaf4ff 0%,#f5f9ff 100%)!important;
+  border-color:#b8d5f5!important;
+}
+body:not(.theme-dark) .warranty-status:nth-child(2){
+  background:linear-gradient(110deg,#f1edff 0%,#faf7ff 100%)!important;
+  border-color:#d3c5f5!important;
+}
+body:not(.theme-dark) .warranty-status:nth-child(3){
+  background:linear-gradient(110deg,#e8faf4 0%,#f5fffb 100%)!important;
+  border-color:#b9e8d8!important;
+}
+body:not(.theme-dark) .warranty-status b{color:#173b63!important;font-weight:850!important}
+body:not(.theme-dark) .warranty-status small{color:#49627f!important;font-weight:600!important}
+body:not(.theme-dark) .warranty-status .status.active{background:#d5f5e5!important;color:#075f3e!important;border:1px solid #9cdec0!important}
+body:not(.theme-dark) .warranty-status .status.expired{background:#ffe1e1!important;color:#a51f2b!important;border:1px solid #f1b4b8!important}
+body:not(.theme-dark) .resultcard .model-meta span:nth-child(3){
+  background:linear-gradient(110deg,#fff2d9,#fff8eb)!important;
+  border:1px solid #f0d39a!important;
+  color:#75470a!important;
+  font-weight:800!important;
+}
