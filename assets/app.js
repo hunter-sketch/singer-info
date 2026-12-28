@@ -652,3 +652,17 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  window.addEventListener('finder-db-ready',()=>{if(view==='models'||view==='warranty')loadLiveFinderData()});
  window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
 })();
+
+
+// Dashboard DQM category shortcuts: open the correct source category directly.
+document.querySelectorAll('[data-dqm-category]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  setView('dqm');
+  const category=document.getElementById('dqmCategory');
+  if(category){
+   category.value=button.dataset.dqmCategory;
+   dqmPage=0;
+   renderDqm();
+  }
+ });
+});
