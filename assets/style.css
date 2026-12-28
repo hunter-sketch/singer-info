@@ -4887,3 +4887,36 @@ body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status{
 body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status>div{
   color:#75d7e8!important;-webkit-text-fill-color:#75d7e8!important;
 }
+
+
+/* ADMIN LOGIN — pin the close control to the dialog's top-right corner. */
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head{
+  position:relative!important;
+  justify-content:flex-start!important;
+  align-items:flex-start!important;
+  padding-right:52px!important;
+  min-height:54px!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head>div{
+  min-width:0!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head>button#adminClose{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  inset-inline-end:0!important;
+  margin:0!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  line-height:1!important;
+  font-family:Arial,sans-serif!important;
+  font-size:24px!important;
+  font-weight:400!important;
+  transform:none!important;
+  flex:0 0 36px!important;
+}
