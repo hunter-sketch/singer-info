@@ -5396,3 +5396,19 @@ body.theme-dark .resultcard .model-code-highlight strong{
   color:#fff5f8!important;
   text-shadow:0 0 1px rgba(240,169,192,.16)!important;
 }
+
+
+/* Model Finder search icon — optical alignment */
+#workspace .model-finder-search .model-search-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+  padding:0!important;margin:0!important;line-height:0!important;overflow:visible!important;
+}
+#workspace .model-finder-search .model-search-icon svg{
+  display:block!important;width:19px!important;height:19px!important;flex:none!important;
+  margin:0!important;position:static!important;transform:none!important;
+}
+@media(max-width:600px){
+  #workspace .model-finder-search .model-search-icon{flex-basis:31px!important;width:31px!important;height:31px!important}
+  #workspace .model-finder-search .model-search-icon svg{width:18px!important;height:18px!important}
+}
