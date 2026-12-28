@@ -5380,3 +5380,19 @@ body.theme-dark .resultcard .model-code-highlight strong{
   color:#f5fbff!important;
   text-shadow:0 0 1px rgba(143,226,247,.15)!important;
 }
+
+
+/* Dark Theme Model Code Highlight — subtle burgundy / dusty-rose accent */
+body.theme-dark .resultcard .model-code-highlight{
+  background:linear-gradient(112deg,#38232f 0%,#302438 58%,#29243a 100%)!important;
+  border:1px solid #805269!important;
+  border-left:3px solid #e18aa8!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,220,232,.055)!important;
+}
+body.theme-dark .resultcard .model-code-highlight small{
+  color:#f0a9c0!important;
+}
+body.theme-dark .resultcard .model-code-highlight strong{
+  color:#fff5f8!important;
+  text-shadow:0 0 1px rgba(240,169,192,.16)!important;
+}
