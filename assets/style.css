@@ -5245,3 +5245,13 @@ body:not(.theme-dark) .resultcard .model-meta span:nth-child(3){
   color:#75470a!important;
   font-weight:800!important;
 }
+
+
+/* Model Finder action alignment and dedicated copy-code control */
+.model-card-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:13px}
+.model-card-actions [data-detail]{order:1}
+.model-card-actions [data-copy-model]{order:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 13px;border:1px solid #8bb8f4;border-radius:10px;background:linear-gradient(135deg,#edf5ff 0%,#dcecff 100%);color:#174f9c;font-weight:750;box-shadow:0 3px 9px rgba(37,99,235,.10);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.model-card-actions [data-copy-model]::before{content:'▢';font-size:15px;line-height:1}
+.model-card-actions [data-copy-model]:hover{border-color:#397fe0;background:linear-gradient(135deg,#e1efff 0%,#cfe3ff 100%);box-shadow:0 5px 13px rgba(37,99,235,.17);transform:translateY(-1px)}
+.model-card-actions [data-copy-model]:active{transform:translateY(0)}
+@media(max-width:600px){.model-card-actions{justify-content:flex-end;gap:8px}.model-card-actions button{font-size:12px}}
