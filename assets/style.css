@@ -4419,3 +4419,67 @@ body.theme-dark :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWor
   :where(h1,h2,h3,h4,h5,h6,b,strong,.value,.field-value,.data-value){
   opacity:1!important;filter:none!important;text-shadow:none!important;
 }
+
+
+/* ADMIN LOGIN — visible exit controls and clean Light Theme border */
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head{
+ display:flex!important;align-items:center!important;gap:14px!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head button#adminClose{
+ display:grid!important;place-items:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;
+ border:1px solid #58718d!important;border-radius:10px!important;
+ background:#1a3552!important;color:#fff!important;
+ font-size:27px!important;line-height:1!important;font-weight:500!important;
+ cursor:pointer!important;opacity:1!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-head button#adminClose:hover{
+ background:#a51f32!important;border-color:#d45b69!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-back-btn{
+ width:100%!important;min-height:42px!important;margin-top:1px!important;
+ border:1px solid #55708d!important;border-radius:10px!important;
+ background:#1a3552!important;color:#eaf2fb!important;
+ font-size:13px!important;font-weight:750!important;cursor:pointer!important;
+}
+.admin-modal:has(#adminLogin:not(.hidden)) .admin-back-btn:hover{
+ background:#254968!important;border-color:#80a7c8!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-dialog{
+ background:#fff!important;color:#202c3a!important;
+ border:1px solid #d5dbe3!important;
+ box-shadow:0 24px 70px rgba(25,35,50,.22)!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head{
+ border-bottom:1px solid #e1e5eb!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head h2{
+ color:#202c3a!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head small{
+ color:#9f2635!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head button#adminClose{
+ background:#fff1f2!important;color:#a51f32!important;
+ border:1px solid #dcaab1!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head button#adminClose:hover{
+ background:#a51f32!important;color:#fff!important;border-color:#a51f32!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-login label{
+ color:#344256!important;font-weight:700!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-login input{
+ background:#fff!important;color:#202c3a!important;
+ border:1px solid #cbd3dd!important;box-shadow:none!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-login input:focus{
+ border-color:#b51f2e!important;outline:3px solid rgba(181,31,46,.12)!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-back-btn{
+ background:#f8f0f1!important;color:#8e2635!important;
+ border:1px solid #e4c7cc!important;
+}
+body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-back-btn:hover{
+ background:#f2e1e4!important;border-color:#c98d97!important;
+}
