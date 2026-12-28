@@ -5342,3 +5342,41 @@ body.theme-dark .model-code-detail span{color:#f2f8ff!important}
 .model-code-detail b{font-size:11px!important;line-height:1.3!important}
 .model-code-detail span{font-size:13px!important;line-height:1.35!important;letter-spacing:.15px!important}
 body.theme-dark .model-code-highlight{box-shadow:0 3px 9px rgba(0,0,0,.18)!important}
+
+
+/* Final Model Finder card balance: compact spacing and stronger dark-mode code contrast */
+.resultcard .model-code-highlight{
+  margin:7px 0 8px!important;
+  padding:7px 10px!important;
+  gap:2px!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.resultcard .model-code-highlight small{
+  font-size:8px!important;
+  line-height:1.25!important;
+  letter-spacing:.95px!important;
+}
+.resultcard .model-code-highlight strong{
+  font-size:13px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+  overflow-wrap:anywhere!important;
+}
+.resultcard .model-card-actions{
+  margin-top:10px!important;
+}
+body.theme-dark .resultcard .model-code-highlight{
+  background:linear-gradient(110deg,#102f49 0%,#1b3154 58%,#302747 100%)!important;
+  border:1px solid #4c8fb6!important;
+  border-left:3px solid #65d5f2!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+body.theme-dark .resultcard .model-code-highlight small{
+  color:#8fe2f7!important;
+}
+body.theme-dark .resultcard .model-code-highlight strong{
+  color:#f5fbff!important;
+  text-shadow:0 0 1px rgba(143,226,247,.15)!important;
+}
