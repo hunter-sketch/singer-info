@@ -180,8 +180,8 @@ function render(){
  }).join('')||'<div class="empty">No matching information found. Try another keyword.</div>';
  const pages=Math.ceil(filtered.length/30);$('#pagination').innerHTML=pages>1?`<button id="prev" ${page===0?'disabled':''}>← Previous</button><span>Page ${page+1} of ${pages}</span><button id="next" ${page>=pages-1?'disabled':''}>Next →</button>`:'';
  $('#prev')?.addEventListener('click',()=>{page--;render()});$('#next')?.addEventListener('click',()=>{page++;render()});
- $('[data-copy-model]').forEach(b=>b.onclick=()=>{const m=filtered[Number(b.dataset.copyModel)]?.model,code=clean(m?.marketingCode);if(!code){toast('Marketing Code not available');return}copyText(code);toast('Model code copied — paste it in Sirius');});
- $('[data-detail]').forEach(b=>b.onclick=()=>showDetail(filtered[Number(b.dataset.detail)]));
+ $$('[data-copy-model]').forEach(b=>b.onclick=()=>{const m=filtered[Number(b.dataset.copyModel)]?.model,code=clean(m?.marketingCode);if(!code){toast('Marketing Code not available');return}copyText(code);toast('Model code copied — paste it in Sirius');});
+ $$('[data-detail]').forEach(b=>b.onclick=()=>showDetail(filtered[Number(b.dataset.detail)]));
 }
 function parseWarranty(text){
  let s=clean(text),out=[],re=/(\d+(?:\.\d+)?)\s*(years?|yrs?|months?|mos?)\s*([^,&;\n]*)/ig,m,lastEnd=0;
@@ -456,7 +456,7 @@ function renderDqm(){
  $('#dqmResults').innerHTML=shown.map((x,i)=>{const label=x.sheet==='Raw Deta'?'Raw Data':x.sheet==='AC'?'Messages':x.sheet;return `<article class="dqm-card"><div class="dqm-card-head"><b>${esc(x.title||'Untitled message')}</b><span class="dqm-tag">${esc(label)}</span></div>${x.bn?`<div class="dqm-lang"><small>Bangla / Message</small><p class="dqm-message">${esc(x.bn)}</p><button class="copybtn" data-copy-bn="${dqmPage*20+i}">Copy Bangla / Message</button></div>`:''}${x.en?`<div class="dqm-lang"><small>English</small><p class="dqm-message">${esc(x.en)}</p><button class="copybtn" data-copy-en="${dqmPage*20+i}">Copy English</button></div>`:''}${x.enAlt?`<div class="dqm-lang"><small>English (Alternative)</small><p class="dqm-message">${esc(x.enAlt)}</p><button class="copybtn" data-copy-alt="${dqmPage*20+i}">Copy alternative</button></div>`:''}</article>`}).join('')||'<div class="empty">No DQM message found. Try another keyword.</div>';
  const pages=Math.ceil(entries.length/20);$('#dqmPagination').innerHTML=pages>1?`<button id="dqmPrev" ${dqmPage===0?'disabled':''}>← Previous</button><span>Page ${dqmPage+1} of ${pages}</span><button id="dqmNext" ${dqmPage>=pages-1?'disabled':''}>Next →</button>`:'';
  $('#dqmPrev')?.addEventListener('click',()=>{dqmPage--;renderDqm()});$('#dqmNext')?.addEventListener('click',()=>{dqmPage++;renderDqm()});
- $('[data-copy-bn]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyBn]?.bn||''));$('[data-copy-en]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyEn]?.en||''));$('[data-copy-alt]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyAlt]?.enAlt||''));
+ $$('[data-copy-bn]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyBn]?.bn||''));$$('[data-copy-en]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyEn]?.en||''));$$('[data-copy-alt]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyAlt]?.enAlt||''));
 }
 function init(){
  Promise.all([fetch('data/database.json?v=20261218-3').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}),fetch('data/dqm.json?v=20261218-2').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()})]).then(([db,dqm])=>{
