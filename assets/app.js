@@ -445,12 +445,12 @@ function renderDqm(){
  const allEntries=dqmEntries();
  const entries=allEntries.filter(x=>(!cat||x.sheet===cat)&&[x.title,x.bn,x.en,x.enAlt,...(x.meta||[])].map(clean).join(' ').toLowerCase().includes(q));
  dqmFiltered=entries;$('#dqmCount').textContent=entries.length.toLocaleString()+' messages / records';
- const activeName=cat==='Raw Deta'?'Raw Data':cat||'All DQM Sections';
+ const activeName=cat==='Raw Deta'?'Raw Data':cat==='AC'?'Messages':cat||'All DQM Sections';
  $('#dqmActiveHeading')&&($('#dqmActiveHeading').textContent=activeName);
  document.querySelectorAll('[data-dqm-section]').forEach(b=>{const active=(b.dataset.dqmSection||'')===cat;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
  document.querySelectorAll('[data-dqm-count]').forEach(el=>{const key=el.dataset.dqmCount;const n=key==='all'?allEntries.length:allEntries.filter(x=>x.sheet===key).length;el.textContent=n.toLocaleString()});
  const shown=entries.slice(dqmPage*20,(dqmPage+1)*20);
- $('#dqmResults').innerHTML=shown.map((x,i)=>{const label=x.sheet==='Raw Deta'?'Raw Data':x.sheet;return `<article class="dqm-card"><div class="dqm-card-head"><b>${esc(x.title||'Untitled message')}</b><span class="dqm-tag">${esc(label)}</span></div>${x.bn?`<div class="dqm-lang"><small>Bangla / Message</small><p class="dqm-message">${esc(x.bn)}</p><button class="copybtn" data-copy-bn="${dqmPage*20+i}">Copy Bangla / Message</button></div>`:''}${x.en?`<div class="dqm-lang"><small>English</small><p class="dqm-message">${esc(x.en)}</p><button class="copybtn" data-copy-en="${dqmPage*20+i}">Copy English</button></div>`:''}${x.enAlt?`<div class="dqm-lang"><small>English (Alternative)</small><p class="dqm-message">${esc(x.enAlt)}</p><button class="copybtn" data-copy-alt="${dqmPage*20+i}">Copy alternative</button></div>`:''}</article>`}).join('')||'<div class="empty">No DQM message found. Try another keyword.</div>';
+ $('#dqmResults').innerHTML=shown.map((x,i)=>{const label=x.sheet==='Raw Deta'?'Raw Data':x.sheet==='AC'?'Messages':x.sheet;return `<article class="dqm-card"><div class="dqm-card-head"><b>${esc(x.title||'Untitled message')}</b><span class="dqm-tag">${esc(label)}</span></div>${x.bn?`<div class="dqm-lang"><small>Bangla / Message</small><p class="dqm-message">${esc(x.bn)}</p><button class="copybtn" data-copy-bn="${dqmPage*20+i}">Copy Bangla / Message</button></div>`:''}${x.en?`<div class="dqm-lang"><small>English</small><p class="dqm-message">${esc(x.en)}</p><button class="copybtn" data-copy-en="${dqmPage*20+i}">Copy English</button></div>`:''}${x.enAlt?`<div class="dqm-lang"><small>English (Alternative)</small><p class="dqm-message">${esc(x.enAlt)}</p><button class="copybtn" data-copy-alt="${dqmPage*20+i}">Copy alternative</button></div>`:''}</article>`}).join('')||'<div class="empty">No DQM message found. Try another keyword.</div>';
  const pages=Math.ceil(entries.length/20);$('#dqmPagination').innerHTML=pages>1?`<button id="dqmPrev" ${dqmPage===0?'disabled':''}>← Previous</button><span>Page ${dqmPage+1} of ${pages}</span><button id="dqmNext" ${dqmPage>=pages-1?'disabled':''}>Next →</button>`:'';
  $('#dqmPrev')?.addEventListener('click',()=>{dqmPage--;renderDqm()});$('#dqmNext')?.addEventListener('click',()=>{dqmPage++;renderDqm()});
  $('[data-copy-bn]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyBn]?.bn||''));$('[data-copy-en]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyEn]?.en||''));$('[data-copy-alt]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyAlt]?.enAlt||''));
@@ -723,6 +723,7 @@ document.querySelectorAll('[data-dqm-category]').forEach(button=>{
    category.value=button.dataset.dqmCategory;
    dqmPage=0;
    renderDqm();
+   document.querySelector('#dqmWorkspace .dqm-content-heading')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
  });
 });
