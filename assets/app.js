@@ -143,14 +143,21 @@ function render(){
  }
  if(view==='shop-address'||view==='shop-codes'){
   const isAddress=view==='shop-address';
+  if(isAddress){
+   // Shop Address must use only its own sheet. "Service Center Name" is a
+   // routing/coverage column in this sheet, not the shop's display name.
+   filtered=rows.filter(r=>r.sheet==='Area Maps & Shop Address').filter(r=>{
+    const v=r.values||[];
+    return clean(v[5])&&clean(v[4])&&!/^SHOP ADDRESS/i.test(clean(v[4]));
+   });
+  }
   $('#count').textContent=filtered.length.toLocaleString()+(isAddress?' shop addresses':' shop codes');
   $('#filters').innerHTML='<span class="service-rate-note">'+(isAddress?'Shop Address Directory':'Shop Code Directory')+'</span>';
   $('#results').innerHTML=filtered.slice(page*30,(page+1)*30).map(r=>{
    const v=r.values||[];
-   if(isAddress&&/service\\s*center/i.test(clean(v[1])))return '';
-   if(isAddress)return '<article class="directory-card shop-address-card"><div class="shop-address-head"><div class="shop-address-icon">⌖</div><div class="shop-address-title"><span>AUTHORIZED SERVICE / SHOP LOCATION</span><h3>'+esc(v[1]||'Shop location')+'</h3></div><span class="directory-code">'+esc(v[5]||'Code pending')+'</span></div><div class="shop-address-meta"><div class="shop-meta-item"><small>DISTRICT</small><b>'+esc(v[2]||'Not listed')+'</b></div><div class="shop-meta-item"><small>POLICE STATION</small><b>'+esc(v[3]||'Not listed')+'</b></div></div><div class="shop-address-detail"><div class="shop-detail-label"><span>⌖</span><b>Shop Address (English)</b></div><p>'+esc(v[4]||'Address not available')+'</p></div>'+(v[6]?'<div class="shop-address-detail bangla"><div class="shop-detail-label"><span>আ</span><b>দোকানের ঠিকানা (বাংলা)</b></div><p>'+esc(v[6])+'</p></div>':'')+'</article>';
+   if(isAddress)return '<article class="directory-card shop-address-card"><div class="shop-address-head"><div class="shop-address-icon">⌖</div><div class="shop-address-title"><span>SHOP LOCATION</span><h3>'+esc([v[2],v[3]].filter(Boolean).join(' · ')||'Shop location')+'</h3></div><span class="directory-code">'+esc(v[5])+'</span></div><div class="shop-address-meta"><div class="shop-meta-item"><small>DISTRICT</small><b>'+esc(v[2]||'Not listed')+'</b></div><div class="shop-meta-item"><small>POLICE STATION</small><b>'+esc(v[3]||'Not listed')+'</b></div></div><div class="shop-address-detail"><div class="shop-detail-label"><span>⌖</span><b>Shop Address (English)</b></div><p>'+esc(v[4])+'</p></div>'+(v[6]?'<div class="shop-address-detail bangla"><div class="shop-detail-label"><span>আ</span><b>দোকানের ঠিকানা (বাংলা)</b></div><p>'+esc(v[6])+'</p></div>':'')+'<div class="shop-address-assigned"><small>ASSIGNED SERVICE CENTER</small><b>'+esc(v[1]||v[0]||'Not listed')+'</b></div></article>';
    return '<article class="directory-card shop-code-card"><div class="directory-card-top"><span>SHOP CODE</span><span class="directory-code">'+esc(v[0]||'')+'</span></div><h3>'+esc(v[1]||'Address not available')+'</h3>'+(v[2]?'<p class="directory-bangla">'+esc(v[2])+'</p>':'')+'</article>';
-  }).filter(Boolean).join('')||'<div class="empty">No matching shop address found.</div>';
+  }).join('')||'<div class="empty">No matching shop address found.</div>';
   const pages=Math.ceil(filtered.length/30);$('#pagination').innerHTML=pages>1?'<button id="prev" '+(page===0?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+pages+'</span><button id="next" '+(page>=pages-1?'disabled':'')+'>Next →</button>':'';
   $('#prev')?.addEventListener('click',()=>{page--;render()});$('#next')?.addEventListener('click',()=>{page++;render()});return;
  }
