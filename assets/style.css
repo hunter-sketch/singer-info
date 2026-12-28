@@ -3438,3 +3438,31 @@ body:not(.theme-dark) .si-sidebar .sidebar-admin-copy small{color:#c4d8f2!import
     max-height:85vh;
   }
 }
+
+
+/* Dashboard card typography and usable quick links */
+.si-dashboard .si-work-card .si-card-head h2{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.si-dashboard .si-work-card .si-card-head p{font-size:13px;line-height:1.5;font-weight:500;opacity:1}
+.si-dashboard .si-work-card .si-pills{gap:8px;margin-top:12px;margin-bottom:12px}
+.si-dashboard .si-work-card .si-pills button,
+.si-dashboard .si-work-card .si-pills span,
+.si-dashboard .si-work-card .si-pills a{
+  min-height:34px;padding:7px 12px;font-size:12px;line-height:1.25;font-weight:700;
+  letter-spacing:0;white-space:nowrap;
+}
+.si-dashboard .si-work-card .si-pills button{cursor:pointer;transition:transform .16s ease,filter .16s ease,background .16s ease}
+.si-dashboard .si-work-card .si-pills button:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.si-dashboard .si-work-card .si-card-inner small{font-size:12px;line-height:1.5}
+.si-dashboard .si-work-card .si-search-shortcut{min-height:42px;font-size:13px;line-height:1.4;padding:10px 14px}
+.si-dashboard .si-work-card .si-open-btn{font-size:13px;min-height:38px;padding:8px 14px}
+.si-dashboard .si-agent-main-copy b{font-size:15px}
+.si-dashboard .si-agent-main-copy small{font-size:12px;line-height:1.45}
+.si-dashboard .si-agent-entry-note{font-size:13px;line-height:1.55}
+.si-dashboard .si-quickbar button{font-size:12px;padding:9px 13px}
+@media(max-width:650px){
+ .si-dashboard .si-work-card .si-card-head h2{font-size:18px}
+ .si-dashboard .si-work-card .si-card-head p{font-size:12px}
+ .si-dashboard .si-work-card .si-pills button,
+ .si-dashboard .si-work-card .si-pills span,
+ .si-dashboard .si-work-card .si-pills a{font-size:11px;min-height:32px;padding:7px 10px}
+}
