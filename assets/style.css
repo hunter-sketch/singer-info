@@ -5045,3 +5045,23 @@ body.theme-dark .dqm-content-heading h3{color:#eef6ff}
 body.theme-dark #dqmWorkspace .dqm-toolbar{background:#0e2035;border-color:#304b67}
 body.theme-dark #dqmWorkspace .dqm-toolbar input,body.theme-dark #dqmWorkspace .dqm-toolbar select{background:#142b44;border-color:#385775;color:#edf5ff}
 body.theme-dark #dqmWorkspace .dqm-toolbar input::placeholder{color:#a4bad0}
+
+
+/* GLOBAL TEXT CLARITY — both themes */
+body,body :where(p,li,label,small,span,a,button,input,textarea,select,td,th,dd,dt){
+  -webkit-font-smoothing:auto!important;text-shadow:none!important;
+}
+body :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,.si-sidebar,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell,.si-agent-entry){
+  filter:none!important;-webkit-filter:none!important;
+}
+body :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(p,li,label,small,span,a,button,td,th,dd,dt){
+  opacity:1!important;-webkit-text-fill-color:currentColor;font-weight:500;
+}
+body :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(h1,h2,h3,h4,strong,b){
+  opacity:1!important;text-shadow:none!important;font-weight:750;
+}
+body:not(.theme-dark) :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(p,li,label,small,span,a,td,th,dd,dt){color:#34465b}
+body.theme-dark :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(p,li,label,small,span,a,td,th,dd,dt){color:#d0dced}
+body:not(.theme-dark) :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(h1,h2,h3,h4,strong,b){color:#172b45}
+body.theme-dark :where(main,#workspace,#modelPanel,.workspace,.modal,.modal-content,.si-dashboard,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.agent-desk-shell) :where(h1,h2,h3,h4,strong,b){color:#f2f6fc}
+body :where(input,textarea,select,button){-webkit-font-smoothing:auto!important;text-shadow:none!important}
