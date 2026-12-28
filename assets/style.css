@@ -3631,3 +3631,60 @@ body.theme-dark #knowledgeWorkspace .fls-check-icon{background:#1c5146;color:#9a
 body.theme-dark #knowledgeWorkspace .fls-check-area li{color:#d3e5e3}
 @media(max-width:760px){#knowledgeWorkspace .fls-card-list{grid-template-columns:1fr}#knowledgeWorkspace .fls-topic-card{padding:15px}}
 @media(max-width:460px){#knowledgeWorkspace .fls-intro{align-items:flex-start;flex-wrap:wrap;padding:14px}#knowledgeWorkspace .fls-total{margin-left:56px}}
+
+
+/* Shop Address — one complete, clearly grouped information card */
+#workspace #results:has(.shop-address-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#workspace #results .shop-address-card{margin:0;padding:0;overflow:hidden;border:1px solid #e2cbd0;border-radius:16px;background:#fff;box-shadow:0 7px 22px rgba(79,24,38,.07)}
+.shop-address-head{display:flex;align-items:center;gap:12px;padding:17px 18px;background:linear-gradient(110deg,#fff6f6,#fffafa);border-bottom:1px solid #f0dfe2}
+.shop-address-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#f8e5e8;color:#a51f3d;font-size:23px;font-weight:800}
+.shop-address-title{min-width:0;flex:1}
+.shop-address-title>span{display:block;margin-bottom:3px;color:#9b4054;font-size:9px;font-weight:850;letter-spacing:1px}
+.shop-address-title h3{margin:0;font-size:16px;line-height:1.4;font-weight:850;color:#252d3a}
+.shop-address-head .directory-code{flex:0 0 auto;background:#a51f3d;color:#fff;border:0;border-radius:8px;padding:7px 10px;font-size:11px;letter-spacing:.6px}
+.shop-address-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 2px}
+.shop-meta-item{min-width:0;padding:10px 12px;border:1px solid #eceff3;border-radius:10px;background:#fafbfc}
+.shop-meta-item small{display:block;margin-bottom:4px;color:#758195;font-size:9px;font-weight:850;letter-spacing:.9px}
+.shop-meta-item b{display:block;color:#303d4d;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.shop-address-detail{margin:12px 18px 0;padding:13px 14px;border:1px solid #e9edf2;border-radius:11px;background:#fff}
+.shop-detail-label{display:flex;align-items:center;gap:8px;color:#9d2944;font-size:12px}
+.shop-detail-label>span{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#fae9ed;color:#a51f3d;font-weight:850}
+.shop-address-detail p{margin:7px 0 0;color:#263547;font-size:13px;line-height:1.75;font-weight:600;overflow-wrap:anywhere}
+.shop-address-detail.bangla{margin-bottom:17px;background:#fffafa;border-color:#f0e2e5}
+.shop-address-detail.bangla .shop-detail-label{color:#246c63}
+.shop-address-detail.bangla .shop-detail-label>span{background:#e4f4ef;color:#176b5e}
+.shop-address-detail.bangla p{font-size:14px;color:#263d3a}
+body:not(.theme-dark) #workspace .shop-address-card{background:#fff;border-color:#e2cbd0;box-shadow:0 7px 22px rgba(79,24,38,.07)}
+body:not(.theme-dark) #workspace .shop-address-title h3{color:#252d3a!important}
+body:not(.theme-dark) #workspace .shop-meta-item b{color:#303d4d!important}
+body:not(.theme-dark) #workspace .shop-address-detail p{color:#263547!important}
+body:not(.theme-dark) #workspace .shop-address-detail.bangla p{color:#263d3a!important}
+body.theme-dark #workspace .shop-address-card{background:#111e30;border-color:#543443}
+body.theme-dark #workspace .shop-address-head{background:linear-gradient(110deg,#2b1d2a,#241c2a);border-color:#543443}
+body.theme-dark #workspace .shop-address-title h3{color:#f5edf0}
+body.theme-dark #workspace .shop-address-title>span{color:#f0a9b9}
+body.theme-dark #workspace .shop-address-head .directory-code{background:#bd3455;color:#fff}
+body.theme-dark #workspace .shop-meta-item{background:#19283a;border-color:#34485d}
+body.theme-dark #workspace .shop-meta-item small{color:#a9b9ca}
+body.theme-dark #workspace .shop-meta-item b{color:#edf3fa}
+body.theme-dark #workspace .shop-address-detail{background:#162438;border-color:#34485d}
+body.theme-dark #workspace .shop-address-detail p{color:#e5edf6}
+body.theme-dark #workspace .shop-address-detail.bangla{background:#172b2b;border-color:#34514c}
+body.theme-dark #workspace .shop-address-detail.bangla p{color:#d9eee8}
+body.theme-dark #workspace .shop-detail-label{color:#f0a9b9}
+body.theme-dark #workspace .shop-detail-label>span{background:#4b2937;color:#ffd8e1}
+body.theme-dark #workspace .shop-address-detail.bangla .shop-detail-label{color:#9fe1cf}
+body.theme-dark #workspace .shop-address-detail.bangla .shop-detail-label>span{background:#24483f;color:#b9f0df}
+/* Light Theme contrast pass: strengthen text over the bright white canvas. */
+body:not(.theme-dark) #workspace .directory-card,
+body:not(.theme-dark) #workspace .directory-card :where(h3,p,b,span,small){text-shadow:none;filter:none}
+body:not(.theme-dark) #workspace .directory-card h3{color:#202d3d!important}
+body:not(.theme-dark) #workspace .directory-card p{color:#34465b!important}
+body:not(.theme-dark) #workspace .directory-card .directory-card-top{color:#53657b!important}
+body:not(.theme-dark) #workspace .directory-card .directory-code{color:#fff!important}
+body:not(.theme-dark) #workspace .service-rate-table th{color:#263b56!important}
+body:not(.theme-dark) #workspace .service-rate-table td{color:#27384b!important}
+body:not(.theme-dark) #workspace .service-rate-table td small{color:#586b80!important}
+body:not(.theme-dark) #workspace .service-rate-heading h3{color:#203653!important}
+body:not(.theme-dark) #workspace .service-rate-heading span{color:#405773!important}
+@media(max-width:760px){#workspace #results:has(.shop-address-card){grid-template-columns:1fr}.shop-address-head{padding:14px}.shop-address-meta{padding:12px 14px 0}.shop-address-detail{margin-left:14px;margin-right:14px}.shop-address-detail.bangla{margin-bottom:14px}}
