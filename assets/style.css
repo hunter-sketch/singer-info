@@ -5204,3 +5204,14 @@ body.theme-dark #workspace .model-finder-toolbar .count{color:#b4c9dc!important}
 body.theme-dark .kb-dashboard-back{border-color:#315c7d;background:linear-gradient(135deg,#17344e,#10243a);color:#d9f2ff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 body.theme-dark .kb-dashboard-back:hover{border-color:#55b8d4;box-shadow:0 6px 18px rgba(35,153,190,.16)}
 @media(max-width:600px){.kb-backbar{margin:10px 0 0}.kb-dashboard-back{min-height:42px;padding:10px 14px}}
+
+
+/* Knowledge Bank: keep the dashboard return action clearly on the right */
+#knowledgeWorkspace .kb-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+#knowledgeWorkspace .kb-heading-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;margin-left:auto!important;flex:0 0 auto!important}
+#knowledgeWorkspace .kb-dashboard-back{margin-left:auto!important;order:2!important;flex-shrink:0!important;min-height:42px!important;padding:10px 16px!important;font-weight:750!important;white-space:nowrap!important}
+@media(max-width:640px){
+ #knowledgeWorkspace .kb-heading{align-items:stretch!important;flex-direction:column!important}
+ #knowledgeWorkspace .kb-heading-actions{width:100%!important;justify-content:flex-end!important;margin-left:0!important}
+ #knowledgeWorkspace .kb-dashboard-back{margin-left:auto!important}
+}
