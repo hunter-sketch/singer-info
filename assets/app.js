@@ -124,8 +124,8 @@ function render(){
   const source=DB.sheets?.['Service Charge']?.rows||[];
   const q=clean($('#sectionSearch').value).toLowerCase();
   const amount=value=>{
-   const raw=clean(value).replace(/[৳,\\s]/g,'');
-   if(!raw||!/^\\d+(?:\\.\\d+)?$/.test(raw))return null;
+   const raw=clean(value).replace(/[৳,\s]/g,'');
+   if(!raw||!/^\d+(?:\.\d+)?$/.test(raw))return null;
    const n=Number(raw);return Number.isFinite(n)?n:null;
   };
   const money=value=>{const n=amount(value);return n===null?'—':n.toLocaleString('en-BD')};
