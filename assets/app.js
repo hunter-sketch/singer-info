@@ -123,7 +123,7 @@ function render(){
  if(view==='service-charge'){
   const source=DB.sheets?.['Service Charge']?.rows||[];
   const q=clean($('#sectionSearch').value).toLowerCase();
-  let category='Service Charge',items=[];
+  let category=clean(source[0]?.[0])||'Service Charge',items=[];
   const groups=[];
   source.forEach((r,index)=>{
    if(index<2||!nonempty(r))return;
