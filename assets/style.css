@@ -4051,3 +4051,67 @@ body.theme-dark #workspace .shop-address-meta .shop-meta-item small{
 body.theme-dark #workspace .shop-address-meta .shop-meta-item b{
  color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
+
+
+/* ==========================================================
+   SITE-WIDE LIGHT THEME READABILITY PASS
+   Strong readable typography across every workspace.
+   Dark Theme is intentionally untouched.
+   ========================================================== */
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content){
+ color:#263342!important;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(p,small,label,li,dt,dd,th,td,figcaption,.muted,.hint,.helper,.description,.subtitle,.subtext,.meta-label,.field-label,.form-text,.text-muted){
+ color:#465568!important;
+ opacity:1!important;filter:none!important;
+ -webkit-text-fill-color:#465568!important;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(h1,h2,h3,h4,h5,h6,b,strong,.value,.field-value,.data-value){
+ color:#202c3a!important;
+ opacity:1!important;filter:none!important;
+ -webkit-text-fill-color:#202c3a!important;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(input,textarea,select){
+ color:#202c3a!important;background-color:#fff!important;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(input,textarea,select)::placeholder{
+ color:#667487!important;opacity:1!important;-webkit-text-fill-color:#667487!important;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(article,section,.card,.panel,.tile,.resultcard,.result-card,.directory-card,.service-card,.center-card,.detailrow,.field-row,.info-row,.meta-row){
+ border-color:#d6dde6;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(a:not(.brand),.link,.text-link){
+ color:#9f2637;
+}
+body:not(.theme-dark) :is(main,#home,#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,.admin-dialog,.admin-modal,.admin-panel,.admin-content)
+ :where(button:disabled,[aria-disabled="true"]){
+ opacity:1!important;
+}
+body:not(.theme-dark) :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace)
+ :where(.section-title,.paneltop,.workspace-header,.page-heading,.toolbar,.filterbar){
+ color:#263342!important;
+}
+body:not(.theme-dark) :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace)
+ :where(.section-title,.paneltop,.workspace-header,.page-heading,.toolbar,.filterbar)
+ :where(span,small,p,label){color:#465568!important;opacity:1!important}
+body:not(.theme-dark) :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace)
+ :where(.section-title,.paneltop,.workspace-header,.page-heading)
+ :where(h1,h2,h3,h4,b,strong){color:#202c3a!important}
+body:not(.theme-dark) main :where(table th,table td){opacity:1!important}
+body:not(.theme-dark) main :where(table td small,table th small){color:#465568!important}
+body:not(.theme-dark) main :where(.shop-meta-item small,.shop-address-assigned small,.shop-detail-label b,.directory-card small,.directory-card label){
+ color:#465568!important;-webkit-text-fill-color:#465568!important;opacity:1!important;
+}
+body:not(.theme-dark) main :where(.shop-meta-item b,.shop-address-assigned b,.shop-address-detail p,.directory-card h3,.directory-card p){
+ color:#202c3a!important;-webkit-text-fill-color:#202c3a!important;opacity:1!important;
+}
+@media(max-width:760px){
+ body:not(.theme-dark) main :where(p,small,label,li,dt,dd,th,td){opacity:1!important}
+ body:not(.theme-dark) main :where(small,label,.muted,.hint,.helper){font-weight:600}
+}
