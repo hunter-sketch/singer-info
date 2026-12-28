@@ -5265,3 +5265,22 @@ body:not(.theme-dark) .resultcard .model-meta span:nth-child(3){
 .model-card-actions [data-copy-model]:hover{border-color:#334fc4!important;background:linear-gradient(120deg,#1d4ed8 0%,#5145c8 52%,#7e22ce 100%)!important;box-shadow:0 6px 16px rgba(79,70,229,.32)!important;transform:translateY(-1px)}
 .model-card-actions [data-copy-model]:active{transform:translateY(0)}
 @media(max-width:600px){.model-card-actions{justify-content:space-between!important;gap:8px!important}.model-card-actions [data-detail]{margin-right:auto!important}.model-card-actions [data-copy-model]{margin-left:auto!important}}
+
+
+/* Light Theme: give the Copy Model Code control a soft, colorful finish */
+body:not(.theme-dark) .model-card-actions [data-copy-model]{
+  border:1px solid #a78bfa!important;
+  background:linear-gradient(115deg,#dbeafe 0%,#e9ddff 52%,#fce7f3 100%)!important;
+  color:#43318a!important;
+  box-shadow:0 4px 12px rgba(99,82,180,.16),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  font-weight:850!important;
+}
+body:not(.theme-dark) .model-card-actions [data-copy-model]::before{
+  color:#5b46b2!important;
+}
+body:not(.theme-dark) .model-card-actions [data-copy-model]:hover{
+  border-color:#8b72e8!important;
+  background:linear-gradient(115deg,#c9e1ff 0%,#ddceff 52%,#f9d5e9 100%)!important;
+  color:#34216f!important;
+  box-shadow:0 6px 16px rgba(99,82,180,.22)!important;
+}
