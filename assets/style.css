@@ -3597,3 +3597,37 @@ body.theme-dark .directory-code{background:#1c3858;color:#cce4ff}
 #workspace #results:has(.directory-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #workspace #results:has(.directory-card) .directory-card{margin:0;min-width:0}
 @media(max-width:760px){#workspace #results:has(.directory-card){grid-template-columns:1fr}}
+
+/* First Line Support — dedicated troubleshooting cards */
+#knowledgeWorkspace .fls-intro{display:flex;align-items:center;gap:14px;padding:17px 19px;margin:0 0 16px;border:1px solid #cbd9ea;border-radius:15px;background:linear-gradient(110deg,#edf5ff,#f6f8ff)}
+#knowledgeWorkspace .fls-intro-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#dceaff;color:#245a9a;font-size:21px;font-weight:900}
+#knowledgeWorkspace .fls-intro b{display:block;font-size:16px;font-weight:850;color:#1c3556}
+#knowledgeWorkspace .fls-intro p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#586d86}
+#knowledgeWorkspace .fls-total{margin-left:auto;white-space:nowrap;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid #d7e2f0;color:#385a83;font-size:11px;font-weight:850}
+#knowledgeWorkspace .fls-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#knowledgeWorkspace .fls-topic-card{min-width:0;padding:18px;border:1px solid #dce5ef;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(18,43,75,.055);transition:transform .16s ease,box-shadow .16s ease}
+#knowledgeWorkspace .fls-topic-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(18,43,75,.09)}
+#knowledgeWorkspace .fls-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+#knowledgeWorkspace .fls-number{padding:6px 9px;border-radius:8px;background:#eaf2ff;color:#2a568e;font-size:11px;font-weight:900;letter-spacing:.3px}
+#knowledgeWorkspace .fls-card-label{font-size:9px;letter-spacing:1px;color:#72839a;font-weight:850}
+#knowledgeWorkspace .fls-topic-card h3{margin:0 0 15px;font-size:17px;line-height:1.55;font-weight:850;color:#1d3048;overflow-wrap:anywhere}
+#knowledgeWorkspace .fls-check-area{padding:13px 14px;border:1px solid #d9e9e5;border-radius:12px;background:#f4faf8}
+#knowledgeWorkspace .fls-check-title{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:#176b58;font-size:13px}
+#knowledgeWorkspace .fls-check-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#d9f1e8;color:#13745c;font-size:13px;font-weight:900}
+#knowledgeWorkspace .fls-check-area ol{margin:0;padding-left:21px}
+#knowledgeWorkspace .fls-check-area li{padding:3px 0;color:#344b5e;font-size:14px;line-height:1.75;font-weight:550}
+body.theme-dark #knowledgeWorkspace .fls-intro{background:linear-gradient(110deg,#172d47,#19263c);border-color:#314a68}
+body.theme-dark #knowledgeWorkspace .fls-intro b{color:#eef5ff}
+body.theme-dark #knowledgeWorkspace .fls-intro p{color:#b7c8dc}
+body.theme-dark #knowledgeWorkspace .fls-intro-icon{background:#254566;color:#b9dcff}
+body.theme-dark #knowledgeWorkspace .fls-total{background:#1c3049;border-color:#3b526e;color:#d5e6fa}
+body.theme-dark #knowledgeWorkspace .fls-topic-card{background:#111e30;border-color:#2b4059}
+body.theme-dark #knowledgeWorkspace .fls-topic-card h3{color:#edf5ff}
+body.theme-dark #knowledgeWorkspace .fls-card-label{color:#a8bad0}
+body.theme-dark #knowledgeWorkspace .fls-number{background:#203a59;color:#c9e1ff}
+body.theme-dark #knowledgeWorkspace .fls-check-area{background:#142d2c;border-color:#28544e}
+body.theme-dark #knowledgeWorkspace .fls-check-title{color:#8ee2c8}
+body.theme-dark #knowledgeWorkspace .fls-check-icon{background:#1c5146;color:#9aecd6}
+body.theme-dark #knowledgeWorkspace .fls-check-area li{color:#d3e5e3}
+@media(max-width:760px){#knowledgeWorkspace .fls-card-list{grid-template-columns:1fr}#knowledgeWorkspace .fls-topic-card{padding:15px}}
+@media(max-width:460px){#knowledgeWorkspace .fls-intro{align-items:flex-start;flex-wrap:wrap;padding:14px}#knowledgeWorkspace .fls-total{margin-left:56px}}
