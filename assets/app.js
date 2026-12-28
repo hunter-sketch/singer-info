@@ -686,7 +686,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
  el('adminProfileClose').onclick=()=>el('adminProfileModal')?.classList.add('hidden');el('adminProfileCancel').onclick=()=>el('adminProfileModal')?.classList.add('hidden');
  el('adminProfileForm').onsubmit=async e=>{e.preventDefault();const display_name=el('adminDisplayName').value.trim()||'Admin',password=el('adminNewPassword').value,update={data:{display_name}};if(password){if(password.length<8){el('adminProfileMessage').textContent='Password must be at least 8 characters.';return}update.password=password}const {error}=await sb.auth.updateUser(update);if(error){el('adminProfileMessage').textContent=error.message;return}el('adminProfileMessage').textContent='Profile updated successfully.';el('adminNewPassword').value='';el('adminWelcome').textContent='Logged in as '+display_name};
  el('adminSignIn').onclick=signIn;el('adminPassword').onkeydown=e=>{if(e.key==='Enter')signIn()};
- el('adminClose').onclick=()=>el('adminModal')?.classList.add('hidden');
+ const closeAdminLogin=()=>{el('adminModal')?.classList.add('hidden');};el('adminClose').onclick=closeAdminLogin;el('adminBack')?.addEventListener('click',closeAdminLogin);
  el('adminSignOut').onclick=async()=>{await sb.auth.signOut();el('adminPanel')?.classList.add('hidden');el('adminLogin')?.classList.remove('hidden');msg('Signed out.')};
  el('adminType').onchange=()=>{adminPage=0;loadAdminRecords()};
   el('adminSearch').oninput=()=>{adminPage=0;loadAdminRecords()};
