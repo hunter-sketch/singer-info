@@ -4026,3 +4026,28 @@ body.theme-dark #workspace .shop-address-assigned{
 }
 body.theme-dark #workspace .shop-address-assigned small{color:#b8c3d1}
 body.theme-dark #workspace .shop-address-assigned b{color:#f3f6fa}
+
+
+/* Shop Address district and police-station contrast */
+#workspace .shop-address-meta .shop-meta-item{
+ background:#f5f7fa!important;border:1px solid #cbd3dd!important;
+}
+#workspace .shop-address-meta .shop-meta-item small{
+ display:block;color:#394657!important;font-size:12px!important;
+ font-weight:850!important;letter-spacing:.055em!important;line-height:1.4!important;
+ opacity:1!important;-webkit-text-fill-color:#394657!important;
+}
+#workspace .shop-address-meta .shop-meta-item b{
+ display:block;color:#172536!important;font-size:15px!important;
+ font-weight:800!important;line-height:1.55!important;
+ opacity:1!important;-webkit-text-fill-color:#172536!important;
+}
+body.theme-dark #workspace .shop-address-meta .shop-meta-item{
+ background:#202a38!important;border-color:#465365!important;
+}
+body.theme-dark #workspace .shop-address-meta .shop-meta-item small{
+ color:#d5deea!important;-webkit-text-fill-color:#d5deea!important;
+}
+body.theme-dark #workspace .shop-address-meta .shop-meta-item b{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
