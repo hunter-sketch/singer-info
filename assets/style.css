@@ -4000,3 +4000,29 @@ body:not(.theme-dark) :focus-visible{outline:3px solid rgba(181,31,46,.24)!impor
  body:not(.theme-dark) .agent-choice-card,
  body:not(.theme-dark) .agent-link-card{box-shadow:0 4px 14px rgba(24,34,48,.045)!important}
 }
+
+
+/* Shop Address: keep assigned service-centre label and value on separate lines */
+#workspace .shop-address-assigned{
+ display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+ margin-top:14px;padding:12px 14px;border:1px solid #dce2e9;
+ border-radius:10px;background:#f7f9fc;min-width:0;
+}
+#workspace .shop-address-assigned small{
+ display:block;margin:0;font-size:11px;font-weight:800;
+ letter-spacing:.075em;line-height:1.45;color:#657184;
+}
+#workspace .shop-address-assigned b{
+ display:block;margin:0;font-size:14px;font-weight:750;
+ line-height:1.55;color:#263342;overflow-wrap:anywhere;
+}
+body:not(.theme-dark) #workspace .shop-address-assigned{
+ background:#f7f9fc!important;border-color:#dce2e9!important;
+}
+body:not(.theme-dark) #workspace .shop-address-assigned small{color:#596879!important}
+body:not(.theme-dark) #workspace .shop-address-assigned b{color:#263342!important}
+body.theme-dark #workspace .shop-address-assigned{
+ background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);
+}
+body.theme-dark #workspace .shop-address-assigned small{color:#b8c3d1}
+body.theme-dark #workspace .shop-address-assigned b{color:#f3f6fa}
