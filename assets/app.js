@@ -418,6 +418,8 @@ function showDetail(r){
   let vals=r.values.map(clean).filter(Boolean);$('#modelPanel').innerHTML=`<div class="paneltop"><div><small>${esc(r.sheet)} · DATABASE RECORD</small><h3>${esc(vals[1]||vals[0]||r.sheet)}</h3><p>${esc(vals.join(' · '))}</p></div><button id="closePanel">×</button></div><button class="copybtn" id="copyRecord">Copy record</button>`;$('#copyRecord').onclick=()=>copyText(vals.join('\n'));
  }
  $('#closePanel').onclick=()=>$('#modelPanel')?.classList.add('hidden');
+ // Bring Product Details / Warranty Details into view after opening a related product.
+ requestAnimationFrame(()=>$('#modelPanel')?.scrollIntoView({behavior:'smooth',block:'start'}));
 }
 function copyText(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast('Copied to clipboard')).catch(()=>fallbackCopy(text));else fallbackCopy(text)}
 function fallbackCopy(text){let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied to clipboard')}
