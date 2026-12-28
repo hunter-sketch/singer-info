@@ -4495,3 +4495,37 @@ body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-dialog{
 body:not(.theme-dark) .admin-modal:has(#adminLogin:not(.hidden)) .admin-head{
   border-color:#e5e7eb!important;
 }
+
+
+/* FINAL FIX: Sidebar Admin Access must use a neutral surface in Light Theme.
+   Keep the existing blue treatment only for Dark Theme. */
+body:not(.theme-dark) .si-sidebar .sidebar-admin-access,
+body:not(.theme-dark) .si-sidebar .sidebar-admin-access:visited{
+  background:#ffffff!important;
+  background-image:none!important;
+  border:1px solid #d8dee6!important;
+  color:#263342!important;
+  box-shadow:0 3px 10px rgba(24,39,58,.07)!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-access:hover,
+body:not(.theme-dark) .si-sidebar .sidebar-admin-access:focus-visible{
+  background:#fff7f7!important;
+  background-image:none!important;
+  border-color:#c94b58!important;
+  color:#263342!important;
+  box-shadow:0 5px 14px rgba(145,35,48,.10)!important;
+  outline:0!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-icon{
+  background:#fbeaec!important;
+  color:#a52a3a!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-copy b{
+  color:#263342!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-copy small{
+  color:#657181!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-admin-arrow{
+  color:#a52a3a!important;
+}
