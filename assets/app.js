@@ -119,6 +119,40 @@ function render(){
  }else{
   let q=clean($('#sectionSearch').value).toLowerCase();filtered=rows.filter(r=>r.search.toLowerCase().includes(q));$('#count').textContent=filtered.length.toLocaleString()+' records';$('#filters').innerHTML='';
  }
+ 
+ if(view==='service-charge'){
+  const source=DB.sheets?.['Service Charge']?.rows||[];
+  const q=clean($('#sectionSearch').value).toLowerCase();
+  let category='Service Charge',items=[];
+  const groups=[];
+  source.forEach((r,index)=>{
+   if(index<2||!nonempty(r))return;
+   if(r.length<=1||(!r[2]&&r[0]&&!Number.isFinite(Number(r[0])))){
+    if(items.length)groups.push({category,items});
+    category=clean(r.find(Boolean))||'Service Charge';items=[];return;
+   }
+   const row={serial:r[0],product:r[1]||category,job:r[2]||'',customer:r[3]??'',paid:r[4]??'',note:r[5]||'',category};
+   if([row.serial,row.product,row.job,row.customer,row.paid,row.note,category].join(' ').toLowerCase().includes(q))items.push(row);
+  });
+  if(items.length)groups.push({category,items});
+  const total=groups.reduce((n,g)=>n+g.items.length,0);
+  $('#count').textContent=total.toLocaleString()+' service rates';
+  $('#filters').innerHTML='<span class="service-rate-note">Management Approved Service Rates · 2025</span>';
+  $('#results').innerHTML=groups.map(g=>'<section class="service-rate-group"><div class="service-rate-heading"><h3>'+esc(g.category)+'</h3><span>'+g.items.length+' rates</span></div><div class="service-rate-scroll"><table class="service-rate-table"><thead><tr><th>Job description</th><th>Customer rate (with VAT)</th><th>Paid job</th></tr></thead><tbody>'+g.items.map(x=>'<tr><td><b>'+esc(x.job)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</td><td><span class="rate-value">৳ '+Number(x.customer).toLocaleString('en-BD')}</span></td><td><span class="rate-paid">৳ '+Number(x.paid).toLocaleString('en-BD')+'</span></td></tr>').join('')+'</tbody></table></div></section>').join('')||'<div class="empty">No matching service rate found.</div>';
+  $('#pagination').innerHTML='';return;
+ }
+ if(view==='shop-address'||view==='shop-codes'){
+  const isAddress=view==='shop-address';
+  $('#count').textContent=filtered.length.toLocaleString()+(isAddress?' shop addresses':' shop codes');
+  $('#filters').innerHTML='<span class="service-rate-note">'+(isAddress?'Shop Address Directory':'Shop Code Directory')+'</span>';
+  $('#results').innerHTML=filtered.slice(page*30,(page+1)*30).map(r=>{
+   const v=r.values||[];
+   if(isAddress)return '<article class="directory-card"><div class="directory-card-top"><span class="directory-code">'+esc(v[5]||'Code pending')+'</span><span>'+esc(v[2]||'')+' · '+esc(v[3]||'')+'</span></div><h3>'+esc(v[1]||'Shop location')+'</h3><p class="directory-address">'+esc(v[4]||'Address not available')+'</p>'+(v[6]?'<p class="directory-bangla">'+esc(v[6])+'</p>':'')+'</article>';
+   return '<article class="directory-card shop-code-card"><div class="directory-card-top"><span>SHOP CODE</span><span class="directory-code">'+esc(v[0]||'')+'</span></div><h3>'+esc(v[1]||'Address not available')+'</h3>'+(v[2]?'<p class="directory-bangla">'+esc(v[2])+'</p>':'')+'</article>';
+  }).join('')||'<div class="empty">No matching directory record found.</div>';
+  const pages=Math.ceil(filtered.length/30);$('#pagination').innerHTML=pages>1?'<button id="prev" '+(page===0?'disabled':'')+'>← Previous</button><span>Page '+(page+1)+' of '+pages+'</span><button id="next" '+(page>=pages-1?'disabled':'')+'>Next →</button>':'';
+  $('#prev')?.addEventListener('click',()=>{page--;render()});$('#next')?.addEventListener('click',()=>{page++;render()});return;
+ }
  const shown=filtered.slice(page*30,(page+1)*30);
  $('#results').innerHTML=view==='centers'?shown.map(r=>serviceCenterCard(r.center)).join(''):shown.map((r,i)=>{
   if(view==='models'){let m=r.model,name=(m.modelNameMatches||[]).map(x=>x.materialDescription).filter(Boolean).slice(0,2).join(' / ');return `<article class="resultcard"><div class="resulthead"><b class="model-name">${esc(name||m.marketingCode||m.sku||'Model record')}</b><span>${esc(m.brand||'Brand not listed')}</span></div><p>${esc([m.product,m.marketingCode,m.sku].filter(Boolean).join(' · '))}</p><div class="model-meta"><span>SKU: ${esc(m.sku||'Not Available')}</span><span>Material: ${esc(m.material||m.modelNameMatches?.[0]?.material||'Not Available')}</span><span>Warranty: ${esc(m.warranty||'Not Available')}</span></div><button class="textbtn" data-detail="${page*30+i}">View model & warranty details ↗</button></article>`}
