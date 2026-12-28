@@ -4810,3 +4810,80 @@ main{animation:si-site-main-in .65s cubic-bezier(.2,.7,.25,1) both}
   .si-sidebar .sidebar-admin-access,.si-sidebar .sidebar-admin-arrow,
   .admin-modal:not(.hidden) .admin-login input,.admin-modal:not(.hidden) .admin-login #adminSignIn{transition:none!important}
 }
+
+
+/* UNDER DEVELOPMENT — hard-isolated theme colours.
+   Prevent generic workspace text/background rules from leaking into this page. */
+#maintenanceWorkspace .si-underdev-page{
+  background-color:#f3f7fc!important;
+  color:#26364b!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-brand b,
+#maintenanceWorkspace .si-underdev-page .si-underdev-copy h1,
+#maintenanceWorkspace .si-underdev-page .si-underdev-status b{
+  color:#26364b!important;-webkit-text-fill-color:#26364b!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-brand i,
+#maintenanceWorkspace .si-underdev-page .si-underdev-copy p,
+#maintenanceWorkspace .si-underdev-page .si-underdev-copy .si-underdev-sub,
+#maintenanceWorkspace .si-underdev-page .si-underdev-status span,
+#maintenanceWorkspace .si-underdev-page .si-underdev-footer,
+#maintenanceWorkspace .si-underdev-page .si-underdev-footer span{
+  color:#526176!important;-webkit-text-fill-color:#526176!important;
+  opacity:1!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-kicker{
+  color:#176b91!important;-webkit-text-fill-color:#176b91!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-copy h1 span,
+#maintenanceWorkspace .si-underdev-page .si-underdev-copy p b,
+#maintenanceWorkspace .si-underdev-page .si-underdev-footer b{
+  color:#a51f32!important;-webkit-text-fill-color:#a51f32!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-live{
+  color:#176b55!important;-webkit-text-fill-color:#176b55!important;
+  background:#e8f7f0!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-status{
+  background:#fff!important;
+}
+#maintenanceWorkspace .si-underdev-page .si-underdev-status>div{
+  color:#176b91!important;-webkit-text-fill-color:#176b91!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page{
+  background-color:#081a2d!important;
+  background-image:radial-gradient(ellipse at 48% 32%,#12365b 0,transparent 48%),linear-gradient(135deg,#071426,#0c2038 58%,#081629)!important;
+  color:#edf4fc!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-brand b,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-copy h1,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status b{
+  color:#f1f6fc!important;-webkit-text-fill-color:#f1f6fc!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-brand i,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-copy p,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-copy .si-underdev-sub,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status span,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-footer,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-footer span{
+  color:#c5d5e6!important;-webkit-text-fill-color:#c5d5e6!important;
+  opacity:1!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-kicker{
+  color:#80d9ef!important;-webkit-text-fill-color:#80d9ef!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-copy h1 span,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-copy p b,
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-footer b{
+  color:#78d9e9!important;-webkit-text-fill-color:#78d9e9!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-live{
+  color:#a8ebcf!important;-webkit-text-fill-color:#a8ebcf!important;
+  background:#123b36!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status{
+  background:#12263d!important;
+}
+body.theme-dark #maintenanceWorkspace .si-underdev-page .si-underdev-status>div{
+  color:#75d7e8!important;-webkit-text-fill-color:#75d7e8!important;
+}
