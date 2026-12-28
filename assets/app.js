@@ -1,4 +1,6 @@
 const finderRecordIds=new WeakMap();
+// Keep login exit controls responsive even if later admin initialization encounters an error.
+document.addEventListener('click',event=>{const control=event.target.closest('#adminBack,#adminClose');if(!control)return;event.preventDefault();document.getElementById('adminModal')?.classList.add('hidden');});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null;
 const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null],'inbound-workspace':['Inbound Workspace',null],'dqm-workspace':['DQM Workspace',null]};
