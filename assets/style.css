@@ -3592,3 +3592,8 @@ body.theme-dark .directory-code{background:#1c3858;color:#cce4ff}
  .directory-card{padding:15px}
  .directory-card-top{align-items:flex-start;flex-direction:column;gap:7px}
 }
+
+#workspace #results:has(.service-rate-group){display:block}
+#workspace #results:has(.directory-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#workspace #results:has(.directory-card) .directory-card{margin:0;min-width:0}
+@media(max-width:760px){#workspace #results:has(.directory-card){grid-template-columns:1fr}}
