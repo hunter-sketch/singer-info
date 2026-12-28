@@ -3688,3 +3688,315 @@ body:not(.theme-dark) #workspace .service-rate-table td small{color:#586b80!impo
 body:not(.theme-dark) #workspace .service-rate-heading h3{color:#203653!important}
 body:not(.theme-dark) #workspace .service-rate-heading span{color:#405773!important}
 @media(max-width:760px){#workspace #results:has(.shop-address-card){grid-template-columns:1fr}.shop-address-head{padding:14px}.shop-address-meta{padding:12px 14px 0}.shop-address-detail{margin-left:14px;margin-right:14px}.shop-address-detail.bangla{margin-bottom:14px}}
+
+
+/* =========================================================
+   SINGER INFO — FULL WEBSITE LIGHT THEME CONTRAST SYSTEM
+   Singer-inspired clean surfaces, deep ink typography and
+   restrained brand-red accents. Dark theme is untouched.
+   ========================================================= */
+body:not(.theme-dark){
+ --si-page:#f5f6f8;
+ --si-surface:#ffffff;
+ --si-surface-soft:#f8f9fb;
+ --si-ink:#20242b;
+ --si-muted:#596575;
+ --si-line:#e1e4e9;
+ --si-brand:#bd1e2d;
+ --si-brand-dark:#971827;
+ --si-brand-soft:#fff1f2;
+ --workspace-surface:#ffffff;
+ --workspace-soft:#f7f8fa;
+ --workspace-input:#ffffff;
+ --workspace-text:#202936;
+ --workspace-muted:#586575;
+ --workspace-border:#dfe3e8;
+ background:var(--si-page)!important;
+ color:var(--si-ink)!important;
+}
+html:has(body:not(.theme-dark)){background:var(--si-page)!important;color-scheme:light}
+body:not(.theme-dark) main,
+body:not(.theme-dark) .si-dashboard,
+body:not(.theme-dark) #home,
+body:not(.theme-dark) #workspace,
+body:not(.theme-dark) #knowledgeWorkspace,
+body:not(.theme-dark) #dqmWorkspace,
+body:not(.theme-dark) #maintenanceWorkspace,
+body:not(.theme-dark) #agentChoiceWorkspace,
+body:not(.theme-dark) #agentDeskWorkspace,
+body:not(.theme-dark) #agentRosterWorkspace,
+body:not(.theme-dark) #agentRosterLoginWorkspace{
+ background:transparent!important;color:var(--si-ink)!important;
+}
+body:not(.theme-dark) .top.si-sidebar,
+body:not(.theme-dark) aside.si-sidebar{
+ background:#fff!important;color:#26313d!important;
+ border-color:#e1e4e9!important;
+ box-shadow:5px 0 24px rgba(25,35,50,.055)!important;
+}
+body:not(.theme-dark) .si-sidebar .brand,
+body:not(.theme-dark) .si-sidebar .brand b{color:#222a35!important}
+body:not(.theme-dark) .si-sidebar .brand small{color:#657181!important}
+body:not(.theme-dark) .si-sidebar #nav .nav{color:#424d5b!important}
+body:not(.theme-dark) .si-sidebar #nav .nav span{color:#687586!important}
+body:not(.theme-dark) .si-sidebar #nav .nav:hover,
+body:not(.theme-dark) .si-sidebar #nav .nav.active{
+ background:#fff0f1!important;color:var(--si-brand)!important;
+ box-shadow:inset 3px 0 var(--si-brand)!important;
+}
+body:not(.theme-dark) .si-sidebar #nav .nav:hover span,
+body:not(.theme-dark) .si-sidebar #nav .nav.active span{color:var(--si-brand)!important}
+body:not(.theme-dark) .si-sidebar .nav-separator{background:#e7e9ed!important}
+body:not(.theme-dark) .si-sidebar .sidebar-version{
+ background:#f7f8fa!important;border:1px solid #e3e6eb!important;color:#596575!important;
+}
+body:not(.theme-dark) .si-sidebar .sidebar-version b{color:#28313d!important}
+body:not(.theme-dark) .si-header-theme,
+body:not(.theme-dark) .theme-toggle{
+ background:#fff!important;color:#3d4856!important;border:1px solid #dfe3e8!important;
+ box-shadow:0 3px 10px rgba(20,30,45,.05)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero{
+ background:linear-gradient(115deg,#fff 0%,#fff8f8 58%,#fff1f2 100%)!important;
+ border:1px solid #ecd5d8!important;box-shadow:0 9px 26px rgba(80,20,30,.055)!important;
+}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy .eyebrow{color:#9d2938!important;-webkit-text-fill-color:#9d2938!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1 span{color:#20242b!important;-webkit-text-fill-color:#20242b!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy h1 span{color:var(--si-brand)!important;-webkit-text-fill-color:var(--si-brand)!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-copy p{color:#566170!important;-webkit-text-fill-color:#566170!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand,
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand strong{color:#252b34!important;-webkit-text-fill-color:#252b34!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-brand span{color:#6a7481!important;-webkit-text-fill-color:#6a7481!important}
+body:not(.theme-dark) #home .si-dashboard-hero .si-hero-sweep{background:linear-gradient(90deg,transparent,#bd1e2d,#e58b94)!important}
+
+/* Dashboard, portals, result panels and workspace cards */
+body:not(.theme-dark) #home .si-work-card,
+body:not(.theme-dark) #home .si-overview,
+body:not(.theme-dark) #home .si-recent,
+body:not(.theme-dark) #home .si-quickbar,
+body:not(.theme-dark) .agent-choice-card,
+body:not(.theme-dark) .agent-link-card,
+body:not(.theme-dark) .agent-login-card,
+body:not(.theme-dark) .agent-roster-head,
+body:not(.theme-dark) .agent-roster-empty,
+body:not(.theme-dark) .resultcard,
+body:not(.theme-dark) .dqm-card,
+body:not(.theme-dark) .modelpanel,
+body:not(.theme-dark) .toolbar,
+body:not(.theme-dark) .dqm-toolbar,
+body:not(.theme-dark) .detailrow,
+body:not(.theme-dark) .warranty-status,
+body:not(.theme-dark) .service-card,
+body:not(.theme-dark) .center-card,
+body:not(.theme-dark) #knowledgeWorkspace .kb-sidebar,
+body:not(.theme-dark) #knowledgeWorkspace .kb-content,
+body:not(.theme-dark) #knowledgeWorkspace .kb-record,
+body:not(.theme-dark) #knowledgeWorkspace .kb-global-result,
+body:not(.theme-dark) #dqmWorkspace .dqm-card,
+body:not(.theme-dark) #dqmWorkspace .dqm-toolbar,
+body:not(.theme-dark) #maintenanceWorkspace .maintenance-card,
+body:not(.theme-dark) #maintenanceWorkspace .maintenance-panel,
+body:not(.theme-dark) #maintenanceWorkspace .maintenance-content{
+ background:#fff!important;color:#252d38!important;
+ border:1px solid #e1e4e9!important;border-radius:14px!important;
+ box-shadow:0 5px 18px rgba(24,34,48,.045)!important;
+}
+body:not(.theme-dark) #home .si-work-card:hover,
+body:not(.theme-dark) .agent-choice-card:hover,
+body:not(.theme-dark) .agent-link-card:hover,
+body:not(.theme-dark) .resultcard:hover,
+body:not(.theme-dark) .dqm-card:hover{
+ border-color:#d7aeb4!important;box-shadow:0 9px 22px rgba(90,24,36,.075)!important;
+}
+body:not(.theme-dark) #home .si-card-head h2,
+body:not(.theme-dark) #home .si-card-head p,
+body:not(.theme-dark) #home .si-work-card :where(h2,h3,p,small,b,strong,span),
+body:not(.theme-dark) .agent-choice-card,
+body:not(.theme-dark) .agent-choice-card>b,
+body:not(.theme-dark) .agent-choice-card>small,
+body:not(.theme-dark) .agent-link-card,
+body:not(.theme-dark) .agent-link-card>b,
+body:not(.theme-dark) .agent-link-card small,
+body:not(.theme-dark) .agent-roster-head h1,
+body:not(.theme-dark) .agent-roster-head p,
+body:not(.theme-dark) .agent-roster-empty h2,
+body:not(.theme-dark) .agent-roster-empty>p,
+body:not(.theme-dark) .resulthead b,
+body:not(.theme-dark) .resultcard p,
+body:not(.theme-dark) .paneltop h3,
+body:not(.theme-dark) .section-title h2,
+body:not(.theme-dark) #workspace h1,
+body:not(.theme-dark) #workspace h2,
+body:not(.theme-dark) #workspace h3,
+body:not(.theme-dark) #knowledgeWorkspace h1,
+body:not(.theme-dark) #knowledgeWorkspace h2,
+body:not(.theme-dark) #knowledgeWorkspace h3,
+body:not(.theme-dark) #dqmWorkspace h1,
+body:not(.theme-dark) #dqmWorkspace h2,
+body:not(.theme-dark) #dqmWorkspace h3,
+body:not(.theme-dark) #maintenanceWorkspace h1,
+body:not(.theme-dark) #maintenanceWorkspace h2,
+body:not(.theme-dark) #maintenanceWorkspace h3{
+ color:#252b34!important;-webkit-text-fill-color:currentColor!important;
+}
+body:not(.theme-dark) #home .si-work-card :where(p,small),
+body:not(.theme-dark) .agent-choice-card>small,
+body:not(.theme-dark) .agent-link-card small,
+body:not(.theme-dark) .agent-roster-head p,
+body:not(.theme-dark) .agent-roster-empty>p,
+body:not(.theme-dark) #workspace :where(p,small,.muted,.hint,.description),
+body:not(.theme-dark) #knowledgeWorkspace :where(p,small,.muted,.hint),
+body:not(.theme-dark) #dqmWorkspace :where(p,small,.muted,.hint),
+body:not(.theme-dark) #maintenanceWorkspace p{
+ color:#586474!important;-webkit-text-fill-color:currentColor!important;
+}
+body:not(.theme-dark) #home .si-card-icon,
+body:not(.theme-dark) .agent-choice-icon,
+body:not(.theme-dark) .agent-link-icon{
+ background:#fff0f1!important;color:#a51f32!important;border:1px solid #f0d6da!important;
+}
+body:not(.theme-dark) #home .si-card-inner,
+body:not(.theme-dark) #home .si-agent-entry-note{
+ background:#faf7f7!important;color:#414b58!important;border:1px solid #eee2e4!important;
+}
+body:not(.theme-dark) #home .si-pills span,
+body:not(.theme-dark) #home .si-pills button{
+ background:#f8f0f1!important;color:#8e2635!important;border:1px solid #ecdadd!important;
+}
+
+/* All forms, search controls, dropdowns and buttons */
+body:not(.theme-dark) main :where(input,textarea,select),
+body:not(.theme-dark) #knowledgeWorkspace :where(input,textarea,select),
+body:not(.theme-dark) #dqmWorkspace :where(input,textarea,select),
+body:not(.theme-dark) .admin-dialog :where(input,textarea,select){
+ background:#fff!important;color:#242d39!important;
+ border:1px solid #cfd5dd!important;box-shadow:inset 0 1px 2px rgba(20,30,45,.025)!important;
+}
+body:not(.theme-dark) main :where(input,textarea,select)::placeholder,
+body:not(.theme-dark) #knowledgeWorkspace :where(input,textarea,select)::placeholder,
+body:not(.theme-dark) #dqmWorkspace :where(input,textarea,select)::placeholder{color:#77818e!important;opacity:1!important}
+body:not(.theme-dark) main :where(input,textarea,select):focus,
+body:not(.theme-dark) #knowledgeWorkspace :where(input,textarea,select):focus,
+body:not(.theme-dark) #dqmWorkspace :where(input,textarea,select):focus{
+ border-color:#c64a58!important;outline:3px solid rgba(189,30,45,.12)!important;
+}
+body:not(.theme-dark) main button:not(.theme-toggle):not(.si-work-card),
+body:not(.theme-dark) #knowledgeWorkspace button,
+body:not(.theme-dark) #dqmWorkspace button{
+ text-shadow:none;
+}
+body:not(.theme-dark) .searchwrap{background:#fff!important;border:1px solid #dfe3e8!important;box-shadow:0 5px 16px rgba(25,35,50,.055)!important}
+body:not(.theme-dark) .searchwrap input{background:#fff!important;color:#242d39!important}
+body:not(.theme-dark) .searchwrap button#searchBtn,
+body:not(.theme-dark) #workspace .primary,
+body:not(.theme-dark) #workspace button.primary,
+body:not(.theme-dark) #knowledgeWorkspace .kb-search-btn,
+body:not(.theme-dark) #dqmWorkspace .copybtn{
+ background:#b51f2e!important;color:#fff!important;border-color:#a51b29!important;
+}
+body:not(.theme-dark) main a:not(.brand),
+body:not(.theme-dark) #knowledgeWorkspace a{color:#a51f32}
+
+/* Knowledge Bank, FLS and DQM readability */
+body:not(.theme-dark) #knowledgeWorkspace .kb-heading{
+ background:linear-gradient(110deg,#fff,#fff5f5)!important;border:1px solid #ead5d8!important;
+ box-shadow:0 7px 20px rgba(80,20,30,.05)!important;
+}
+body:not(.theme-dark) #knowledgeWorkspace .kb-heading h2{color:#242a33!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-heading p{color:#596575!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-heading small{color:#a42a3a!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-source-pill{background:#fff0f1!important;border-color:#efd5d9!important;color:#972637!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-record-field b{color:#596575!important}
+body:not(.theme-dark) #knowledgeWorkspace .kb-record-field span{color:#252d38!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-intro{background:linear-gradient(110deg,#fff5f5,#fff)!important;border-color:#ead5d8!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-intro b{color:#282d35!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-intro p{color:#596575!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-intro-icon{background:#fae7e9!important;color:#a51f32!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-total{background:#fff!important;border-color:#ead5d8!important;color:#8f2735!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-topic-card{background:#fff!important;border-color:#e2e5e9!important;box-shadow:0 5px 17px rgba(25,35,50,.045)!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-number{background:#fff0f1!important;color:#9f2637!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-topic-card h3{color:#252c36!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-card-label{color:#697483!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-check-area{background:#f3faf7!important;border-color:#d8e9e1!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-check-title{color:#176b58!important}
+body:not(.theme-dark) #knowledgeWorkspace .fls-check-area li{color:#33483f!important}
+body:not(.theme-dark) #dqmWorkspace .section-title,
+body:not(.theme-dark) #dqmWorkspace .dqm-toolbar{background:#fff!important;color:#252d38!important;border-color:#e1e4e9!important}
+body:not(.theme-dark) #dqmWorkspace .dqm-card-head b{color:#252d38!important}
+body:not(.theme-dark) #dqmWorkspace .dqm-tag{background:#fff0f1!important;color:#982536!important}
+body:not(.theme-dark) #dqmWorkspace .dqm-lang{background:#f8f9fb!important;border-color:#e2e5e9!important}
+body:not(.theme-dark) #dqmWorkspace .dqm-lang small{color:#687382!important}
+body:not(.theme-dark) #dqmWorkspace .dqm-message{color:#28313c!important}
+
+/* Tables, directories, service centre, warranty and model detail */
+body:not(.theme-dark) main table{background:#fff!important;color:#28313c!important;border-color:#e1e4e9!important}
+body:not(.theme-dark) main table thead th{background:#f7f1f2!important;color:#542c33!important;border-color:#eadde0!important}
+body:not(.theme-dark) main table tbody td{color:#303a46!important;border-color:#e8eaee!important}
+body:not(.theme-dark) main table tbody tr:nth-child(even){background:#fcfcfd!important}
+body:not(.theme-dark) main table tbody tr:hover{background:#fff5f5!important}
+body:not(.theme-dark) #workspace .resultcard,
+body:not(.theme-dark) #workspace .modelpanel,
+body:not(.theme-dark) #workspace .detailrow,
+body:not(.theme-dark) #workspace .warranty-status,
+body:not(.theme-dark) #workspace .service-card,
+body:not(.theme-dark) #workspace .center-card,
+body:not(.theme-dark) #workspace .directory-card,
+body:not(.theme-dark) #workspace .service-rate-group{
+ background:#fff!important;color:#252d38!important;border-color:#e1e4e9!important;
+}
+body:not(.theme-dark) #workspace .directory-card h3,
+body:not(.theme-dark) #workspace .directory-card p{color:#303b48!important}
+body:not(.theme-dark) #workspace .directory-code{background:#fff0f1!important;color:#a21e30!important}
+body:not(.theme-dark) #workspace .service-rate-heading{background:#fff5f5!important;border-color:#eadde0!important}
+body:not(.theme-dark) #workspace .service-rate-heading h3{color:#512c33!important}
+body:not(.theme-dark) #workspace .service-rate-table th{background:#f7f1f2!important;color:#512c33!important}
+body:not(.theme-dark) #workspace .service-rate-table td{color:#303a46!important}
+body:not(.theme-dark) #workspace .rate-value{color:#a51f32!important}
+body:not(.theme-dark) #workspace .rate-paid{color:#176b58!important}
+body:not(.theme-dark) #workspace .shop-address-head{background:linear-gradient(110deg,#fff5f5,#fff)!important}
+body:not(.theme-dark) #workspace .shop-address-icon{background:#fae7e9!important;color:#a51f32!important}
+body:not(.theme-dark) #workspace .shop-address-head .directory-code{background:#b51f2e!important;color:#fff!important}
+body:not(.theme-dark) #workspace .shop-meta-item{background:#f8f9fb!important;border-color:#e5e8ec!important}
+body:not(.theme-dark) #workspace .shop-meta-item small{color:#687382!important}
+body:not(.theme-dark) #workspace .shop-meta-item b{color:#28313c!important}
+body:not(.theme-dark) #workspace .shop-address-detail{background:#fff!important;border-color:#e5e8ec!important}
+body:not(.theme-dark) #workspace .shop-address-detail p{color:#28313c!important}
+
+/* Admin login and admin tools also follow Light Theme */
+body:not(.theme-dark) .admin-dialog,
+body:not(.theme-dark) .admin-modal,
+body:not(.theme-dark) .admin-panel,
+body:not(.theme-dark) .admin-content{
+ background:#fff!important;color:#252d38!important;border-color:#dfe3e8!important;
+}
+body:not(.theme-dark) .admin-dashboard{
+ background:linear-gradient(120deg,#fff7f7,#fff)!important;border:1px solid #ead5d8!important;
+}
+body:not(.theme-dark) .admin-dashboard-intro h3{color:#292e36!important}
+body:not(.theme-dark) .admin-dashboard-intro p{color:#596575!important}
+body:not(.theme-dark) .admin-dashboard-intro small{color:#a52a3a!important}
+body:not(.theme-dark) .admin-stat{
+ background:#fff!important;color:#27313c!important;border-color:#e1d5d8!important;
+}
+body:not(.theme-dark) .admin-stat>span{color:#4d5968!important}
+body:not(.theme-dark) .admin-stat strong{color:#a51f32!important}
+body:not(.theme-dark) .admin-stat small{color:#667180!important}
+body:not(.theme-dark) .admin-dashboard-foot{color:#657181!important;border-color:#e6e8ec!important}
+body:not(.theme-dark) .admin-controls,
+body:not(.theme-dark) .admin-table-wrap{background:#fff!important;color:#252d38!important}
+body:not(.theme-dark) .admin-controls :where(label,small,p,th,td){color:#465363!important}
+
+/* Text clarity: never use washed-out opacity in Light Theme */
+body:not(.theme-dark) main :where(h1,h2,h3,h4,b,strong,label,th,td,p,small,li,span){
+ text-shadow:none;
+}
+body:not(.theme-dark) main :where(p,small,label,li,td,th){opacity:1!important;filter:none!important}
+body:not(.theme-dark) main :where(button,a){-webkit-text-fill-color:currentColor}
+body:not(.theme-dark) :focus-visible{outline:3px solid rgba(181,31,46,.24)!important;outline-offset:2px}
+@media(max-width:760px){
+ body:not(.theme-dark) #home .si-dashboard-hero{border-radius:14px!important}
+ body:not(.theme-dark) #home .si-work-card,
+ body:not(.theme-dark) .agent-choice-card,
+ body:not(.theme-dark) .agent-link-card{box-shadow:0 4px 14px rgba(24,34,48,.045)!important}
+}
