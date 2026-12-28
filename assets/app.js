@@ -403,13 +403,13 @@ function showDetail(r){
  chosen=r;$('#modelPanel')?.classList.remove('hidden');
  if(r.model||r.warrantyRecord){
   let m=r.model||{},w=r.warrantyRecord||{},matches=m.modelNameMatches||[];
-  let title=matches[0]?.materialDescription||w.model||m.marketingCode||m.sku||'Product details';
+  let title=m.materialDescription||matches[0]?.materialDescription||w.model||m.marketingCode||m.sku||'Product details';
   let linkedModel=(DB.models||[]).find(x=>w.model&&(clean(x.marketingCode).toLowerCase()===clean(w.model).toLowerCase()||clean(x.searchKeyword).toLowerCase()===clean(w.model).toLowerCase()));
   if(!m.sku&&!m.marketingCode&&!m.searchKeyword&&linkedModel)m=linkedModel;
   const warrantyKeys=[m.marketingCode,m.searchKeyword,m.sku,m.material,...matches.flatMap(x=>[x.material,x.marketingCode])].map(v=>clean(v).toLowerCase().replace(/[^a-z0-9]/g,'')).filter(Boolean);
   let linkedWarranty=(DB.warrantyRecords||[]).find(x=>warrantyKeys.includes(clean(x.model).toLowerCase().replace(/[^a-z0-9]/g,'')));
   let warrantyText=w.warranty||m.warranty||linkedWarranty?.warranty||'';
-  let details=[['SKU',m.sku],['Marketing Code',m.marketingCode],['Search Keyword',m.searchKeyword],['Brand',m.brand],['Product',m.product],['Category',w.category],['Model',w.model],['Material',matches.map(x=>x.material).filter(Boolean).join(', ')],['Model Description',matches.map(x=>x.materialDescription).filter(Boolean).join(' / ')]].filter(x=>clean(x[1]));
+  let modelDescriptions=[...new Set(matches.map(x=>clean(x.materialDescription)).filter(Boolean))];\n  let details=[['SKU',m.sku],['Marketing Code',m.marketingCode],...(clean(m.searchKeyword)!==clean(m.marketingCode)?[['Search Keyword',m.searchKeyword]]:[]),['Brand',m.brand],['Product',m.product],['Category',w.category],['Model',w.model],['Material',[...new Set(matches.map(x=>clean(x.material)).filter(Boolean))].join(', ')],['Model Description',modelDescriptions.join(' / ')]].filter(x=>clean(x[1]));
   $('#modelPanel').innerHTML=`<div class="paneltop"><div><small class="detail-eyebrow">WARRANTY DETAILS</small><h3>${esc(title)}</h3><p>${esc([m.brand||'',m.product||w.product||'',w.category||''].filter(Boolean).join(' · '))}</p></div><div class="paneltop-actions"><button id="closePanel" aria-label="Close warranty details" title="Close">×</button></div></div><div class="detailgrid">${details.map(x=>`<div class="detailrow"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}${!details.length?`<div class="detailrow"><b>Model</b><span>${esc(w.model||'Not Available')}</span></div>`:''}<div class="detailrow warranty-detailrow"><b>Warranty Coverage</b><span>${esc(warrantyText||'Not Available')}</span></div></div>${datePanel(warrantyText)}<div class="detail-actions"><button class="copybtn" id="copyModel">Copy product information</button></div>`;
   wireDate(warrantyText);
   addInlineAdminEdit(m,w,linkedWarranty);
