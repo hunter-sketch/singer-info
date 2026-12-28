@@ -5284,3 +5284,31 @@ body:not(.theme-dark) .model-card-actions [data-copy-model]:hover{
   color:#34216f!important;
   box-shadow:0 6px 16px rgba(99,82,180,.22)!important;
 }
+
+
+/* Exact model code highlight on Model Finder cards and detail panel */
+.model-code-highlight{
+ display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ width:fit-content;max-width:100%;margin:10px 0 11px;padding:9px 13px;
+ border:1px solid #8bb8ef;border-left:4px solid #3478d5;border-radius:10px;
+ background:linear-gradient(110deg,#e6f2ff 0%,#eeeaff 58%,#f5eaff 100%);
+ box-shadow:0 4px 12px rgba(53,105,180,.11);
+}
+.model-code-highlight small{font-size:9px;font-weight:900;letter-spacing:1.15px;color:#426b9b}
+.model-code-highlight strong{font-size:14px;font-weight:900;line-height:1.35;letter-spacing:.35px;color:#183f79;overflow-wrap:anywhere}
+.model-code-detail{background:linear-gradient(110deg,#e8f3ff,#f0ebff)!important;border:1px solid #a9c8ee!important;border-left:4px solid #397bd0!important;border-radius:11px!important;padding:11px 13px!important}
+.model-code-detail b{color:#416b9c!important}
+.model-code-detail span{color:#173f78!important;font-size:14px!important;font-weight:900!important;letter-spacing:.25px}
+body.theme-dark .model-code-highlight{
+ background:linear-gradient(110deg,#163957 0%,#252d58 58%,#38284f 100%)!important;
+ border-color:#477ca9!important;border-left-color:#62c6e7!important;
+ box-shadow:0 5px 15px rgba(0,0,0,.22)!important;
+}
+body.theme-dark .model-code-highlight small{color:#a8d9f1!important}
+body.theme-dark .model-code-highlight strong{color:#f1f8ff!important}
+body.theme-dark .model-code-detail{
+ background:linear-gradient(110deg,#173750,#242c50)!important;
+ border-color:#456b91!important;border-left-color:#62c6e7!important;
+}
+body.theme-dark .model-code-detail b{color:#a8cce5!important}
+body.theme-dark .model-code-detail span{color:#f2f8ff!important}
