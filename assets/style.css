@@ -4992,3 +4992,56 @@ body:not(.theme-dark) .si-agent-entry .si-agent-main-option.portal:focus-visible
 body:not(.theme-dark) .si-agent-entry .si-agent-main-option.roster:focus-visible{
   outline:3px solid rgba(48,157,116,.25)!important;outline-offset:2px;
 }
+
+
+/* DQM MESSAGE CENTER — section cards, quick navigation and readable library layout. */
+#dqmWorkspace .section-title{align-items:flex-start;margin:22px 0 18px}
+#dqmWorkspace .section-title h2{font-size:clamp(25px,3vw,32px);font-weight:850;letter-spacing:-.7px}
+#dqmWorkspace .dqm-intro{margin:7px 0 0;color:#687d98;font-size:13px;line-height:1.6}
+.dqm-section-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 25px}
+.dqm-section-tile{position:relative;display:flex;min-width:0;min-height:132px;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;text-align:left;text-decoration:none;color:#183653;background:linear-gradient(145deg,#fff,#f5f8ff);border:1px solid #dce6f2;border-radius:16px;box-shadow:0 5px 16px rgba(24,58,101,.055);cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.dqm-section-tile:hover{transform:translateY(-3px);border-color:#9fc3ed;box-shadow:0 12px 25px rgba(24,78,139,.12)}
+.dqm-section-tile.active{border:1.5px solid #4d91e4;background:linear-gradient(145deg,#edf5ff,#f8fbff);box-shadow:0 7px 20px rgba(37,99,180,.12)}
+.dqm-section-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:20px;font-weight:800}
+.dqm-section-icon.all{background:#e4efff;color:#2563b8}.dqm-section-icon.template{background:#f0eaff;color:#7650c7}.dqm-section-icon.raw{background:#e1f6f2;color:#13836e}.dqm-section-icon.wrap{background:#fff1df;color:#bd741d}.dqm-section-icon.idesk{background:#e4f1ff;color:#1766aa}
+.dqm-section-copy{display:grid;gap:4px;min-width:0}
+.dqm-section-copy b{font-size:13px;line-height:1.35;font-weight:800;color:#183653}
+.dqm-section-copy small{font-size:10.5px;line-height:1.4;color:#71849d}
+.dqm-section-count,.dqm-external-mark{position:absolute;right:12px;top:12px;display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:8px;background:#edf3fa;color:#54708e;font-size:10px;font-weight:800}
+.dqm-external-mark{background:#e5f2ff;color:#1766aa;font-size:14px}
+.dqm-content-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 12px}
+.dqm-content-heading small{font-size:9px;font-weight:850;letter-spacing:1.5px;color:#7890ac}
+.dqm-content-heading h3{margin:3px 0 0;font-size:19px;font-weight:850;color:#193b61}
+#dqmWorkspace .dqm-toolbar{display:flex;gap:10px;align-items:center;margin:0 0 17px;padding:10px;background:#fff;border:1px solid #dce6f2;border-radius:14px}
+#dqmWorkspace .dqm-toolbar input{flex:1;min-width:180px;background:#f7faff;border:1px solid #dce6f2;border-radius:10px;padding:12px 14px;color:#183653;font-size:13px}
+#dqmWorkspace .dqm-toolbar select{min-width:155px;background:#fff;border:1px solid #dce6f2;border-radius:10px;padding:11px;color:#244263;font-size:12px}
+#dqmWorkspace .dqm-toolbar button{border-radius:10px;padding:11px 15px}
+#dqmWorkspace .dqm-card{padding:19px;border-radius:15px}
+#dqmWorkspace .dqm-card-head b{font-size:15px;line-height:1.5}
+#dqmWorkspace .dqm-message{font-size:14px;line-height:1.8}
+@media(max-width:1050px){.dqm-section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ #dqmWorkspace .section-title{gap:12px}
+ #dqmWorkspace .section-title h2{font-size:24px}
+ .dqm-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0 21px}
+ .dqm-section-tile{min-height:125px;padding:12px;gap:10px}
+ .dqm-section-copy b{font-size:12px}
+ .dqm-section-copy small{font-size:10px}
+ #dqmWorkspace .dqm-toolbar{flex-wrap:wrap}
+ #dqmWorkspace .dqm-toolbar input{flex-basis:100%;min-width:0}
+ #dqmWorkspace .dqm-toolbar select{flex:1;min-width:0}
+ #dqmWorkspace .dqm-toolbar button{min-width:72px}
+ .dqm-content-heading h3{font-size:17px}
+}
+body.theme-dark #dqmWorkspace .dqm-intro{color:#bdcde0}
+body.theme-dark .dqm-section-tile{background:linear-gradient(145deg,#142b45,#102239);border-color:#304d69;color:#edf5ff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+body.theme-dark .dqm-section-tile:hover{border-color:#4c8eb5;box-shadow:0 12px 25px rgba(0,0,0,.25)}
+body.theme-dark .dqm-section-tile.active{background:linear-gradient(145deg,#173d60,#15324e);border-color:#4aadd5;box-shadow:0 8px 22px rgba(25,135,181,.16)}
+body.theme-dark .dqm-section-copy b{color:#f0f6fd}
+body.theme-dark .dqm-section-copy small{color:#b5c8dc}
+body.theme-dark .dqm-section-count{background:#203c58;color:#d3e5f5}
+body.theme-dark .dqm-content-heading small{color:#8cb9d2}
+body.theme-dark .dqm-content-heading h3{color:#eef6ff}
+body.theme-dark #dqmWorkspace .dqm-toolbar{background:#0e2035;border-color:#304b67}
+body.theme-dark #dqmWorkspace .dqm-toolbar input,body.theme-dark #dqmWorkspace .dqm-toolbar select{background:#142b44;border-color:#385775;color:#edf5ff}
+body.theme-dark #dqmWorkspace .dqm-toolbar input::placeholder{color:#a4bad0}
