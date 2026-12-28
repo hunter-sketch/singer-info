@@ -89,7 +89,18 @@ async function openSheet(no){
   }
   const headers=records[0]||s.columns;
   const bodyRows=records.length>1?records.slice(1):records;
-  $("kbRows").innerHTML=gallery+bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
+  if(String(s.name).toLowerCase()==="fls"){
+   const ti=Math.max(2,headers.findIndex((h,i)=>i>=2&&/topic/i.test(String(h||""))));
+   const ci=Math.max(3,headers.findIndex((h,i)=>i>=3&&/(check|checkpoint|instruction|troubleshoot)/i.test(String(h||""))));
+   const cards=bodyRows.filter(r=>r.some(v=>v!==null&&String(v??"").trim()!==""));
+   $("kbRows").innerHTML=gallery+'<div class="fls-intro"><span class="fls-intro-icon">✦</span><div><b>First Line Support (FLS)</b><p>সমস্যা অনুযায়ী বিষয় ও করণীয় চেক পয়েন্ট দেখুন।</p></div><span class="fls-total">'+cards.length+' Topics</span></div><div class="fls-card-list">'+cards.map((r,i)=>{
+    const serial=r[1]||i+1,topic=r[4]||r[ti]||r[2]||"বিষয় উল্লেখ নেই",instruction=r[5]||r[ci]||"চেক পয়েন্ট উল্লেখ নেই";
+    const steps=String(instruction).split(/\n|(?=\d+[।.)])/).map(x=>x.trim()).filter(Boolean);
+    return '<article class="fls-topic-card"><div class="fls-card-top"><span class="fls-number">FLS · '+esc(serial)+'</span><span class="fls-card-label">TROUBLESHOOTING</span></div><h3>'+esc(topic)+'</h3><div class="fls-check-area"><div class="fls-check-title"><span class="fls-check-icon">✓</span><b>চেক পয়েন্ট</b></div><ol>'+steps.map(step=>'<li>'+esc(step.replace(/^\d+[।.)]\s*/,""))+'</li>').join("")+'</ol></div></article>';
+   }).join("")+'</div>';
+  }else{
+   $("kbRows").innerHTML=gallery+bodyRows.map((r,i)=>'<article class="kb-record"><div class="kb-record-grid">'+r.map((v,j)=>v==null||v===""?"":'<div class="kb-record-field"><b>'+esc(headers[j]||("Column "+(j+1)))+'</b><span>'+esc(v)+'</span></div>').join("")+'</div></article>').join("");
+  }
  }catch(e){$("kbRows").innerHTML='<div class="kb-empty">Source records could not be loaded: '+esc(e.message||e)+'</div>';$("kbRecordCount").textContent="Load error"}
 }
 
