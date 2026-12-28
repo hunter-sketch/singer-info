@@ -58,7 +58,7 @@ function applyQuickFilter(filter){quickFilter=quickFilterSheets[filter]?filter:"
 window.filterKnowledgeBank=applyQuickFilter;
 function renderNav(){
  const matches=sheets.filter(s=>quickFilterSheets[quickFilter].includes(s.no)&&(!search||(s.name+" "+s.group+" "+s.desc+" "+s.columns.join(" ")).toLowerCase().includes(search)));
- $("kbNavigation").innerHTML=search?'<div class="kb-search-results">'+matches.map(s=>sheetButton(s)).join("")+'</div>':groups.map(g=>{
+ $("kbNavigation").innerHTML=search?'<div class="kb-search-results">'+matches.map(s=>sheetButton(s)).join("")+'</div>':groups.filter(g=>g[2].some(n=>quickFilterSheets[quickFilter].includes(n))).map(g=>{
  const list=g[2].filter(n=>quickFilterSheets[quickFilter].includes(n)).map(n=>sheets.find(s=>s.no===n)).filter(Boolean);
  return '<section class="kb-group"><button class="kb-group-title" type="button"><span>▦</span>'+esc(g[0])+'<span class="kb-chevron">⌄</span></button><div class="kb-group-items">'+list.map(sheetButton).join("")+'</div></section>';
  }).filter(Boolean).join("")||'<div class="kb-empty">No sheets are available in this category.</div>';
