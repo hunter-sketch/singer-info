@@ -4349,3 +4349,73 @@ body.theme-dark .admin-table-wrap table tbody td{
 }
 body.theme-dark .admin-table-wrap table tbody tr:nth-child(even){background:#172a40!important}
 body.theme-dark .admin-table-wrap table tbody tr:hover{background:#203b55!important}
+
+
+/* ==========================================================
+   DARK THEME — TEXT CLARITY PASS 2
+   Prevent faded/washed-out information inside workspaces.
+   Preserve semantic accent colors while removing inherited
+   opacity, filters and text effects from content surfaces.
+   ========================================================== */
+body.theme-dark :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,
+  #agentChoiceWorkspace,#agentDeskWorkspace,#agentRosterWorkspace,#agentRosterLoginWorkspace,
+  .admin-dialog,.admin-modal,.admin-panel,.admin-content){
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+}
+body.theme-dark :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace,
+  #agentChoiceWorkspace,#agentDeskWorkspace,#agentRosterWorkspace,#agentRosterLoginWorkspace,
+  .admin-dialog,.admin-modal,.admin-panel,.admin-content)
+  :where(p,small,label,li,dt,dd,th,td,span,b,strong,em,i,a,code,summary,
+    h1,h2,h3,h4,h5,h6,figcaption,.muted,.hint,.description,.subtitle,
+    .field-label,.field-value,.value,.data-value,.result-meta,.count){
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  text-shadow:none!important;-webkit-text-fill-color:currentColor!important;
+}
+body.theme-dark #workspace :where(.service-rate-group,.service-rate-heading,
+  .service-rate-scroll,.service-rate-table,.service-rate-table thead,
+  .service-rate-table tbody,.service-rate-table tr,.service-rate-table th,
+  .service-rate-table td){
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+}
+body.theme-dark #workspace .service-rate-table td,
+body.theme-dark #workspace .service-rate-table td b{
+  color:#edf4fc!important;-webkit-text-fill-color:#edf4fc!important;
+}
+body.theme-dark #workspace .service-rate-table td small{
+  color:#c5d2e1!important;-webkit-text-fill-color:#c5d2e1!important;
+  opacity:1!important;font-weight:500!important;
+}
+body.theme-dark #workspace .service-rate-table th{
+  color:#f0f5fb!important;-webkit-text-fill-color:#f0f5fb!important;
+}
+body.theme-dark #workspace .service-rate-heading h3{
+  color:#f4f7fc!important;-webkit-text-fill-color:#f4f7fc!important;
+}
+body.theme-dark #workspace .service-rate-heading span{
+  color:#d7e4f1!important;-webkit-text-fill-color:#d7e4f1!important;
+}
+body.theme-dark #workspace .rate-value{
+  color:#91d0ff!important;-webkit-text-fill-color:#91d0ff!important;
+}
+body.theme-dark #workspace .rate-paid{
+  color:#8ce6c7!important;-webkit-text-fill-color:#8ce6c7!important;
+}
+body.theme-dark #workspace :where(.resultcard,.modelpanel,.detailrow,
+  .warranty-status,.service-card,.center-card,.directory-card,
+  .service-rate-group,.empty),
+body.theme-dark #knowledgeWorkspace :where(.kb-sidebar,.kb-content,.kb-record,
+  .kb-global-result,.fls-topic-card),
+body.theme-dark #dqmWorkspace :where(.dqm-toolbar,.dqm-card,.dqm-lang),
+body.theme-dark #maintenanceWorkspace :where(.maintenance-card,.maintenance-panel,
+  .maintenance-content){
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+}
+body.theme-dark :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace)
+  :where(p,small,label,li,td,th,.muted,.hint,.description,.subtitle,
+    .field-label,.result-meta,.count){
+  color:#c5d2e1;-webkit-text-fill-color:currentColor!important;
+}
+body.theme-dark :is(#workspace,#knowledgeWorkspace,#dqmWorkspace,#maintenanceWorkspace)
+  :where(h1,h2,h3,h4,h5,h6,b,strong,.value,.field-value,.data-value){
+  opacity:1!important;filter:none!important;text-shadow:none!important;
+}
