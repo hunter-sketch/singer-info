@@ -3545,3 +3545,50 @@ body.theme-dark #dqmWorkspace .dqm-toolbar input,body.theme-dark #dqmWorkspace .
  #dqmWorkspace #dqmCount{white-space:normal}
  #dqmWorkspace .dqm-card{padding:13px}
 }
+
+
+/* Original Singer Info service rate and directory presentation */
+.service-rate-note{display:inline-flex;align-items:center;padding:9px 14px;border-radius:9px;background:#eaf2ff;color:#254d84;font-size:12px;font-weight:800;letter-spacing:.25px}
+.service-rate-group{margin:0 0 22px;border:1px solid #dce5ef;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 7px 22px rgba(20,42,72,.06)}
+.service-rate-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;background:linear-gradient(100deg,#edf4ff,#f5f7fc);border-bottom:1px solid #dce5ef}
+.service-rate-heading h3{margin:0;color:#1b3558;font-size:17px;font-weight:850}
+.service-rate-heading span{font-size:11px;font-weight:800;color:#536a88;background:#fff;border:1px solid #d8e2ee;border-radius:30px;padding:6px 10px}
+.service-rate-scroll{width:100%;overflow-x:auto}
+.service-rate-table{width:100%;border-collapse:collapse;min-width:590px;color:#25364b}
+.service-rate-table th{padding:13px 17px;text-align:left;background:#f3f6fb;color:#314865;font-size:12px;font-weight:850;border-bottom:1px solid #dce5ef}
+.service-rate-table th:nth-child(2),.service-rate-table th:nth-child(3),.service-rate-table td:nth-child(2),.service-rate-table td:nth-child(3){text-align:right;white-space:nowrap}
+.service-rate-table td{padding:13px 17px;border-bottom:1px solid #e8edf3;font-size:14px;line-height:1.55;vertical-align:middle}
+.service-rate-table tbody tr:last-child td{border-bottom:0}
+.service-rate-table tbody tr:hover{background:#f8fbff}
+.service-rate-table td:first-child{font-weight:600;color:#25364b}
+.service-rate-table td small{display:block;margin-top:4px;color:#6a7b90;font-size:11px;font-weight:500}
+.rate-value{font-weight:850;color:#174f91;font-variant-numeric:tabular-nums}
+.rate-paid{font-weight:750;color:#087b68;font-variant-numeric:tabular-nums}
+#workspace:has(.service-rate-group) .toolbar{margin-bottom:13px}
+#workspace:has(.service-rate-group) .fieldsearch{min-height:48px}
+.directory-card{padding:18px 19px;margin-bottom:13px;border:1px solid #dce5ef;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(20,42,72,.05);transition:transform .16s ease,box-shadow .16s ease}
+.directory-card:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(20,42,72,.09)}
+.directory-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#64758b;font-size:11px;font-weight:750}
+.directory-code{display:inline-flex;padding:6px 10px;border-radius:7px;background:#e8f2ff;color:#20528e;font-size:12px;font-weight:900;letter-spacing:.5px}
+.directory-card h3{font-size:16px;line-height:1.45;margin:0 0 8px;color:#1c3049;font-weight:850}
+.directory-address,.directory-bangla{font-size:13px;line-height:1.7;margin:0;color:#42566f}
+.directory-bangla{margin-top:8px;padding-top:8px;border-top:1px solid #edf0f4;color:#56667b}
+body.theme-dark .service-rate-group,body.theme-dark .directory-card{background:#111e30;border-color:#2a4059}
+body.theme-dark .service-rate-heading{background:linear-gradient(100deg,#1b2d45,#17263a);border-color:#2a4059}
+body.theme-dark .service-rate-heading h3,body.theme-dark .directory-card h3{color:#edf5ff}
+body.theme-dark .service-rate-heading span{background:#18283c;border-color:#344a64;color:#c2d2e5}
+body.theme-dark .service-rate-table{color:#dce8f6}
+body.theme-dark .service-rate-table th{background:#1a2a40;color:#d7e5f5;border-color:#2a4059}
+body.theme-dark .service-rate-table td,body.theme-dark .directory-bangla{border-color:#293d55;color:#d5e1ef}
+body.theme-dark .service-rate-table td:first-child{color:#e7f0fb}
+body.theme-dark .service-rate-table tbody tr:hover{background:#18283c}
+body.theme-dark .service-rate-table td small,body.theme-dark .directory-address{color:#b5c5d8}
+body.theme-dark .service-rate-note{background:#1b3655;color:#cde4ff}
+body.theme-dark .directory-code{background:#1c3858;color:#cce4ff}
+@media(max-width:650px){
+ .service-rate-heading{padding:13px 14px}
+ .service-rate-heading h3{font-size:15px}
+ .service-rate-table td{padding:11px 12px;font-size:13px}
+ .directory-card{padding:15px}
+ .directory-card-top{align-items:flex-start;flex-direction:column;gap:7px}
+}
