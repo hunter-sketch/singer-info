@@ -4688,3 +4688,125 @@ body.theme-dark #maintenanceWorkspace .si-underdev-sign{
   border-color:#ffb32c!important;background:linear-gradient(145deg,#ffdc66,#f39b13)!important;color:#17243a!important;
 }
 body.theme-dark #maintenanceWorkspace .si-underdev-cone{border-bottom-color:#ff941c!important}
+
+
+/* ==========================================================
+   ADMIN ACCESS + LOGIN MOTION + INITIAL WEBSITE ENTRANCE
+   Compact admin shortcut, polished dialog and subtle one-time
+   entrance motion. Respects reduced-motion accessibility.
+   ========================================================== */
+.si-sidebar .sidebar-admin-access{
+  min-height:58px!important;padding:8px 10px!important;gap:10px!important;
+  border-radius:12px!important;border-color:#d6dee8!important;
+  background:#fff!important;color:#26364a!important;
+  box-shadow:0 3px 10px rgba(26,43,65,.07)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease!important;
+}
+.si-sidebar .sidebar-admin-access:hover{
+  transform:translateY(-2px)!important;border-color:#c77a86!important;
+  background:#fffafa!important;box-shadow:0 7px 17px rgba(120,36,50,.11)!important;
+}
+.si-sidebar .sidebar-admin-icon{
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  border-radius:10px!important;display:grid!important;place-items:center!important;
+  background:#fbecef!important;color:#a52a3a!important;
+  border:1px solid #f0d4d9!important;font-size:0!important;
+}
+.si-sidebar .sidebar-admin-icon svg{
+  display:block!important;width:19px!important;height:19px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.si-sidebar .sidebar-admin-copy{gap:3px!important}
+.si-sidebar .sidebar-admin-copy b{
+  color:#253449!important;font-size:13px!important;font-weight:800!important;
+  letter-spacing:.005em!important;line-height:1.25!important;
+}
+.si-sidebar .sidebar-admin-copy small{
+  color:#596a7f!important;font-size:10.5px!important;font-weight:600!important;
+  line-height:1.35!important;letter-spacing:.005em!important;
+}
+.si-sidebar .sidebar-admin-arrow{
+  color:#a52a3a!important;font-size:19px!important;font-weight:700!important;
+  transition:transform .2s ease!important;
+}
+.si-sidebar .sidebar-admin-access:hover .sidebar-admin-arrow{transform:translateX(3px)}
+body.theme-dark .si-sidebar .sidebar-admin-access{
+  background:linear-gradient(135deg,#142b46,#10223a)!important;
+  border-color:#36516f!important;color:#edf4fc!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.22)!important;
+}
+body.theme-dark .si-sidebar .sidebar-admin-access:hover{
+  background:linear-gradient(135deg,#1a395b,#142b46)!important;
+  border-color:#638bb3!important;box-shadow:0 8px 19px rgba(0,0,0,.3)!important;
+}
+body.theme-dark .si-sidebar .sidebar-admin-icon{
+  background:#263d59!important;border-color:#405b78!important;color:#ff9aaa!important;
+}
+body.theme-dark .si-sidebar .sidebar-admin-copy b{color:#f1f6fc!important}
+body.theme-dark .si-sidebar .sidebar-admin-copy small{color:#c0cede!important}
+body.theme-dark .si-sidebar .sidebar-admin-arrow{color:#ff9aaa!important}
+
+/* Modal backdrop and dialog animate only when opened. */
+.admin-modal:not(.hidden){
+  animation:si-admin-backdrop-in .24s ease-out both!important;
+  background:rgba(5,13,27,.72)!important;
+  -webkit-backdrop-filter:blur(7px)!important;backdrop-filter:blur(7px)!important;
+}
+.admin-modal:not(.hidden) .admin-dialog{
+  transform-origin:center center;
+  animation:si-admin-dialog-in .38s cubic-bezier(.2,.85,.25,1.12) both!important;
+  border-radius:20px!important;
+}
+.admin-modal:not(.hidden) .admin-head{margin-bottom:2px}
+.admin-modal:not(.hidden) .admin-login{
+  animation:si-admin-content-in .42s .07s ease-out both;
+}
+.admin-modal:not(.hidden) .admin-login input{
+  min-height:45px!important;border-radius:11px!important;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+.admin-modal:not(.hidden) .admin-login input:focus{
+  outline:0!important;border-color:#2d91b9!important;
+  box-shadow:0 0 0 4px rgba(45,145,185,.14)!important;
+}
+.admin-modal:not(.hidden) .admin-login #adminSignIn{
+  min-height:45px!important;border-radius:11px!important;
+  background:linear-gradient(110deg,#a51f32,#c7354b)!important;
+  box-shadow:0 7px 17px rgba(165,31,50,.2)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.admin-modal:not(.hidden) .admin-login #adminSignIn:hover{
+  transform:translateY(-1px);filter:brightness(1.06);
+  box-shadow:0 10px 22px rgba(165,31,50,.26)!important;
+}
+.admin-modal:not(.hidden) .admin-login .admin-back-btn{
+  min-height:42px!important;border-radius:11px!important;
+}
+@keyframes si-admin-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes si-admin-dialog-in{
+  from{opacity:0;transform:translateY(18px) scale(.965);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes si-admin-content-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* A restrained entrance on the main site, not on every workspace switch. */
+.si-sidebar{animation:si-site-sidebar-in .55s cubic-bezier(.2,.7,.25,1) both}
+main{animation:si-site-main-in .65s cubic-bezier(.2,.7,.25,1) both}
+@keyframes si-site-sidebar-in{
+  from{opacity:0;transform:translateX(-12px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes si-site-main-in{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .si-sidebar,main,.admin-modal:not(.hidden),.admin-modal:not(.hidden) .admin-dialog,
+  .admin-modal:not(.hidden) .admin-login{animation:none!important}
+  .si-sidebar .sidebar-admin-access,.si-sidebar .sidebar-admin-arrow,
+  .admin-modal:not(.hidden) .admin-login input,.admin-modal:not(.hidden) .admin-login #adminSignIn{transition:none!important}
+}
