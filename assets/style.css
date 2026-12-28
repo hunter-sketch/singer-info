@@ -4154,3 +4154,198 @@ body:not(.theme-dark) main :where(.shop-meta-item b,.shop-address-assigned b,.sh
  .si-sidebar #nav .nav{min-height:46px!important;padding:6px 9px!important}
  .si-sidebar #nav .nav .nav-icon{width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px!important}
 }
+
+
+/* =========================================================
+   DARK THEME AUDIT — PASS 1
+   Restore readable contrast for workspace data, tables,
+   agent portals and admin controls without changing the
+   saturated dashboard cards or existing brand accents.
+   ========================================================= */
+body.theme-dark{
+  --workspace-surface:#111f33;
+  --workspace-soft:#172a40;
+  --workspace-input:#0c1929;
+  --workspace-text:#edf4fc;
+  --workspace-muted:#b7c6d8;
+  --workspace-border:#344b65;
+}
+body.theme-dark #workspace,
+body.theme-dark #knowledgeWorkspace,
+body.theme-dark #dqmWorkspace,
+body.theme-dark #maintenanceWorkspace,
+body.theme-dark #agentChoiceWorkspace,
+body.theme-dark #agentDeskWorkspace,
+body.theme-dark #agentRosterWorkspace,
+body.theme-dark #agentRosterLoginWorkspace{
+  color:#e8f0fa;
+}
+body.theme-dark #workspace :where(.resultcard,.modelpanel,.detailrow,.warranty-status,.service-card,.center-card,.directory-card,.service-rate-group,.empty),
+body.theme-dark #knowledgeWorkspace :where(.kb-sidebar,.kb-content,.kb-record,.kb-global-result,.fls-topic-card),
+body.theme-dark #dqmWorkspace :where(.dqm-toolbar,.dqm-card,.dqm-lang),
+body.theme-dark #maintenanceWorkspace :where(.maintenance-card,.maintenance-panel,.maintenance-content),
+body.theme-dark :where(.agent-choice-card,.agent-login-card,.agent-desk-head,.agent-link-card,.agent-roster-head,.agent-roster-empty,.si-agent-entry,.si-agent-main-option,.agent-session,.agent-roster-placeholder){
+  background:linear-gradient(155deg,#172b43,#112137)!important;
+  color:#edf4fc!important;
+  border-color:#344d68!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+}
+body.theme-dark #workspace :where(h1,h2,h3,h4,h5,h6,b,strong,.value,.field-value,.data-value,.resulthead b,.paneltop h3),
+body.theme-dark #knowledgeWorkspace :where(h1,h2,h3,h4,h5,h6,b,strong,.kb-side-title,.kb-global-title b,.kb-global-result h4,.kb-record-field span,.fls-topic-card h3),
+body.theme-dark #dqmWorkspace :where(h1,h2,h3,h4,h5,h6,b,strong,.dqm-card-head b,.dqm-message),
+body.theme-dark #maintenanceWorkspace :where(h1,h2,h3,h4,h5,h6,b,strong),
+body.theme-dark :where(.agent-choice-card>b,.agent-login-card h1,.agent-desk-head h1,.agent-link-card>b,.agent-roster-head h1,.agent-roster-empty h2,.si-agent-entry .si-card-head h2,.si-agent-main-copy b){
+  color:#f2f7fd!important;
+  -webkit-text-fill-color:#f2f7fd!important;
+}
+body.theme-dark #workspace :where(p,small,label,li,dt,dd,figcaption,.muted,.hint,.description,.count,.paneltop small,.detailrow b,.directory-card-top),
+body.theme-dark #knowledgeWorkspace :where(p,small,label,li,.muted,.hint,.kb-record-field b,.kb-result-fields b,.kb-global-status,.kb-global-title div span,.fls-card-label),
+body.theme-dark #dqmWorkspace :where(p,small,label,li,.muted,.hint,.dqm-lang small),
+body.theme-dark #maintenanceWorkspace :where(p,small,label,li,.muted,.hint),
+body.theme-dark :where(.agent-choice-card>small,.agent-login-card>p,.agent-desk-head p,.agent-link-card small,.agent-roster-head p,.agent-roster-empty>p,.agent-session span,.agent-desk-footer,.si-agent-entry-note,.si-agent-main-copy small){
+  color:#b8c8da!important;
+  -webkit-text-fill-color:#b8c8da!important;
+  opacity:1!important;
+}
+body.theme-dark #workspace :where(input,textarea,select),
+body.theme-dark #knowledgeWorkspace :where(input,textarea,select),
+body.theme-dark #dqmWorkspace :where(input,textarea,select),
+body.theme-dark #maintenanceWorkspace :where(input,textarea,select),
+body.theme-dark .admin-dialog :where(input,textarea,select),
+body.theme-dark .admin-modal :where(input,textarea,select),
+body.theme-dark .admin-panel :where(input,textarea,select){
+  background:#0c1929!important;
+  color:#f0f6fd!important;
+  border:1px solid #3a536e!important;
+  caret-color:#7dd3fc;
+}
+body.theme-dark :where(input,textarea,select)::placeholder{
+  color:#91a7bd!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#91a7bd!important;
+}
+body.theme-dark #workspace :where(input,textarea,select):focus,
+body.theme-dark #knowledgeWorkspace :where(input,textarea,select):focus,
+body.theme-dark #dqmWorkspace :where(input,textarea,select):focus,
+body.theme-dark .admin-dialog :where(input,textarea,select):focus{
+  border-color:#54b9d0!important;
+  outline:2px solid rgba(84,185,208,.22)!important;
+  outline-offset:1px;
+}
+body.theme-dark #workspace table,
+body.theme-dark #workspace .service-rate-table{
+  background:#111f33!important;
+  color:#e7f0fa!important;
+  border-color:#344b65!important;
+}
+body.theme-dark #workspace table thead th,
+body.theme-dark #workspace .service-rate-table th{
+  background:#20364f!important;
+  color:#dceafa!important;
+  border-color:#3a526c!important;
+}
+body.theme-dark #workspace table tbody td,
+body.theme-dark #workspace .service-rate-table td{
+  background:transparent!important;
+  color:#d6e2ef!important;
+  border-color:#30465e!important;
+}
+body.theme-dark #workspace table tbody tr:nth-child(even){
+  background:#172a40!important;
+}
+body.theme-dark #workspace table tbody tr:hover,
+body.theme-dark #workspace .service-rate-table tbody tr:hover{
+  background:#203b55!important;
+}
+body.theme-dark #workspace .service-rate-heading{
+  background:linear-gradient(100deg,#20364f,#182b42)!important;
+  border-color:#3a526c!important;
+}
+body.theme-dark #workspace .service-rate-heading h3,
+body.theme-dark #workspace .directory-card h3{
+  color:#f0f6fd!important;
+}
+body.theme-dark #workspace .service-rate-heading span,
+body.theme-dark #workspace .directory-code{
+  background:#203d5a!important;
+  border-color:#42627e!important;
+  color:#c8e8ff!important;
+}
+body.theme-dark #workspace .service-rate-table td small,
+body.theme-dark #workspace .directory-address,
+body.theme-dark #workspace .directory-bangla{
+  color:#b6c7d9!important;
+}
+body.theme-dark #workspace .rate-value{color:#82c5ff!important}
+body.theme-dark #workspace .rate-paid{color:#75dfbd!important}
+body.theme-dark #workspace .service-rate-note{
+  background:#193c55!important;
+  border-color:#315c78!important;
+  color:#cce9fb!important;
+}
+body.theme-dark #workspace .warranty-status small,
+body.theme-dark #workspace .datebox label,
+body.theme-dark #workspace .datebox div{
+  color:#c2d1e1!important;
+}
+body.theme-dark #workspace .datebox{
+  background:#172d44!important;
+  border:1px solid #344f69!important;
+}
+body.theme-dark #workspace .datebox input{
+  background:#0c1929!important;
+  color:#edf4fc!important;
+  border-color:#3a536e!important;
+}
+body.theme-dark .agent-choice-card:hover,
+body.theme-dark .agent-link-card:hover,
+body.theme-dark .si-agent-main-option:hover{
+  background:linear-gradient(145deg,#1c3550,#152a40)!important;
+  border-color:#5793bd!important;
+}
+body.theme-dark .agent-choice-icon,
+body.theme-dark .agent-link-icon,
+body.theme-dark .si-agent-main-icon{
+  background:#203d59!important;
+  color:#8bd5f0!important;
+  border-color:#3b5d7a!important;
+}
+body.theme-dark .si-agent-main-option.roster .si-agent-main-icon{
+  background:#1d443d!important;color:#8de0c0!important;
+}
+body.theme-dark .si-agent-main-copy small{color:#b8c8da!important}
+body.theme-dark .si-agent-main-arrow{color:#8dcaff!important}
+body.theme-dark .si-agent-main-option.roster .si-agent-main-arrow{color:#8de0c0!important}
+body.theme-dark .si-agent-entry-note{
+  background:#1a3048!important;
+  border-color:#354e68!important;
+  color:#c1d2e3!important;
+}
+body.theme-dark .agent-roster-status{
+  background:#3b321e!important;
+  border-color:#6b5930!important;
+  color:#f4d58a!important;
+}
+body.theme-dark .admin-dialog,
+body.theme-dark .admin-modal,
+body.theme-dark .admin-panel,
+body.theme-dark .admin-content,
+body.theme-dark .admin-controls,
+body.theme-dark .admin-table-wrap{
+  background:#111f33!important;
+  color:#eaf2fb!important;
+  border-color:#344b65!important;
+}
+body.theme-dark .admin-controls :where(label,small,p,th,td),
+body.theme-dark .admin-table-wrap :where(th,td){
+  color:#c5d3e2!important;
+}
+body.theme-dark .admin-table-wrap table thead th{
+  background:#20364f!important;color:#e4effa!important;
+}
+body.theme-dark .admin-table-wrap table tbody td{
+  background:transparent!important;color:#d2deeb!important;
+  border-color:#30465e!important;
+}
+body.theme-dark .admin-table-wrap table tbody tr:nth-child(even){background:#172a40!important}
+body.theme-dark .admin-table-wrap table tbody tr:hover{background:#203b55!important}
