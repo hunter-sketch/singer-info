@@ -123,6 +123,12 @@ function render(){
  if(view==='service-charge'){
   const source=DB.sheets?.['Service Charge']?.rows||[];
   const q=clean($('#sectionSearch').value).toLowerCase();
+  const amount=value=>{
+   const raw=clean(value).replace(/[৳,\\s]/g,'');
+   if(!raw||!/^\\d+(?:\\.\\d+)?$/.test(raw))return null;
+   const n=Number(raw);return Number.isFinite(n)?n:null;
+  };
+  const money=value=>{const n=amount(value);return n===null?'—':n.toLocaleString('en-BD')};
   let category=clean(source[0]?.[0])||'Service Charge',items=[];
   const groups=[];
   source.forEach((r,index)=>{
@@ -131,14 +137,17 @@ function render(){
     if(items.length)groups.push({category,items});
     category=clean(r.find(Boolean))||'Service Charge';items=[];return;
    }
-   const row={serial:r[0],product:r[1]||category,job:r[2]||'',customer:r[3]??'',paid:r[4]??'',note:r[5]||'',category};
-   if([row.serial,row.product,row.job,row.customer,row.paid,row.note,category].join(' ').toLowerCase().includes(q))items.push(row);
+   const customer=amount(r[3]),paid=amount(r[4]);
+   // Hide rows that contain no usable charge values instead of displaying ৳ NaN.
+   if(customer===null&&paid===null)return;
+   const row={serial:r[0],product:r[1]||category,job:r[2]||'',customer,paid,note:r[5]||'',category};
+   if([row.serial,row.product,row.job,r[3],r[4],row.note,category].join(' ').toLowerCase().includes(q))items.push(row);
   });
   if(items.length)groups.push({category,items});
   const total=groups.reduce((n,g)=>n+g.items.length,0);
   $('#count').textContent=total.toLocaleString()+' service rates';
   $('#filters').innerHTML='<span class="service-rate-note">Management Approved Service Rates · 2025</span>';
-  $('#results').innerHTML=groups.map(g=>'<section class="service-rate-group"><div class="service-rate-heading"><h3>'+esc(g.category)+'</h3><span>'+g.items.length+' rates</span></div><div class="service-rate-scroll"><table class="service-rate-table"><thead><tr><th>Job description</th><th>Customer rate (with VAT)</th><th>Paid job</th></tr></thead><tbody>'+g.items.map(x=>'<tr><td><b>'+esc(x.job)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</td><td><span class="rate-value">৳ '+Number(x.customer).toLocaleString('en-BD')+'</span></td><td><span class="rate-paid">৳ '+Number(x.paid).toLocaleString('en-BD')+'</span></td></tr>').join('')+'</tbody></table></div></section>').join('')||'<div class="empty">No matching service rate found.</div>';
+  $('#results').innerHTML=groups.map(g=>'<section class="service-rate-group"><div class="service-rate-heading"><h3>'+esc(g.category)+'</h3><span>'+g.items.length+' rates</span></div><div class="service-rate-scroll"><table class="service-rate-table"><thead><tr><th>Job description</th><th>Customer rate (with VAT)</th><th>Paid job</th></tr></thead><tbody>'+g.items.map(x=>'<tr><td><b>'+esc(x.job)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</td><td><span class="rate-value">'+(x.customer===null?'—':'৳ '+money(x.customer))+'</span></td><td><span class="rate-paid">'+(x.paid===null?'—':'৳ '+money(x.paid))+'</span></td></tr>').join('')+'</tbody></table></div></section>').join('')||'<div class="empty">No matching service rate found.</div>';
   $('#pagination').innerHTML='';return;
  }
  if(view==='shop-address'||view==='shop-codes'){
