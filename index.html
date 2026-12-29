@@ -47,6 +47,105 @@ body.agent-id-locked #agentRosterLoginWorkspace>.agent-id-login-shell{min-height
 body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{width:min(100%,420px);margin:0}
 body.agent-id-locked #agentRosterLoginWorkspace .agent-portal-foot{display:none!important}
 body.agent-id-locked #agentRosterLoginWorkspace .agent-portal-back{display:none!important}
+
+/* Centered, polished Agent ID login card */
+body.agent-id-locked{
+ background:radial-gradient(ellipse at 50% 35%,#e8f1ff 0%,#f4f7fc 48%,#e9eef7 100%)!important;
+}
+body.theme-dark.agent-id-locked{
+ background:radial-gradient(ellipse at 50% 35%,#172b43 0%,#0b1524 52%,#080f1b 100%)!important;
+}
+body.agent-id-locked main{
+ width:100%!important;min-height:100svh!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:24px!important;box-sizing:border-box!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace{
+ width:100%!important;min-height:100svh!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:24px 0!important;box-sizing:border-box!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace>.agent-id-login-shell{
+ width:100%!important;min-height:0!important;max-width:460px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0 auto!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(100%,420px)!important;box-sizing:border-box!important;
+ padding:42px 38px 38px!important;margin:0!important;
+ border:1px solid rgba(148,163,184,.28)!important;border-radius:26px!important;
+ background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(246,249,255,.96))!important;
+ box-shadow:0 24px 70px rgba(25,48,82,.16),0 5px 16px rgba(25,48,82,.07)!important;
+ text-align:center!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card:before{
+ content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:5px;
+ background:linear-gradient(90deg,#2878e8,#6556d9,#36b8c5)!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-portal-mark{
+ width:64px!important;height:64px!important;margin:0 auto 20px!important;
+ display:grid!important;place-items:center!important;border-radius:20px!important;
+ background:linear-gradient(135deg,#2168d9,#6555d8)!important;color:#fff!important;
+ font-size:30px!important;font-weight:900!important;
+ box-shadow:0 9px 22px rgba(59,91,202,.25)!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-portal-eyebrow{
+ margin-bottom:9px!important;color:#526f9c!important;letter-spacing:2px!important;
+ font-size:10px!important;font-weight:850!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card h1{
+ margin:0 0 8px!important;color:#172b49!important;font-size:29px!important;
+ font-weight:850!important;letter-spacing:-.7px!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card>p{
+ margin:0 0 28px!important;color:#718096!important;font-size:13px!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginForm{
+ display:flex!important;flex-direction:column!important;gap:11px!important;text-align:left!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginForm label{
+ color:#344761!important;font-size:12px!important;font-weight:800!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterIdInput{
+ width:100%!important;min-height:52px!important;box-sizing:border-box!important;
+ padding:0 15px!important;border:1px solid #d5deeb!important;border-radius:12px!important;
+ background:#fff!important;color:#182b45!important;font-size:15px!important;outline:none!important;
+ transition:border-color .18s,box-shadow .18s!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterIdInput:focus{
+ border-color:#5284e8!important;box-shadow:0 0 0 4px rgba(82,132,232,.13)!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginForm button{
+ min-height:52px!important;margin-top:7px!important;border:0!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#2468df,#6254d8)!important;color:#fff!important;
+ font-size:14px!important;font-weight:850!important;letter-spacing:.2px!important;
+ box-shadow:0 8px 18px rgba(66,91,199,.22)!important;cursor:pointer!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginForm button:hover{
+ filter:brightness(1.06)!important;transform:translateY(-1px)!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginMessage{
+ min-height:16px!important;text-align:center!important;color:#d04455!important;font-size:11px!important;
+}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
+ background:linear-gradient(155deg,#182a40,#122237)!important;
+ border-color:#304762!important;box-shadow:0 25px 75px rgba(0,0,0,.38)!important;
+}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace .agent-login-card h1{color:#f2f7ff!important}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace .agent-login-card>p{color:#a9bad0!important}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace .agent-portal-eyebrow{color:#8fb8f5!important}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace #agentRosterLoginForm label{color:#c9d7e8!important}
+body.theme-dark.agent-id-locked #agentRosterLoginWorkspace #agentRosterIdInput{
+ background:#0c1929!important;color:#f2f7ff!important;border-color:#38516d!important;
+}
+@media(max-width:520px){
+ body.agent-id-locked main{padding:18px!important}
+ body.agent-id-locked #agentRosterLoginWorkspace{padding:18px 0!important}
+ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{padding:34px 24px 28px!important;border-radius:22px!important}
+ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card h1{font-size:26px!important}
+}
+
 </style>
 </head>
 <body>
