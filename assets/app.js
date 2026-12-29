@@ -834,7 +834,7 @@ function init(){
    if(error){alert(error.message);return}
    headers=type==='singerbd_product'?['id','singerbd_sku','model_name','material_name','warranty','category','brand','product_url','source_payload']:['id','record_type','source_id','payload'];
    rows=data.map(r=>headers.map(k=>r[k]));
-   const csv=[headers.join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\\r\\n');
+   const csv=[headers.join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n');
    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='singer-info-'+type+'.csv';link.click();URL.revokeObjectURL(link.href);
   }
   async function importCsv(file){
