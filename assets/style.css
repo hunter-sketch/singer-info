@@ -5468,3 +5468,27 @@ body.theme-dark .roster-logout{background:#1b3851;border-color:#3a607d;color:#e3
 .service-directory-arrow{margin-left:auto;color:var(--muted,#71829a);font-size:21px}
 @keyframes serviceDirectoryPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.service-directory-dialog{padding:20px;border-radius:20px}.service-directory-modal-head h2{font-size:21px}.service-directory-option{padding:12px}}
+
+
+/* Agent Roster — dark theme surfaces and spreadsheet canvas */
+body.theme-dark #agentRosterWorkspace{background:transparent!important;color:#edf5ff!important}
+body.theme-dark #agentRosterWorkspace .roster-summary-scroll,
+body.theme-dark #agentRosterWorkspace .roster-table-scroll{background:#0d1b2d!important;border-color:#38516c!important}
+body.theme-dark #agentRosterWorkspace .roster-summary{background:#14263c!important;color:#e8f1fb!important}
+body.theme-dark #agentRosterWorkspace .roster-summary th,
+body.theme-dark #agentRosterWorkspace .roster-summary td{background:#14263c!important;color:#e5eef8!important;border-color:#40536a!important}
+body.theme-dark #agentRosterWorkspace .roster-summary thead th{background:#244b72!important;color:#fff!important}
+body.theme-dark #agentRosterWorkspace .roster-summary tbody th{background:#1b3049!important;color:#e8f1fb!important}
+body.theme-dark #agentRosterWorkspace .roster-summary tbody tr:nth-last-child(2) th,
+body.theme-dark #agentRosterWorkspace .roster-summary tbody tr:nth-last-child(2) td{background:#203b55!important;color:#f2f7fd!important}
+body.theme-dark #agentRosterWorkspace .roster-summary tbody tr:last-child th,
+body.theme-dark #agentRosterWorkspace .roster-summary tbody tr:last-child td{background:#493b35!important;color:#fff0e7!important}
+body.theme-dark #agentRosterWorkspace .roster-grid{background:#12243a!important;color:#e8f1fb!important}
+body.theme-dark #agentRosterWorkspace .roster-grid th,
+body.theme-dark #agentRosterWorkspace .roster-grid td{background:#14263c;color:#e5eef8;border-color:#526174!important}
+body.theme-dark #agentRosterWorkspace .roster-grid thead th{background:#244b72!important;color:#fff!important}
+body.theme-dark #agentRosterWorkspace .roster-grid thead .roster-fixed-head{background:#1b3b5d!important}
+body.theme-dark #agentRosterWorkspace .roster-grid thead .roster-week-head{background:#244b72!important}
+body.theme-dark #agentRosterWorkspace .roster-grid tbody tr:nth-child(even) td{background:#1a3048!important}
+body.theme-dark #agentRosterWorkspace .roster-grid .roster-off{background:#087d49!important;color:#fff!important}
+body.theme-dark #agentRosterWorkspace .roster-grid .roster-late{background:#653342!important;color:#ffe6ec!important}
