@@ -796,7 +796,7 @@ function init(){
     const result=await sb.from('app_records').update({payload,updated_at:new Date().toISOString()}).eq('id',editingRecord.id);error=result.error;
    }
    if(submit)submit.disabled=false;if(error){el('adminEditMessage').textContent=error.message;return}
-   closeEdit();await loadAdminRecords();if(editedType!=='singerbd_product')await loadLiveFinderData(true);
+   closeEdit();await loadAdminRecords();if(editedType==='dqm')await loadLiveDqmData(true);else if(editedType==='model'||editedType==='warranty')await loadLiveFinderData(true);
   };
   async function addRecord(){
    const type=el('adminType').value;
@@ -859,7 +859,7 @@ function init(){
    if(error){alert('Import paused safely after '+inserted+' new rows. '+skipped+' existing rows were skipped. Fix the reported issue and run the same CSV again; already imported source IDs will be skipped. Error: '+error.message);return}
    inserted+=Math.min(100,records.length-i);
   }
-  alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();await loadLiveFinderData(true);
+  alert('Import complete. Added '+inserted+' rows; skipped '+skipped+' already imported rows.');await loadAdminRecords();if(el('adminType').value==='dqm')await loadLiveDqmData(true);else if(['model','warranty'].includes(el('adminType').value))await loadLiveFinderData(true);
  }
  el('adminEditClose').onclick=closeEdit;el('adminEditCancel').onclick=closeEdit;
  el('adminAccountToggle').onclick=()=>el('adminAccountMenu')?.classList.toggle('hidden');
