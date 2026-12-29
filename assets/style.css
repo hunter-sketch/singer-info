@@ -5446,3 +5446,25 @@ body.theme-dark .roster-toolbar h2{color:#f0f6ff}
 body.theme-dark .roster-toolbar p,body.theme-dark .roster-table-heading small,body.theme-dark .roster-table-heading>span,body.theme-dark .roster-update-note{color:#b6c8da}
 body.theme-dark .roster-logout{background:#1b3851;border-color:#3a607d;color:#e3f3ff}
 @media(max-width:650px){#agentRosterWorkspace{padding:16px 9px 30px}.roster-toolbar{align-items:flex-start;padding:13px;flex-direction:column}.roster-table-heading{align-items:flex-start;flex-direction:column}.roster-grid{min-width:1400px}}
+
+/* Service Directory category picker */
+.service-directory-modal{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:rgba(7,18,36,.62);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.service-directory-modal.hidden{display:none!important}
+.service-directory-dialog{width:min(100%,520px);padding:26px;border:1px solid rgba(148,174,210,.35);border-radius:24px;background:var(--card,#fff);color:var(--text,#18304f);box-shadow:0 24px 80px rgba(0,0,0,.28);animation:serviceDirectoryPop .18s ease-out}
+.service-directory-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.service-directory-eyebrow{font-size:9px;font-weight:850;letter-spacing:1.7px;color:#3985df}
+.service-directory-modal-head h2{margin:6px 0 3px;font-size:24px;line-height:1.2}
+.service-directory-modal-head p{margin:0;color:var(--muted,#71829a);font-size:13px}
+.service-directory-close{width:34px;height:34px;flex:0 0 34px;border:0;border-radius:50%;background:var(--surface,#edf2f8);color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.service-directory-options{display:grid;gap:11px}
+.service-directory-option{display:flex;align-items:center;gap:13px;width:100%;padding:14px;border:1px solid var(--line,#e2e9f2);border-radius:15px;background:var(--surface,#f8faff);color:inherit;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.service-directory-option:hover{transform:translateY(-2px);border-color:#78a9e8;box-shadow:0 8px 22px rgba(38,94,160,.12)}
+.service-directory-option-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#e8f1ff;color:#2873ce;font-size:23px;font-weight:800}
+.service-directory-option.shops .service-directory-option-icon{background:#e5f7f1;color:#14866b}
+.service-directory-option.charges .service-directory-option-icon{background:#f2eaff;color:#8853c7}
+.service-directory-option b,.service-directory-option small{display:block}
+.service-directory-option b{font-size:14px;font-weight:800}
+.service-directory-option small{margin-top:2px;color:var(--muted,#71829a);font-size:11px}
+.service-directory-arrow{margin-left:auto;color:var(--muted,#71829a);font-size:21px}
+@keyframes serviceDirectoryPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.service-directory-dialog{padding:20px;border-radius:20px}.service-directory-modal-head h2{font-size:21px}.service-directory-option{padding:12px}}
