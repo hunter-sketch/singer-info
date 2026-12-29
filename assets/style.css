@@ -5494,16 +5494,18 @@ body.theme-dark #agentRosterWorkspace .roster-grid .roster-off{background:#087d4
 body.theme-dark #agentRosterWorkspace .roster-grid .roster-late{background:#653342!important;color:#ffe6ec!important}
 
 
-/* Highlight every 11:00 PM shift as a clear red box */
+/* Theme-aware 11:00 PM shift highlight */
 #agentRosterWorkspace .roster-grid td.roster-late{
-  background:#dc2626!important;
-  color:#fff!important;
-  border:1px solid #991b1b!important;
-  font-weight:900!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  background:#fde7eb!important;
+  color:#9f2440!important;
+  border:1px solid #f2a9b8!important;
+  font-weight:850!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
 }
 body.theme-dark #agentRosterWorkspace .roster-grid td.roster-late{
-  background:#dc2626!important;
-  color:#fff!important;
-  border-color:#ff7777!important;
+  background:#653342!important;
+  color:#ffe6ec!important;
+  border:1px solid #b96a80!important;
+  font-weight:850!important;
+  box-shadow:inset 0 0 0 1px rgba(255,230,236,.10);
 }
