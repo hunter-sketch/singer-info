@@ -21,6 +21,8 @@
   body.classList.remove('nav-drawer-open');
   menu?.setAttribute('aria-expanded','false');
  };
+ // Expose the close handler for app.js page navigation.
+ window.closeMobileNav=closeMenu;
  try {
   const saved=window.localStorage.getItem('singer-info-theme');
   if(saved==='dark')body.classList.add('theme-dark');
