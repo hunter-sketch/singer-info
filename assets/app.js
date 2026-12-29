@@ -567,7 +567,7 @@ function init(){
    }
   }
   setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';
-  if(window.__singerInfoSupabase)loadLiveFinderData();
+  if(window.__singerInfoSupabase)window.loadLiveFinderData?.();
  }).catch(error=>{console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login')});
 }
 // Portal initialization runs after the Supabase client is created.
@@ -614,6 +614,8 @@ function init(){
   })();
   return finderLiveDataPromise;
  }
+ // Expose the loader to the outer portal initializer without leaking Supabase credentials.
+ window.loadLiveFinderData=loadLiveFinderData;
  async function showAdmin(){
   el('adminModal')?.classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
   const {data:{session}}=await sb.auth.getSession();
