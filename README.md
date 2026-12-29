@@ -14,4 +14,4 @@ A simple and user-friendly information portal for Singer products and customer s
 
 © 2026 Mahfuzur Rahman. All Rights Reserved.
 
-Designed & Developed by **TEAM-HUNTER**.
+Designed & Developed by **Mahfuzur Rahman**.
