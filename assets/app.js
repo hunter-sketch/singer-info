@@ -567,7 +567,7 @@ function init(){
    }
   }
   setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';
-  if(window.__singerInfoSupabase)window.loadLiveFinderData?.();
+  if(window.__singerInfoSupabase){window.loadLiveFinderData?.();window.loadLiveDqmData?.();}
  }).catch(error=>{console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login')});
 }
 // Portal initialization runs after the Supabase client is created.
@@ -595,6 +595,7 @@ function init(){
   return rows;
  }
  let finderLiveDataLoaded=false,finderLiveDataPromise=null;
+ let liveDqmLoaded=false,liveDqmPromise=null;
  async function loadLiveFinderData(force=false){
   if(finderLiveDataPromise)return finderLiveDataPromise;
   if(finderLiveDataLoaded&&!force)return;
@@ -614,8 +615,37 @@ function init(){
   })();
   return finderLiveDataPromise;
  }
- // Expose the loader to the outer portal initializer without leaking Supabase credentials.
+ async function loadLiveDqmData(force=false){
+  if(liveDqmPromise)return liveDqmPromise;
+  if(liveDqmLoaded&&!force)return;
+  liveDqmPromise=(async()=>{
+   try{
+    const rows=[];let from=0,batchSize=1000;
+    while(true){
+     const {data,error}=await sb.from('app_records').select('id,payload').eq('record_type','dqm').order('id',{ascending:true}).range(from,from+batchSize-1);
+     if(error)throw error;
+     const batch=data||[];rows.push(...batch);
+     if(batch.length<batchSize)break;
+     from+=batchSize;
+    }
+    const sheets={};
+    rows.forEach(record=>{
+     const payload=record.payload||{},name=String(payload.sheet||payload.sheetName||payload.sheet_name||'').trim();
+     if(!name||!Array.isArray(payload.row))return;
+     (sheets[name]||(sheets[name]={rows:[]})).rows.push(payload.row);
+    });
+    if(Object.keys(sheets).length){
+     DQM={sheets};DQM_CACHE=null;liveDqmLoaded=true;
+     if(view==='dqm')renderDqm();
+    }
+   }catch(e){console.warn('Live DQM data unavailable; static DQM data remains active.',e)}
+   finally{liveDqmPromise=null}
+  })();
+  return liveDqmPromise;
+ }
+ // Expose data loaders to the outer portal initializer.
  window.loadLiveFinderData=loadLiveFinderData;
+ window.loadLiveDqmData=loadLiveDqmData;
  async function showAdmin(){
   el('adminModal')?.classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
   const {data:{session}}=await sb.auth.getSession();
@@ -705,13 +735,21 @@ function init(){
    const type=el('adminType').value,q=el('adminSearch').value.trim().toLowerCase();
    let data,error;
    if(type==='singerbd_product'){
-    const result=await sb.from('singerbd_products').select('id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload,updated_at').order('id',{ascending:true}).range(0,4999);
-    data=result.data;error=result.error;
+    data=[];error=null;let from=0;
+    while(true){
+     const result=await sb.from('singerbd_products').select('id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload,updated_at').order('id',{ascending:true}).range(from,from+999);
+     if(result.error){error=result.error;break}
+     const batch=result.data||[];data.push(...batch);if(batch.length<1000)break;from+=1000;
+    }
     data=(data||[]).map(r=>({id:r.id,record_type:type,source_id:r.singerbd_sku,payload:{singerbd_sku:r.singerbd_sku,model_name:r.model_name,material_name:r.material_name,warranty:r.warranty,category:r.category,brand:r.brand,product_url:r.product_url,source_payload:r.source_payload||{}},updated_at:r.updated_at}));
     const imp=el('adminImport')?.closest('.admin-import');if(imp)imp.style.display='none';
    }else{
-    const result=await sb.from('app_records').select('id,record_type,source_id,payload,updated_at').eq('record_type',type).order('id',{ascending:true}).range(0,4999);
-    data=result.data;error=result.error;
+    data=[];error=null;let from=0;
+    while(true){
+     const result=await sb.from('app_records').select('id,record_type,source_id,payload,updated_at').eq('record_type',type).order('id',{ascending:true}).range(from,from+999);
+     if(result.error){error=result.error;break}
+     const batch=result.data||[];data.push(...batch);if(batch.length<1000)break;from+=1000;
+    }
     const imp=el('adminImport')?.closest('.admin-import');if(imp)imp.style.display='';
    }
    if(error){el('adminRecords').textContent=error.message;return}
@@ -847,6 +885,32 @@ function init(){
  window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
 })();
 
+// Live search and filter controls for all finder and DQM workspaces.
+document.addEventListener('input',event=>{
+ if(event.target.matches('#sectionSearch')){
+  page=0;render();
+ }else if(event.target.matches('#dqmSearch')){
+  dqmPage=0;renderDqm();
+ }
+});
+document.addEventListener('change',event=>{
+ if(event.target.matches('#dqmCategory')){
+  dqmPage=0;renderDqm();
+ }
+});
+document.addEventListener('click',event=>{
+ const clear=event.target.closest('#clear');
+ if(clear){event.preventDefault();const input=$('#sectionSearch');if(input){input.value='';page=0;render();input.focus()}return}
+ const dqmClear=event.target.closest('#dqmClear');
+ if(dqmClear){event.preventDefault();$('#dqmSearch').value='';$('#dqmCategory').value='';dqmPage=0;renderDqm();$('#dqmSearch').focus();return}
+ const tile=event.target.closest('[data-dqm-section]');
+ if(tile){event.preventDefault();const category=tile.dataset.dqmSection||'';$('#dqmCategory').value=category;dqmPage=0;renderDqm()}
+});
+// Dashboard Knowledge Bank shortcuts open the workspace and apply the requested category.
+window.openKnowledgeBank=(filter='all')=>{
+ setView('knowledge');
+ window.filterKnowledgeBank?.(filter);
+};
 // Route all dashboard and workspace navigation controls through the same view controller.
 document.addEventListener('click',event=>{
  const control=event.target.closest('[data-nav]');
