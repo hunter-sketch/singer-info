@@ -5412,3 +5412,37 @@ body.theme-dark .resultcard .model-code-highlight strong{
   #workspace .model-finder-search .model-search-icon{flex-basis:31px!important;width:31px!important;height:31px!important}
   #workspace .model-finder-search .model-search-icon svg{width:18px!important;height:18px!important}
 }
+
+/* Agent Roster — spreadsheet-style weekly schedule */
+#agentRosterWorkspace{width:min(100%,100%);margin:0 auto;padding:24px 16px 42px}
+#agentRosterWorkspace .agent-roster-head{max-width:1500px;margin:12px auto 18px}
+.agent-roster-content{max-width:1500px;margin:0 auto}
+.roster-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:16px 18px;border:1px solid #cbd9e8;border-radius:13px;background:linear-gradient(110deg,#f3f8ff,#fff)}
+.roster-toolbar h2{margin:8px 0 3px;font-size:20px;color:#183653}
+.roster-toolbar p{margin:0;color:#62758a;font-size:12px}
+.roster-logout{border:1px solid #c5d4e5;border-radius:9px;padding:9px 13px;background:#fff;color:#294766;font-weight:750;cursor:pointer}
+.roster-summary-scroll,.roster-table-scroll{width:100%;overflow:auto;border:1px solid #7d8b9a;border-radius:7px;background:#fff}
+.roster-summary{width:100%;min-width:780px;border-collapse:collapse;font-size:12px;text-align:center;color:#182536}
+.roster-summary th,.roster-summary td{padding:5px 8px;border:1px solid #8b929a;white-space:nowrap}
+.roster-summary thead th{background:#315b91;color:#fff;font-weight:800}
+.roster-summary tbody th{background:#e6edf7;text-align:left}
+.roster-summary tbody tr:nth-last-child(2) th,.roster-summary tbody tr:nth-last-child(2) td{background:#e7edf7;font-weight:850}
+.roster-summary tbody tr:last-child th,.roster-summary tbody tr:last-child td{background:#f4e1d5}
+.roster-table-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:18px 2px 9px}
+.roster-table-heading b{display:block;color:var(--ink);font-size:15px}
+.roster-table-heading small,.roster-table-heading>span{color:var(--muted);font-size:11px}
+.roster-grid{width:100%;min-width:1450px;border-collapse:collapse;background:#fff;color:#111;font:12px Arial,sans-serif;text-align:center}
+.roster-grid th,.roster-grid td{padding:5px 6px;border:1px solid #333;white-space:nowrap}
+.roster-grid thead th{background:#315b91;color:#fff;font-weight:800}
+.roster-grid thead .roster-fixed-head{background:#244777}
+.roster-grid thead .roster-week-head{background:#315b91}
+.roster-grid tbody tr:nth-child(even){background:#f4f6f8}
+.roster-grid tbody td:nth-child(2){font-weight:750}
+.roster-grid .roster-off{background:#09ad58;color:#fff;font-weight:800}
+.roster-grid .roster-late{background:#f4c6d0;color:#7b142a}
+.roster-update-note{margin:10px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+body.theme-dark .roster-toolbar{background:linear-gradient(110deg,#142a40,#102235);border-color:#34516b}
+body.theme-dark .roster-toolbar h2{color:#f0f6ff}
+body.theme-dark .roster-toolbar p,body.theme-dark .roster-table-heading small,body.theme-dark .roster-table-heading>span,body.theme-dark .roster-update-note{color:#b6c8da}
+body.theme-dark .roster-logout{background:#1b3851;border-color:#3a607d;color:#e3f3ff}
+@media(max-width:650px){#agentRosterWorkspace{padding:16px 9px 30px}.roster-toolbar{align-items:flex-start;padding:13px;flex-direction:column}.roster-table-heading{align-items:flex-start;flex-direction:column}.roster-grid{min-width:1400px}}
