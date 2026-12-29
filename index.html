@@ -191,7 +191,7 @@ body.theme-dark.agent-id-locked #agentRosterLoginWorkspace #agentRosterIdInput{
 </article>
 <article class="si-work-card si-dqm-card"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>DQM</h2><p>Messages, wrap-up and guidelines</p></div><button class="si-open-btn" data-nav="dqm">Open →</button></div><div class="si-card-inner"><div class="si-pills"><button type="button" data-dqm-category="AC">Messages</button><button type="button" data-dqm-category="Wrap-up">Wrap-up</button><button type="button" data-dqm-category="Message Template">Templates</button><button type="button" data-dqm-category="Raw Deta">Tracker</button></div><small>⚡ Quick Copy · Bangla / English · AC Messages</small></div></article>
 <article class="si-work-card si-knowledge-card" data-kb-card-open tabindex="0" role="button" aria-label="Open Knowledge Bank"><div class="si-card-head"><span class="si-card-icon">▤</span><div><h2>Knowledge Bank</h2><p>Technical information &amp; FAQ</p></div><button class="si-open-btn" type="button" data-nav="knowledge">Open →</button></div><div class="si-pills"><button type="button" data-kb-quick-filter="all">23 Sheets</button><button type="button" data-kb-quick-filter="faqs">FAQs</button><button type="button" data-kb-quick-filter="troubleshooting">Troubleshooting</button><button type="button" data-kb-quick-filter="guides">Guides</button></div><button class="si-search-shortcut" data-nav="knowledge">⌕ &nbsp;Search across all knowledge...</button></article>
-<article class="si-work-card si-service-card"><div class="si-card-head"><span class="si-card-icon">⌖</span><div><h2>Service Directory</h2><p>Centers, shops &amp; service info</p></div><button class="si-open-btn" data-nav="centers">Open →</button></div><div class="si-pills"><button data-nav="centers">Service Centers</button><button type="button" data-nav="shop-address">Shop Address</button><button type="button" data-nav="service-charge">Service Charge</button></div><button class="si-search-shortcut" data-nav="centers">⌕ &nbsp;Search by area, shop or code...</button></article>
+<article class="si-work-card si-service-card"><div class="si-card-head"><span class="si-card-icon">⌖</span><div><h2>Service Directory</h2><p>Centers, shops &amp; service info</p></div><button class="si-open-btn" type="button" data-service-directory-open>Open →</button></div><div class="si-pills"><button data-nav="centers">Service Centers</button><button type="button" data-nav="shop-address">Shop Address</button><button type="button" data-nav="service-charge">Service Charge</button></div><button class="si-search-shortcut" data-nav="centers">⌕ &nbsp;Search by area, shop or code...</button></article>
 <article class="si-work-card si-all-card"><div class="si-card-head"><span class="si-card-icon">▦</span><div><h2>All Information</h2><p>Everything in one place</p></div><button class="si-open-btn" data-nav="all">Open →</button></div><div class="si-pills"><span>Models</span><span>Warranty</span><span>Service</span><span>More...</span></div><button class="si-search-shortcut" data-nav="all">⌕ &nbsp;Search anything...</button></article>
 </div>
 <div class="si-quickbar"><b>⚡ Quick Tools:</b><button data-nav="models">⌕ Model Finder</button><button data-nav="warranty">♢ Warranty Check</button><button data-nav="service-charge">৳ Service Charge</button><button data-nav="dqm">▣ DQM Copy</button><button data-nav="centers">⌖ Shop Search</button><button data-nav="inbound-workspace">✓ FLS Check</button><button class="si-view-tools" data-nav="all">View All Tools →</button></div>
@@ -509,7 +509,18 @@ body.theme-dark.agent-id-locked #agentRosterLoginWorkspace #agentRosterIdInput{
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/controls.js?v=20261221-independent-controls1"></script>
-<script src="assets/app.js?v=20261229-two-stage-agent-auth-v35"></script>
+
+<div id="serviceDirectoryModal" class="service-directory-modal hidden" role="dialog" aria-modal="true" aria-labelledby="serviceDirectoryTitle">
+ <div class="service-directory-dialog">
+  <div class="service-directory-modal-head"><div><span class="service-directory-eyebrow">SINGER INFO · SERVICE DIRECTORY</span><h2 id="serviceDirectoryTitle">Choose a Service</h2><p>Select the information you want to explore.</p></div><button type="button" class="service-directory-close" data-service-directory-close aria-label="Close">×</button></div>
+  <div class="service-directory-options">
+   <button type="button" class="service-directory-option centers" data-nav="centers"><span class="service-directory-option-icon">⌖</span><span><b>Service Centers</b><small>Find service centers and contact details</small></span><span class="service-directory-arrow">→</span></button>
+   <button type="button" class="service-directory-option shops" data-nav="shop-address"><span class="service-directory-option-icon">▣</span><span><b>Shop Address</b><small>Browse shop locations and addresses</small></span><span class="service-directory-arrow">→</span></button>
+   <button type="button" class="service-directory-option charges" data-nav="service-charge"><span class="service-directory-option-icon">৳</span><span><b>Service Charge</b><small>View service charge information</small></span><span class="service-directory-arrow">→</span></button>
+  </div>
+ </div>
+</div>
+<script src="assets/app.js?v=20261229-service-directory-popup-v36"></script>
 
 <script src="assets/knowledge-sidebar.js?v=20261228-knowledge-open-navigation-v4"></script>
 <script src="assets/maintenance.js?v=20261223-main-frontend-visible-v1"></script>
