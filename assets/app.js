@@ -40,7 +40,7 @@ function clearWorkspace(){
  $('#sectionSearch').value='';$('#modelPanel')?.classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';if($('#globalSearch'))$('#globalSearch').value='';$('#suggestions')?.classList.add('hidden');
 }
 function updateAgentSessionBar(){
- const id=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();
+ const id=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
  let bar=$('#agentSessionBar');
  if(!id){bar?.remove();return}
  if(!bar){
@@ -49,16 +49,16 @@ function updateAgentSessionBar(){
   document.body.appendChild(bar);
  }
  bar.innerHTML='<span style="display:inline-flex;align-items:center;gap:7px"><i style="width:8px;height:8px;border-radius:50%;background:#16a36a;display:inline-block"></i>Agent Logged In: <b>'+esc(id)+'</b></span><button type="button" id="agentGlobalSignOut" style="border:0;border-radius:999px;padding:7px 12px;background:#eaf0fa;color:#25446e;font-weight:800;cursor:pointer">Sign Out</button>';
- $('#agentGlobalSignOut').onclick=()=>{sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
+ $('#agentGlobalSignOut').onclick=()=>{sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
 }
 function setView(v){
  // Every page requires a valid Agent ID session; login is the only public view.
  const authorizedIds=rosterWeek.agents.map(agent=>String(agent[0]).trim());
- const activeAgentId=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();
+ const activeAgentId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
  const isAuthorized=authorizedIds.includes(activeAgentId);
  if(v!=='agent-roster-login'&&!isAuthorized)v='agent-roster-login';
- if(v==='agent-roster-login'&&isAuthorized)v='dashboard';
- document.body.classList.toggle('agent-id-locked',v==='agent-roster-login');
+ document.body.classList.toggle('agent-id-locked',!isAuthorized);
+ document.body.classList.toggle('agent-roster-auth-view',v==='agent-roster-login'&&isAuthorized);
  updateAgentSessionBar();
  // Root landing page does not mount Knowledge Bank or maintenance workspaces.
  // Guard deep links so missing optional sections never trigger a null.classList crash.
@@ -67,7 +67,7 @@ function setView(v){
  document.body.classList.toggle('centers-view',v==='centers');
  // Keep the clean root URL on the Dashboard; add a hash only after opening a section.
  if(v==='dashboard'){if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
- else if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
+ else if(v!=='agent-roster-login'&&location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
  $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#agentChoiceWorkspace')?.classList.toggle('hidden',v!=='agent-choice');$('#agentRosterLoginWorkspace')?.classList.toggle('hidden',v!=='agent-roster-login'||maintenanceViews.has(v));$('#agentRosterWorkspace')?.classList.toggle('hidden',v!=='agent-roster'||maintenanceViews.has(v));$('#agentLoginWorkspace')?.classList.toggle('hidden',true);$('#agentDeskWorkspace')?.classList.toggle('hidden',v!=='agent-desk');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='agent-choice'||v==='agent-roster-login'||v==='agent-roster'||v==='agent-login'||v==='agent-desk'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm'||maintenanceViews.has(v));$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge'||maintenanceViews.has(v));$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
  $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
@@ -75,7 +75,7 @@ function setView(v){
  window.scrollTo(0,0);
  if(v==='dashboard')return;
  if(v==='agent-choice')return;
- if(v==='agent-roster-login'&&!maintenanceViews.has(v)){const field=$('#agentRosterIdInput');if(field){field.value='';field.focus()}$('#agentRosterLoginMessage').textContent='';return}
+ if(v==='agent-roster-login'&&!maintenanceViews.has(v)){const field=$('#agentRosterIdInput');if(field){field.value='';field.focus()}$('#agentRosterLoginMessage').textContent='';const portalSignedIn=!!String(sessionStorage.getItem('singerPortalAgentId')||'').trim();$('#agentRosterLoginWorkspace h1').textContent=portalSignedIn?'Agent Roster Verification':'Welcome';$('#agentRosterLoginWorkspace p').textContent=portalSignedIn?'Enter your Agent ID again to open the Agent Roster.':'Enter your Agent ID to continue to the dashboard.';return}
  if(v==='agent-roster'){const id=sessionStorage.getItem('singerRosterAgentId')||'';if(!id){setView('agent-roster-login');return}renderAgentRoster();return}
  if(v==='agent-desk')return;
  if(v==='dqm'&&!maintenanceViews.has(v)){renderDqm();return}
@@ -509,9 +509,9 @@ function renderDqm(){
 }
 function init(){
  // Hide the portal immediately on a fresh browser session, before database loading completes.
- if(!rosterWeek.agents.some(agent=>String(agent[0]).trim()===String(sessionStorage.getItem('singerRosterAgentId')||'').trim()))document.body.classList.add('agent-id-locked');
+ if(!rosterWeek.agents.some(agent=>String(agent[0]).trim()===String(sessionStorage.getItem('singerPortalAgentId')||'').trim()))document.body.classList.add('agent-id-locked');
  Promise.all([fetch('data/database.json?v=20261218-3').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}),fetch('data/dqm.json?v=20261218-2').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()})]).then(([db,dqm])=>{
- DB=db;DQM=dqm;const savedView=location.hash.slice(1);const activeAgentId=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();const allowedIds=rosterWeek.agents.map(agent=>String(agent[0]).trim());const knownViews=new Set([...Object.keys(cfg),'dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge']);let initialView=allowedIds.includes(activeAgentId)?(knownViews.has(savedView)&&savedView!=='agent-roster-login'?savedView:'dashboard'):'agent-roster-login';setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';if($('#centerCount'))$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
+ DB=db;DQM=dqm;const savedView=location.hash.slice(1);const activeAgentId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();const rosterAgentId=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();const allowedIds=rosterWeek.agents.map(agent=>String(agent[0]).trim());const knownViews=new Set([...Object.keys(cfg),'dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge']);let initialView=allowedIds.includes(activeAgentId)?(knownViews.has(savedView)&&savedView!=='agent-roster-login'?savedView:'dashboard'):'agent-roster-login';if(initialView==='agent-roster'&&!allowedIds.includes(rosterAgentId))initialView='agent-roster-login';setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';if($('#centerCount'))$('#centerCount').textContent=(DB.sheets['17 Service Center'].rows.length-1)+' locations';$('#dqmCountTile').textContent=dqmEntries().length.toLocaleString()+' records';window.dispatchEvent(new Event('finder-db-ready'));
  }).catch(e=>{console.error('Singer Info initialization failed:',e);$('#loadError').textContent='Database could not load: '+(e?.message||String(e))+' — Please check your connection and reload.';$('#loadError')?.classList.remove('hidden')});
 }
 function closeMobileNav(){
@@ -519,7 +519,7 @@ function closeMobileNav(){
  $('#menu')?.setAttribute('aria-expanded','false');
 }
 window.openKnowledgeBank=(filter='all')=>{setView('knowledge');if(filter)window.filterKnowledgeBank?.(filter)};
-document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});document.addEventListener('keydown',e=>{const card=e.target.closest?.('.si-agent-entry');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setView('agent-choice')}});$('#agentRosterLoginForm')?.addEventListener('submit',e=>{e.preventDefault();const id=clean($('#agentRosterIdInput')?.value);const allowed=rosterWeek.agents.map(agent=>agent[0]);if(!id){$('#agentRosterLoginMessage').textContent='Please enter your Agent ID.';return}if(!allowed.includes(id)){$('#agentRosterLoginMessage').textContent='This Agent ID is not authorized.';return}sessionStorage.setItem('singerRosterAgentId',id);setView('dashboard')});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||['dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge'].includes(v)))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
+document.addEventListener('click',e=>{const navButton=e.target.closest?.('[data-nav]');if(navButton)setView(navButton.dataset.nav)});document.addEventListener('keydown',e=>{const card=e.target.closest?.('.si-agent-entry');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setView('agent-choice')}});$('#agentRosterLoginForm')?.addEventListener('submit',e=>{e.preventDefault();const id=clean($('#agentRosterIdInput')?.value);const allowed=rosterWeek.agents.map(agent=>String(agent[0]).trim());if(!id){$('#agentRosterLoginMessage').textContent='Please enter your Agent ID.';return}if(!allowed.includes(id)){$('#agentRosterLoginMessage').textContent='This Agent ID is not authorized.';return}const portalSignedIn=allowed.includes(String(sessionStorage.getItem('singerPortalAgentId')||'').trim());if(!portalSignedIn){sessionStorage.setItem('singerPortalAgentId',id);setView('dashboard')}else{sessionStorage.setItem('singerRosterAgentId',id);setView('agent-roster')}});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||['dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge'].includes(v)))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 if($('#globalSearch')){$('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};}if($('#searchBtn'))$('#searchBtn').onclick=()=>$('#globalSearch')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
 if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
