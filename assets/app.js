@@ -586,7 +586,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   el('adminLogin')?.classList.add('hidden');el('adminPanel')?.classList.remove('hidden');
   finderAdminSession=true;
   const currentUser=(await sb.auth.getUser()).data.user;el('adminWelcome').textContent='Logged in as '+(currentUser.email||'Admin');el('adminDisplayName').value=currentUser.user_metadata?.display_name||'Admin';
-  adminPage=0;await Promise.all([loadAdminRecords(),loadAdminDashboard()]);
+  adminPage=0;await Promise.all([loadAdminRecords(),loadAdminDashboard(),loadRosterPictures()]);
  }
  async function signIn(){
   const email=el('adminEmail').value.trim(),password=el('adminPassword').value;
@@ -597,6 +597,43 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#su
   if(error){msg(error.message,true);return}
   await checkAdmin();
  }
+ async function loadRosterPictures(){
+  const host=el('adminRosterList');if(!host)return;host.innerHTML='<p>Loading private pictures…</p>';
+  const {data,error}=await sb.storage.from('agent-roster-private').list('roster',{limit:100,sortBy:{column:'created_at',order:'desc'}});
+  if(error){host.innerHTML='<p class="admin-roster-error">'+escapeHtml(error.message)+'</p>';return}
+  const files=(data||[]).filter(f=>f.name&&!f.name.endsWith('/'));
+  if(!files.length){host.innerHTML='<div class="admin-roster-empty"><b>No roster pictures uploaded yet</b><small>Your uploaded images will appear here.</small></div>';return}
+  host.innerHTML='';
+  for(const file of files){
+   const path='roster/'+file.name,{data:signed,error:signError}=await sb.storage.from('agent-roster-private').createSignedUrl(path,120);
+   const url=signError?'':signed.signedUrl,card=document.createElement('article');card.className='admin-roster-item';
+   card.innerHTML='<div class="admin-roster-thumb">'+(url?'<img alt="Roster picture preview" src="'+escapeHtml(url)+'">':'▧')+'</div><div class="admin-roster-file"><b>'+escapeHtml(file.name)+'</b><small>'+ (file.created_at?new Date(file.created_at).toLocaleString():'Date unavailable')+'</small></div><div class="admin-roster-actions">'+(url?'<a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Preview</a>':'')+'<button type="button" class="admin-delete" data-roster-delete="'+escapeHtml(file.name)+'">Delete</button></div>';
+   host.append(card);
+  }
+  host.querySelectorAll('[data-roster-delete]').forEach(button=>button.addEventListener('click',async()=>{
+   if(!confirm('Delete this roster picture? This cannot be undone.'))return;
+   button.disabled=true;const {error}=await sb.storage.from('agent-roster-private').remove(['roster/'+button.dataset.rosterDelete]);
+   if(error){rosterMessage(error.message,true);button.disabled=false;return}rosterMessage('Picture deleted.');await loadRosterPictures();
+  }));
+ }
+ function rosterMessage(text,bad=false){const node=el('adminRosterMessage');if(node){node.textContent=text;node.classList.toggle('error',bad)}}
+ let selectedRosterFile=null;
+ el('adminRosterFile')?.addEventListener('change',event=>{
+  selectedRosterFile=event.target.files?.[0]||null;el('adminRosterSelected').textContent=selectedRosterFile?selectedRosterFile.name+' · '+(selectedRosterFile.size/1048576).toFixed(2)+' MB':'No image selected';
+  el('adminRosterUpload').disabled=!selectedRosterFile;rosterMessage(selectedRosterFile?'Image selected. Ready to upload.':'Choose an image.');
+ });
+ el('adminRosterUpload')?.addEventListener('click',async()=>{
+  const file=selectedRosterFile;if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){rosterMessage('Only JPG, PNG and WebP images are allowed.',true);return}
+  if(file.size>8*1048576){rosterMessage('Image exceeds the 8 MB limit.',true);return}
+  const button=el('adminRosterUpload');button.disabled=true;button.textContent='Uploading…';
+  const ext=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp',path='roster/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error}=await sb.storage.from('agent-roster-private').upload(path,file,{contentType:file.type,upsert:false});
+  button.textContent='Upload picture';button.disabled=false;
+  if(error){rosterMessage('Upload failed: '+error.message,true);return}
+  selectedRosterFile=null;el('adminRosterFile').value='';el('adminRosterSelected').textContent='No image selected';rosterMessage('Upload successful. Previous versions are preserved.');await loadRosterPictures();
+ });
+ el('adminRosterRefresh')?.addEventListener('click',loadRosterPictures);
  async function loadAdminDashboard(){
     const status=el('adminDbStatus'),refresh=el('adminRefresh');
     if(status)status.textContent='Refreshing live data…';
