@@ -8,32 +8,30 @@ const maintenanceViews=new Set(['inbound-workspace','dqm-workspace']);
 const clean=x=>x==null?'':String(x).trim(), modelCodeForCopy=x=>clean(x).split('|')[0].trim(), normalizeSearch=x=>clean(x).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g,''), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nonempty=r=>r?.some(x=>clean(x));
 
-const rosterWeek={dates:['26-Dec-26','27-Dec-26','28-Dec-26','29-Dec-26','30-Dec-26','31-Dec-26','01-Jan-27'],days:['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],summary:[['7:00 AM',[2,2,2,2,2,2,2]],['8:00 AM',[4,3,4,3,3,3,3]],['11:00 AM',[3,3,3,3,3,3,3]],['2:00 PM',[6,6,6,6,6,6,6]],['11:00 PM',[2,2,2,2,2,2,2]],['OFF',[5,6,5,6,6,6,6]],['FTE',[22,22,22,22,22,22,22]],['Roster count',[17,16,17,16,16,16,16]]],agents:[
-['15021','Hujaifa Chowdhury Ayati','Atikur Rahman Pranto','F','DQM','SINGER',['8:00 AM','7:00 AM','8:00 AM','7:00 AM','8:00 AM','OFF','8:00 AM']],
-['17076','Md Arju Hossen','Atikur Rahman Pranto','M','DQM','SINGER',['2:00 PM','11:00 PM','OFF','2:00 PM','2:00 PM','11:00 PM','OFF']],
-['17704','Nurjania Jannem','Atikur Rahman Pranto','F','DQM','SINGER',['2:00 PM','2:00 PM','8:00 AM','OFF','OFF','2:00 PM','11:00 AM']],
-['17708','Most Rojina Akter Shanta','Atikur Rahman Pranto','F','DQM','SINGER',['OFF','8:00 AM','7:00 AM','8:00 AM','OFF','8:00 AM','7:00 AM']],
-['18732','MD. Kawsar Ahamed Tuhin','Atikur Rahman Pranto','M','CSR','SINGER',['11:00 PM','OFF','2:00 PM','2:00 PM','OFF','2:00 PM','11:00 PM']],
-['19370','Tanjil Islam Sohan','Atikur Rahman Pranto','M','CSR','SINGER',['OFF','2:00 PM','2:00 PM','11:00 PM','OFF','2:00 PM','2:00 PM']],
-['19372','Rabiu Islam','Utsab Ghosh','M','DQM','SINGER',['8:00 AM','11:00 PM','11:00 PM','OFF','11:00 AM','11:00 AM','OFF']],
-['19702','MD MAHFUZUR RAHMAN','Utsab Ghosh','M','CSR','SINGER',['2:00 PM','OFF','2:00 PM','11:00 PM','11:00 PM','OFF','2:00 PM']],
-['19707','Surovi Jannat','Utsab Ghosh','F','CSR','SINGER',['11:00 AM','11:00 AM','2:00 PM','2:00 PM','11:00 AM','8:00 AM','8:00 AM']],
-['19708','Mim Akter','Utsab Ghosh','F','CSR','SINGER',['7:00 AM','OFF','11:00 AM','OFF','2:00 PM','2:00 PM','2:00 PM']],
-['19783','Zayeda Parvin','Utsab Ghosh','F','CSR','SINGER',['OFF','11:00 AM','11:00 AM','11:00 AM','OFF','7:00 AM','11:00 AM']],
-['19787','Sumaiya Afrin Bushra','Utsab Ghosh','F','CSR','SINGER',['7:00 AM','7:00 AM','8:00 AM','OFF','7:00 AM','7:00 AM','OFF']],
-['20130','Nabila Tabassum Fariya','Utsab Ghosh','F','CSR','SINGER',['8:00 AM','OFF','8:00 AM','8:00 AM','7:00 AM','OFF','7:00 AM']],
-['20258','MD. OMATH HOQUE SADI','Atikur Rahman Pranto','M','CSR','SINGER',['11:00 PM','OFF','2:00 PM','2:00 PM','2:00 PM','OFF','11:00 PM']],
-['18010','Md. Alijagor khan','Utsab Ghosh','M','CSR','SINGER',['OFF','2:00 PM','11:00 PM','OFF','2:00 PM','11:00 AM','2:00 PM']],
-['19080','Jannat Akter Alifa','Utsab Ghosh','F','CSR','SINGER',['11:00 AM','2:00 PM','OFF','8:00 AM','8:00 AM','8:00 AM','OFF']],
-['20547','SOJIB','Utsab Ghosh','M','CSR','SINGER',['2:00 PM','2:00 PM','OFF','11:00 AM','2:00 PM','11:00 PM','OFF']],
-['20700','Mahfuz Ahmed Nahin','Atikur Rahman Pranto','M','CSR','SINGER',['2:00 PM','2:00 PM','2:00 PM','2:00 PM','2:00 PM','2:00 PM','2:00 PM']],
-['20716','Ayesha Akter','Atikur Rahman Pranto','F','CSR','SINGER',['11:00 AM','8:00 AM','11:00 AM','OFF','11:00 AM','2:00 PM','OFF']],
-['20717','Kamrul Nahar Kamona','Atikur Rahman Pranto','F','CSR','SINGER',['OFF','8:00 AM','7:00 AM','11:00 AM','OFF','11:00 AM','8:00 AM']],
-['20718','Afshin Rashid Ruhi','Atikur Rahman Pranto','F','CSR','SINGER',['8:00 AM','7:00 AM','OFF','7:00 AM','8:00 AM','OFF','11:00 AM']],
-['20719','Md.Tanvir Islam','Atikur Rahman Pranto','M','CSR','SINGER',['2:00 PM','11:00 AM','OFF','2:00 PM','11:00 PM','OFF','2:00 PM']]
-]};
-function renderAgentRoster(){const root=$('#agentRosterContent');if(!root)return;const id=sessionStorage.getItem('singerRosterAgentId')||'';const summary=rosterWeek.summary.map(([label,values])=>'<tr><th>'+esc(label)+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');const header='<tr><th>SL</th><th>ID</th><th>Name</th><th>TL Name</th><th>Gender</th><th>LOB</th><th>Process</th>'+rosterWeek.dates.map(d=>'<th>'+d+'</th>').join('')+'</tr>';const body=rosterWeek.agents.map((a,i)=>'<tr><td>'+(i+1)+'</td>'+a.slice(0,6).map(v=>'<td>'+esc(v)+'</td>').join('')+a[6].map(v=>{const late=/^11:\s*00\s*PM$/i.test(String(v).trim().replace(/\s+/g,' '));return '<td class="'+(String(v).trim().toUpperCase()==='OFF'?'roster-off':late?'roster-late':'')+'"'+(late?' style="background:#f7c1cc!important;color:#84243b!important;border:1px solid #d96b84!important;font-weight:900!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>').join('');root.innerHTML='<div class="roster-toolbar"><div><span class="agent-roster-status">WEEKLY SHIFT ROSTER</span><h2>26 Dec 2026 – 01 Jan 2027</h2><p>Signed in Agent ID: <b>'+esc(id)+'</b> · '+rosterWeek.agents.length+' agents</p></div></div><div class="roster-summary-scroll"><table class="roster-summary"><thead><tr><th>Shift</th>'+rosterWeek.dates.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+summary+'</tbody></table></div><div class="roster-table-heading"><div><b>Agent Shift Details</b><small>Weekly roster · Excel-style view</small></div><span>Scroll horizontally to view all days →</span></div><div class="roster-table-scroll"><table class="roster-grid"><thead><tr><th colspan="7" class="roster-fixed-head">AGENT INFORMATION</th><th colspan="7" class="roster-week-head">WEEKLY SHIFT SCHEDULE</th></tr>'+header+'<tr><th colspan="6"></th><th>Process</th>'+rosterWeek.days.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div><p class="roster-update-note">Weekly update: নতুন সপ্তাহের roster Excel ফাইল/ছবি দিলে এই টেবিলের সপ্তাহ ও শিফটের তথ্য আপডেট করা যাবে।</p>';}
-
+let rosterWeek=null;
+let agentAccessToken=sessionStorage.getItem('singerAgentAccessToken')||'';
+const AGENT_ACCESS_URL='https://kyzfmsvrbioamtyydxeb.supabase.co/functions/v1/agent-access';
+async function agentApi(action,payload={}){
+ const response=await fetch(AGENT_ACCESS_URL,{method:'POST',headers:{'Content-Type':'application/json',...(agentAccessToken?{Authorization:'Bearer '+agentAccessToken}:{})},body:JSON.stringify({action,...payload})});
+ const result=await response.json().catch(()=>({error:'Unexpected server response.'}));
+ if(!response.ok)throw new Error(result.error||'Request failed.');
+ return result;
+}
+async function renderAgentRoster(){
+ const root=$('#agentRosterContent');if(!root)return;
+ root.innerHTML='<p class="roster-update-note">Loading secure roster…</p>';
+ try{
+  const response=await agentApi('current-roster');rosterWeek=response.roster;
+  const id=response.agentId||sessionStorage.getItem('singerRosterAgentId')||'';
+  const summary=rosterWeek.summary.map(([label,values])=>'<tr><th>'+esc(label)+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+  const header='<tr><th>SL</th><th>ID</th><th>Name</th><th>TL Name</th><th>Gender</th><th>LOB</th><th>Process</th>'+rosterWeek.dates.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
+  const body=rosterWeek.agents.map((a,i)=>'<tr><td>'+(i+1)+'</td>'+a.slice(0,6).map(v=>'<td>'+esc(v)+'</td>').join('')+a[6].map(v=>{const late=/^11:\\s*00\\s*PM$/i.test(String(v).trim().replace(/\\s+/g,' '));return '<td class="'+(String(v).trim().toUpperCase()==='OFF'?'roster-off':late?'roster-late':'')+'"'+(late?' style="background:#f7c1cc!important;color:#84243b!important;border:1px solid #d96b84!important;font-weight:900!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>').join('');
+  root.innerHTML='<div class="roster-toolbar"><div><span class="agent-roster-status">WEEKLY SHIFT ROSTER</span><h2>'+esc(rosterWeek.dates[0])+' – '+esc(rosterWeek.dates[6])+'</h2><p>Signed in Agent ID: <b>'+esc(id)+'</b> · '+rosterWeek.agents.length+' agents</p></div></div><div class="roster-summary-scroll"><table class="roster-summary"><thead><tr><th>Shift</th>'+rosterWeek.dates.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+summary+'</tbody></table></div><div class="roster-table-heading"><div><b>Agent Shift Details</b><small>Weekly roster · Excel-style view</small></div><span>Scroll horizontally to view all days →</span></div><div class="roster-table-scroll"><table class="roster-grid"><thead><tr><th colspan="7" class="roster-fixed-head">AGENT INFORMATION</th><th colspan="7" class="roster-week-head">WEEKLY SHIFT SCHEDULE</th></tr>'+header+'<tr><th colspan="6"></th><th>Process</th>'+rosterWeek.days.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div><p class="roster-update-note">Weekly roster is securely loaded from the server.</p>';
+ }catch(error){
+  root.innerHTML='<p class="roster-update-note">'+esc(error.message)+'</p>';
+  if(/session|sign in|expired/i.test(error.message)){agentAccessToken='';sessionStorage.removeItem('singerAgentAccessToken');sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login');}
+ }
+}
 function sheetRows(name){let a=DB.sheets?.[name]?.rows||[],start=(name==='Model & Warranty'||name==='Service Charge')?2:1;return a.slice(start).filter(nonempty).map(r=>({sheet:name,values:r,search:r.map(clean).join(' ')}))}
 function getRows(v){let names=cfg[v]?.[1]||Object.keys(DB.sheets||{});if(v==='all'){names=names.filter(n=>!['17 Service Center','Area Maps & Shop Address','Shop Code','Service Charge'].includes(n));return [...names.flatMap(sheetRows),...getServiceCenters().map(center=>({sheet:'17 Service Center',center,search:[center.code,center.fullCode,center.name,center.address,center.locality,center.area,center.phone,center.phone2,center.email,...center.bn].join(' ')}))]}return names?names.flatMap(sheetRows):[]}
 function clearWorkspace(){
@@ -49,13 +47,12 @@ function updateAgentSessionBar(){
   document.body.appendChild(bar);
  }
  bar.innerHTML='<span class="agent-session-status"><i aria-hidden="true"></i><span>Agent Logged In:</span> <b>'+esc(id)+'</b></span><button type="button" id="agentGlobalSignOut">Sign Out</button>';
- $('#agentGlobalSignOut').onclick=()=>{sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
+ $('#agentGlobalSignOut').onclick=async()=>{try{await agentApi('logout')}catch(_){}agentAccessToken='';sessionStorage.removeItem('singerAgentAccessToken');sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
 }
 function setView(v){
  // Every page requires a valid Agent ID session; login is the only public view.
- const authorizedIds=rosterWeek.agents.map(agent=>String(agent[0]).trim());
  const activeAgentId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
- const isAuthorized=authorizedIds.includes(activeAgentId);
+ const isAuthorized=!!agentAccessToken&&!!activeAgentId;
  if(v!=='agent-roster-login'&&!isAuthorized)v='agent-roster-login';
  document.body.classList.toggle('agent-id-locked',!isAuthorized);
  document.body.classList.toggle('agent-roster-auth-view',v==='agent-roster-login'&&isAuthorized);
@@ -519,7 +516,7 @@ function closeMobileNav(){
  $('#menu')?.setAttribute('aria-expanded','false');
 }
 window.openKnowledgeBank=(filter='all')=>{setView('knowledge');if(filter)window.filterKnowledgeBank?.(filter)};
-const serviceDirectoryModal=$('#serviceDirectoryModal');const closeServiceDirectory=()=>serviceDirectoryModal?.classList.add('hidden');document.addEventListener('click',e=>{if(e.target.closest?.('[data-service-directory-open]')){serviceDirectoryModal?.classList.remove('hidden');return}if(e.target.closest?.('[data-service-directory-close]')||e.target===serviceDirectoryModal){closeServiceDirectory();return}const navButton=e.target.closest?.('[data-nav]');if(navButton){closeServiceDirectory();setView(navButton.dataset.nav)}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeServiceDirectory()});document.addEventListener('keydown',e=>{const card=e.target.closest?.('.si-agent-entry');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setView('agent-choice')}});$('#agentRosterLoginForm')?.addEventListener('submit',e=>{e.preventDefault();const id=clean($('#agentRosterIdInput')?.value);const allowed=rosterWeek.agents.map(agent=>String(agent[0]).trim());if(!id){$('#agentRosterLoginMessage').textContent='Please enter your Agent ID.';return}if(!allowed.includes(id)){$('#agentRosterLoginMessage').textContent='This Agent ID is not authorized.';return}const portalSignedIn=allowed.includes(String(sessionStorage.getItem('singerPortalAgentId')||'').trim());if(!portalSignedIn){sessionStorage.setItem('singerPortalAgentId',id);setView('dashboard')}else{sessionStorage.setItem('singerRosterAgentId',id);setView('agent-roster')}});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||['dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge'].includes(v)))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
+const serviceDirectoryModal=$('#serviceDirectoryModal');const closeServiceDirectory=()=>serviceDirectoryModal?.classList.add('hidden');document.addEventListener('click',e=>{if(e.target.closest?.('[data-service-directory-open]')){serviceDirectoryModal?.classList.remove('hidden');return}if(e.target.closest?.('[data-service-directory-close]')||e.target===serviceDirectoryModal){closeServiceDirectory();return}const navButton=e.target.closest?.('[data-nav]');if(navButton){closeServiceDirectory();setView(navButton.dataset.nav)}});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeServiceDirectory()});document.addEventListener('keydown',e=>{const card=e.target.closest?.('.si-agent-entry');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setView('agent-choice')}});$('#agentRosterLoginForm')?.addEventListener('submit',async e=>{e.preventDefault();const id=clean($('#agentRosterIdInput')?.value);const message=$('#agentRosterLoginMessage');if(!id){message.textContent='Please enter your Agent ID.';return}const submit=e.currentTarget.querySelector('button[type="submit"]');if(submit)submit.disabled=true;message.textContent='Verifying Agent ID securely…';try{const result=await agentApi('login',{agentId:id});agentAccessToken=result.token;sessionStorage.setItem('singerAgentAccessToken',agentAccessToken);const portalSignedIn=!!String(sessionStorage.getItem('singerPortalAgentId')||'').trim();if(!portalSignedIn){sessionStorage.setItem('singerPortalAgentId',id);setView('dashboard')}else{sessionStorage.setItem('singerRosterAgentId',id);setView('agent-roster')}}catch(error){message.textContent=error.message||'This Agent ID is not authorized.'}finally{if(submit)submit.disabled=false}});window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==view&&(cfg[v]||['dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge'].includes(v)))setView(v)});$('#back').onclick=()=>setView('dashboard');$('#sectionSearch').oninput=()=>{page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};$('#clear').onclick=()=>{$('#sectionSearch').value='';page=0;chosen=null;$('#modelPanel')?.classList.add('hidden');render()};
 if($('#globalSearch')){$('#globalSearch').oninput=suggestions;$('#globalSearch').onkeydown=e=>{if(e.key==='Enter'){let q=clean(e.target.value);setView('models');$('#sectionSearch').value=q;render()}};}if($('#searchBtn'))$('#searchBtn').onclick=()=>$('#globalSearch')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
 if($('#menu')&&!$('#menu').dataset.siBound){$('#menu').dataset.siBound='1';$('#menu').onclick=()=>{
  const opening=!$('#nav')?.classList.contains('open');
