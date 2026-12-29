@@ -5528,19 +5528,10 @@ body.theme-dark #agentRosterWorkspace .roster-grid td.roster-late{
 }
 
 
-/* Dark theme: make Customer rate (with VAT) fees clearly red */
+/* Dark theme: red font only for Customer rate (with VAT) fees */
 body.theme-dark #workspace .service-rate-table td:nth-child(2) .rate-value{
-  display:inline-block!important;
   color:#ff7185!important;
   -webkit-text-fill-color:#ff7185!important;
-  background:rgba(190,35,62,.22)!important;
-  border:1px solid rgba(255,113,133,.48)!important;
-  border-radius:7px!important;
-  padding:5px 10px!important;
   font-weight:900!important;
-  text-shadow:0 0 10px rgba(255,80,110,.12)!important;
-}
-body.theme-dark #workspace .service-rate-table th:nth-child(2){
-  color:#ffb2bf!important;
-  -webkit-text-fill-color:#ffb2bf!important;
+  text-shadow:none!important;
 }
