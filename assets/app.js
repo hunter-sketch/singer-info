@@ -66,8 +66,8 @@ function setView(v){
  view=v;
  document.body.classList.toggle('centers-view',v==='centers');
  // Keep the clean root URL on the Dashboard; add a hash only after opening a section.
- if(v==='dashboard'){if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
- else if(v!=='agent-roster-login'&&location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
+ if(v==='dashboard'||v==='agent-roster-login'){if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+ else if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
  page=0;dqmPage=0;chosen=null;clearWorkspace();
  $('#home')?.classList.toggle('hidden',v!=='dashboard');$('#agentChoiceWorkspace')?.classList.toggle('hidden',v!=='agent-choice');$('#agentRosterLoginWorkspace')?.classList.toggle('hidden',v!=='agent-roster-login'||maintenanceViews.has(v));$('#agentRosterWorkspace')?.classList.toggle('hidden',v!=='agent-roster'||maintenanceViews.has(v));$('#agentLoginWorkspace')?.classList.toggle('hidden',true);$('#agentDeskWorkspace')?.classList.toggle('hidden',v!=='agent-desk');$('#workspace')?.classList.toggle('hidden',v==='dashboard'||v==='agent-choice'||v==='agent-roster-login'||v==='agent-roster'||v==='agent-login'||v==='agent-desk'||v==='dqm'||v==='knowledge'||maintenanceViews.has(v));$('#dqmWorkspace')?.classList.toggle('hidden',v!=='dqm'||maintenanceViews.has(v));$('#knowledgeWorkspace')?.classList.toggle('hidden',v!=='knowledge'||maintenanceViews.has(v));$('#maintenanceWorkspace')?.classList.toggle('hidden',!maintenanceViews.has(v));
  $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===v));closeMobileNav();
