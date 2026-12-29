@@ -539,14 +539,14 @@ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
    try{
     const failed=new URL(event.filename,window.location.href);
     const ownApp=failed.origin===window.location.origin&&
-     /^\\/assets\\/(app|controls|knowledge-sidebar|maintenance)\\.js$/.test(failed.pathname);
+     /^\/assets\/(app|controls|knowledge-sidebar|maintenance)\.js$/.test(failed.pathname);
     if(ownApp)showRecovery('app-error');
    }catch(_error){}
   }else if(target&&target.tagName==='SCRIPT'&&target.src){
    try{
     const failed=new URL(target.src,window.location.href);
     if(failed.origin===window.location.origin&&
-      /^\\/assets\\/(app|controls|knowledge-sidebar|maintenance)\\.js$/.test(failed.pathname))showRecovery('app-error');
+      /^\/assets\/(app|controls|knowledge-sidebar|maintenance)\.js$/.test(failed.pathname))showRecovery('app-error');
    }catch(_error){}
   }
  },true);
