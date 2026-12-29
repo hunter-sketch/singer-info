@@ -65,7 +65,7 @@ async function renderAgentRoster(){
  const root=$('#agentRosterContent');if(!root)return;
  root.innerHTML='<p class="roster-update-note">Loading secure roster…</p>';
  try{
-  const response=await agentApi('current-roster');rosterWeek=response.roster;
+  const response=await agentApi('current-roster');const rawRoster=response.roster;rosterWeek=Array.isArray(rawRoster)?(rawRoster[0]?.roster||rawRoster[0]):(rawRoster?.roster||rawRoster);if(!rosterWeek||!Array.isArray(rosterWeek.agents)||!Array.isArray(rosterWeek.dates)||!Array.isArray(rosterWeek.summary))throw new Error('Roster data format is invalid. Please contact Admin.');
   const id=response.agentId||sessionStorage.getItem('singerRosterAgentId')||'';
   const summary=rosterWeek.summary.map(([label,values])=>'<tr><th>'+esc(label)+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
   const header='<tr><th>SL</th><th>ID</th><th>Name</th><th>TL Name</th><th>Gender</th><th>LOB</th><th>Process</th>'+rosterWeek.dates.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
