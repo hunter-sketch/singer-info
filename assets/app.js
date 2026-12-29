@@ -817,21 +817,25 @@ function init(){
    const type=el('adminType').value;
    const result=type==='singerbd_product'?await sb.from('singerbd_products').delete().eq('id',id):await sb.from('app_records').delete().eq('id',id);
    if(result.error){alert(result.error.message);return}
-   await loadAdminRecords();if(type!=='singerbd_product')await loadLiveFinderData(true);
+   await loadAdminRecords();if(type==='dqm')await loadLiveDqmData(true);else if(type==='model'||type==='warranty')await loadLiveFinderData(true);
   }
   function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
  async function exportCsv(){
-   const type=el('adminType').value;let data,error,headers,rows;
-   if(type==='singerbd_product'){
-    const result=await sb.from('singerbd_products').select('id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload').order('id');data=result.data;error=result.error;
-    headers=['id','singerbd_sku','model_name','material_name','warranty','category','brand','product_url','source_payload'];rows=(data||[]).map(r=>headers.map(k=>r[k]));
-   }else{
-    const result=await sb.from('app_records').select('id,record_type,source_id,payload').eq('record_type',type).order('id');data=result.data;error=result.error;
-    headers=['id','record_type','source_id','payload'];rows=(data||[]).map(r=>headers.map(k=>r[k]));
+   const type=el('adminType').value;let data=[],error=null,headers,rows,from=0;
+   const table=type==='singerbd_product'?'singerbd_products':'app_records';
+   const columns=type==='singerbd_product'?'id,singerbd_sku,model_name,material_name,warranty,category,brand,product_url,source_payload':'id,record_type,source_id,payload';
+   while(true){
+    let query=sb.from(table).select(columns).order('id',{ascending:true});
+    if(type!=='singerbd_product')query=query.eq('record_type',type);
+    const result=await query.range(from,from+999);
+    if(result.error){error=result.error;break}
+    const batch=result.data||[];data.push(...batch);if(batch.length<1000)break;from+=1000;
    }
    if(error){alert(error.message);return}
-   const csv=[headers.join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n');
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='singer-info-'+type+'.csv';a.click();URL.revokeObjectURL(a.href);
+   headers=type==='singerbd_product'?['id','singerbd_sku','model_name','material_name','warranty','category','brand','product_url','source_payload']:['id','record_type','source_id','payload'];
+   rows=data.map(r=>headers.map(k=>r[k]));
+   const csv=[headers.join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\\r\\n');
+   const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='singer-info-'+type+'.csv';link.click();URL.revokeObjectURL(link.href);
   }
   async function importCsv(file){
   const text=await file.text(),lines=text.split(/\r?\n/).filter(Boolean);if(lines.length<2)return alert('CSV is empty.');
