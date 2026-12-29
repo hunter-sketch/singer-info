@@ -17,6 +17,50 @@ async function agentApi(action,payload={}){
  if(!response.ok)throw new Error(result.error||'Request failed.');
  return result;
 }
+
+// Agent ID sign-in and roster re-verification.
+(function bindAgentIdLogin(){
+ const form=$('#agentRosterLoginForm');
+ if(!form || form.dataset.secureLoginBound==='1')return;
+ form.dataset.secureLoginBound='1';
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const field=$('#agentRosterIdInput'),message=$('#agentRosterLoginMessage');
+  const button=form.querySelector('button[type="submit"]');
+  const agentId=String(field?.value||'').trim();
+  if(!agentId){if(message)message.textContent='Enter your Agent ID.';return;}
+  if(button){button.disabled=true;button.dataset.originalText=button.innerHTML;button.textContent='Checking…';}
+  if(message)message.textContent='';
+  try{
+   const existingId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
+   if(agentAccessToken && existingId){
+    if(agentId!==existingId)throw new Error('Agent ID does not match the active session.');
+    const verified=await agentApi('verify');
+    if(verified.agentId!==agentId)throw new Error('Session identity could not be verified.');
+    sessionStorage.setItem('singerRosterAgentId',agentId);
+    setView('agent-roster');
+   }else{
+    const result=await agentApi('login',{agentId});
+    if(!result?.ok||!result.token||result.agentId!==agentId)throw new Error('Login could not be completed. Please try again.');
+    agentAccessToken=result.token;
+    sessionStorage.setItem('singerAgentAccessToken',result.token);
+    sessionStorage.setItem('singerPortalAgentId',agentId);
+    sessionStorage.removeItem('singerRosterAgentId');
+    setView('dashboard');
+   }
+  }catch(error){
+   if(message)message.textContent=error?.message||'Login failed. Please try again.';
+   if(/session|expired|identity/i.test(error?.message||'')){
+    agentAccessToken='';
+    sessionStorage.removeItem('singerAgentAccessToken');
+    sessionStorage.removeItem('singerPortalAgentId');
+    sessionStorage.removeItem('singerRosterAgentId');
+   }
+  }finally{
+   if(button){button.disabled=false;button.innerHTML=button.dataset.originalText||'Login →';delete button.dataset.originalText;}
+  }
+ });
+})();
 async function renderAgentRoster(){
  const root=$('#agentRosterContent');if(!root)return;
  root.innerHTML='<p class="roster-update-note">Loading secure roster…</p>';
