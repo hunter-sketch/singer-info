@@ -40,10 +40,12 @@ function clearWorkspace(){
  $('#sectionSearch').value='';$('#modelPanel')?.classList.add('hidden');$('#results').innerHTML='';$('#filters').innerHTML='';$('#count').textContent='';$('#dqmSearch').value='';$('#dqmCategory').value='';$('#dqmResults').innerHTML='';$('#dqmCount').textContent='';$('#dqmPagination').innerHTML='';$('#pagination').innerHTML='';if($('#globalSearch'))$('#globalSearch').value='';$('#suggestions')?.classList.add('hidden');
 }
 function setView(v){
- // Require a verified roster Agent ID before rendering any website section.
- const authorizedIds=rosterWeek.agents.map(agent=>agent[0]);
- const activeAgentId=sessionStorage.getItem('singerRosterAgentId')||'';
- if(v!=='agent-roster-login'&&(!authorizedIds.includes(activeAgentId))){sessionStorage.removeItem('singerRosterAgentId');v='agent-roster-login'}
+ // Simple site-wide Agent ID gate: only IDs present in the current roster are accepted.
+ const authorizedIds=rosterWeek.agents.map(agent=>String(agent[0]).trim());
+ const activeAgentId=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();
+ const isAuthorized=authorizedIds.includes(activeAgentId);
+ document.body.classList.toggle('agent-id-locked',!isAuthorized);
+ if(v!=='agent-roster-login'&&!isAuthorized){sessionStorage.removeItem('singerRosterAgentId');v='agent-roster-login'}
  // Root landing page does not mount Knowledge Bank or maintenance workspaces.
  // Guard deep links so missing optional sections never trigger a null.classList crash.
  if((v==='knowledge'&&!$('#knowledgeWorkspace'))||(maintenanceViews.has(v)&&!$('#maintenanceWorkspace')))v='dashboard';
