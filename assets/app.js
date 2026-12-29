@@ -570,7 +570,7 @@ function init(){
   if(window.__singerInfoSupabase)loadLiveFinderData();
  }).catch(error=>{console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login')});
 }
-init();
+// Portal initialization runs after the Supabase client is created.
 
 // --- Supabase-powered Admin and live model/warranty data ---
 (()=>{
@@ -845,6 +845,17 @@ init();
  window.addEventListener('finder-view-ready',()=>loadLiveFinderData());
 })();
 
+// Route all dashboard and workspace navigation controls through the same view controller.
+document.addEventListener('click',event=>{
+ const control=event.target.closest('[data-nav]');
+ if(!control)return;
+ if(control.matches('a'))event.preventDefault();
+ const target=control.dataset.nav;
+ if(target)setView(target);
+});
+
+// Start only after both static data loader and Supabase client setup are ready.
+init();
 
 // Dashboard DQM category shortcuts: open the correct source category directly.
 document.querySelectorAll('[data-dqm-category]').forEach(button=>{
