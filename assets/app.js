@@ -42,13 +42,13 @@ function clearWorkspace(){
 function updateAgentSessionBar(){
  const id=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
  let bar=$('#agentSessionBar');
+ document.body.classList.toggle('agent-session-active',!!id);
  if(!id){bar?.remove();return}
  if(!bar){
-  bar=document.createElement('div');bar.id='agentSessionBar';
-  bar.style.cssText='position:fixed;top:14px;right:20px;z-index:1200;display:flex;align-items:center;gap:12px;padding:9px 12px 9px 15px;border:1px solid #cbd8e8;border-radius:999px;background:rgba(255,255,255,.96);color:#20334c;box-shadow:0 5px 22px rgba(20,40,70,.12);font:600 12px system-ui';
+  bar=document.createElement('div');bar.id='agentSessionBar';bar.setAttribute('role','group');bar.setAttribute('aria-label','Agent session');
   document.body.appendChild(bar);
  }
- bar.innerHTML='<span style="display:inline-flex;align-items:center;gap:7px"><i style="width:8px;height:8px;border-radius:50%;background:#16a36a;display:inline-block"></i>Agent Logged In: <b>'+esc(id)+'</b></span><button type="button" id="agentGlobalSignOut" style="border:0;border-radius:999px;padding:7px 12px;background:#eaf0fa;color:#25446e;font-weight:800;cursor:pointer">Sign Out</button>';
+ bar.innerHTML='<span class="agent-session-status"><i aria-hidden="true"></i><span>Agent Logged In:</span> <b>'+esc(id)+'</b></span><button type="button" id="agentGlobalSignOut">Sign Out</button>';
  $('#agentGlobalSignOut').onclick=()=>{sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
 }
 function setView(v){
