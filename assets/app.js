@@ -928,11 +928,35 @@ window.openKnowledgeBank=(filter='all')=>{
  setView('knowledge');
  window.filterKnowledgeBank?.(filter);
 };
-// Route all dashboard and workspace navigation controls through the same view controller.
+// Route dashboard navigation, the Service Directory picker and maintenance back controls
+// through the same view controller so overlays never cover the destination workspace.
 document.addEventListener('click',event=>{
- const control=event.target.closest('[data-nav]');
+ const clicked=event.target;
+ const openDirectory=clicked.closest?.('[data-service-directory-open]');
+ const closeDirectory=clicked.closest?.('[data-service-directory-close]');
+ const directory=document.getElementById('serviceDirectoryModal');
+ if(openDirectory){
+  event.preventDefault();
+  directory?.classList.remove('hidden');
+  return;
+ }
+ if(closeDirectory||clicked===directory){
+  event.preventDefault();
+  directory?.classList.add('hidden');
+  return;
+ }
+ const back=clicked.closest?.('#maintenanceWorkspace .maintenance-back,.si-underdev-page .maintenance-back');
+ if(back){
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  directory?.classList.add('hidden');
+  setView('dashboard');
+  return;
+ }
+ const control=clicked.closest?.('[data-nav]');
  if(!control)return;
  if(control.matches('a'))event.preventDefault();
+ if(control.closest('#serviceDirectoryModal'))directory?.classList.add('hidden');
  const target=control.dataset.nav;
  if(target)setView(target);
 });
