@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081426">
 <meta name="description" content="Singer Info — product model, warranty, service and DQM message finder.">
 <title>Singer Info | Product & Warranty Finder</title>
-<link rel="stylesheet" href="assets/style.css?v=20261230-roster-manager-v1">
+<link rel="stylesheet" href="assets/style.css?v=20261230-agent-roster-layout-v2">
 <style>
 .developer-contact{position:relative;isolation:isolate;overflow:hidden;max-width:1172px;margin:20px auto 0;padding:17px 20px;display:flex;align-items:center;gap:16px;border:1px solid #315777;border-radius:18px;background:linear-gradient(112deg,#142b46,#10243b 62%,#1a2d4b);box-shadow:0 12px 32px #0003}
 .developer-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 15%,#4dd7e81c 48%,transparent 78%);transform:translateX(-110%);animation:dev-sheen 6s ease-in-out infinite}
@@ -268,7 +268,7 @@ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
   <div class="agent-desk-footer"><span>Keep your daily tools within easy reach.</span><button type="button" data-nav="dashboard">← Back to Dashboard</button></div>
  </div>
 </section>
-<section id="agentRosterLoginWorkspace" class="hidden"><div class="agent-portal-shell agent-id-login-shell"><div class="agent-login-card"><div class="agent-portal-mark">S</div><div class="agent-portal-eyebrow">SINGER INFO · SECURE ACCESS</div><h1>Welcome</h1><p>Enter your Agent ID to continue.</p><form id="agentRosterLoginForm" autocomplete="off"><label for="agentRosterIdInput">Agent ID</label><input id="agentRosterIdInput" name="agent-roster-id" type="text" maxlength="40" placeholder="Enter Agent ID" autocomplete="off" required><button type="submit">Login <span>→</span></button><small id="agentRosterLoginMessage" role="status"></small></form></div></div></section>
+<section id="agentRosterLoginWorkspace" class="hidden"><div class="agent-portal-shell agent-id-login-shell"><button class="agent-portal-back agent-roster-login-back" type="button" data-nav="dashboard">← Back to Dashboard</button><div class="agent-login-card"><div class="agent-portal-mark">S</div><div class="agent-portal-eyebrow">SINGER INFO · SECURE ACCESS</div><h1>Welcome</h1><p>Enter your Agent ID to continue.</p><form id="agentRosterLoginForm" autocomplete="off"><label for="agentRosterIdInput">Agent ID</label><input id="agentRosterIdInput" name="agent-roster-id" type="text" maxlength="40" placeholder="Enter Agent ID" autocomplete="off" required><button type="submit">Login <span>→</span></button><small id="agentRosterLoginMessage" role="status"></small></form></div></div></section>
 <section id="agentRosterWorkspace" class="hidden"><div class="agent-roster-head"><div><div class="agent-portal-eyebrow">SINGER INFO · TEAM DIRECTORY</div><h1>Agent Roster</h1><p>Verified agent directory and team information.</p></div><button class="agent-portal-back" type="button" data-nav="dashboard">← Back to Dashboard</button></div>
 <div id="agentRosterContent" class="agent-roster-content" aria-live="polite"></div></section>
 <section id="workspace" class="hidden">
