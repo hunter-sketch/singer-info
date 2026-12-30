@@ -554,8 +554,8 @@ function renderDqm(){
  $$('[data-copy-bn]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyBn]?.bn||''));$$('[data-copy-en]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyEn]?.en||''));$$('[data-copy-alt]').forEach(b=>b.onclick=()=>copyText(dqmFiltered[+b.dataset.copyAlt]?.enAlt||''));
 }
 function init(){
- // Keep the portal hidden until the server confirms the existing Agent ID session.
- document.body.classList.add('agent-id-locked');
+ // Keep the initial screen covered until saved session + intended view are fully restored.
+ document.body.classList.add('portal-booting','agent-id-locked');
  setView('agent-roster-login');
  fetch('data/database.json?v=20261230-performance-v1').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}).then(async(db)=>{
   DB=db;
@@ -572,9 +572,14 @@ function init(){
     agentAccessToken='';sessionStorage.removeItem('singerAgentAccessToken');sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');
    }
   }
-  setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';
+  setView(initialView);
+  $('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';
+  document.body.classList.remove('portal-booting');
   if(window.__singerInfoSupabase){window.loadLiveFinderData?.();}
- }).catch(error=>{console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login')});
+ }).catch(error=>{
+  console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login');
+  document.body.classList.remove('portal-booting');
+ });
 }
 // Portal initialization runs after the Supabase client is created.
 
