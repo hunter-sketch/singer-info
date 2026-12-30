@@ -5617,3 +5617,31 @@ body.agent-id-locked #agentRosterLoginWorkspace .agent-roster-login-back{display
   body.agent-roster-auth-view #agentRosterLoginWorkspace>.agent-id-login-shell{min-height:calc(100dvh - 110px)!important;padding:18px 8px!important}
   body.agent-roster-auth-view #agentRosterLoginWorkspace .agent-roster-login-back{align-self:flex-start!important;margin-bottom:14px!important}
 }
+
+
+/* Service Directory modal — restore readable surfaces and text in dark theme only */
+body.theme-dark .service-directory-dialog{
+  background:linear-gradient(155deg,#172b42,#102238)!important;
+  color:#edf5ff!important;
+  border-color:#38516b!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.48)!important;
+}
+body.theme-dark .service-directory-modal-head h2{color:#f1f6ff!important}
+body.theme-dark .service-directory-modal-head p{color:#b5c6d9!important}
+body.theme-dark .service-directory-eyebrow{color:#79c5ff!important}
+body.theme-dark .service-directory-close{
+  background:#243b55!important;
+  color:#f0f6ff!important;
+}
+body.theme-dark .service-directory-option{
+  background:#1b3048!important;
+  border-color:#38516b!important;
+  color:#edf5ff!important;
+}
+body.theme-dark .service-directory-option:hover{
+  background:#223b57!important;
+  border-color:#6b9fd4!important;
+}
+body.theme-dark .service-directory-option b{color:#f0f6ff!important}
+body.theme-dark .service-directory-option small,
+body.theme-dark .service-directory-arrow{color:#b8c9dc!important}
