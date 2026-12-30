@@ -94,6 +94,8 @@ function updateAgentSessionBar(){
  $('#agentGlobalSignOut').onclick=async()=>{try{await agentApi('logout')}catch(_){}agentAccessToken='';sessionStorage.removeItem('singerAgentAccessToken');sessionStorage.removeItem('singerPortalAgentId');sessionStorage.removeItem('singerRosterAgentId');setView('agent-roster-login')};
 }
 function setView(v){
+ // On phones, always close the drawer when restoring or changing workspace views.
+ if(window.matchMedia&&window.matchMedia('(max-width: 900px)').matches)window.closeMobileNav?.();
  // Every page requires a valid Agent ID session; login is the only public view.
  const activeAgentId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim();
  const isAuthorized=!!agentAccessToken&&!!activeAgentId;
