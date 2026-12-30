@@ -659,6 +659,20 @@ function init(){
  // Expose data loaders to the outer portal initializer.
  window.loadLiveFinderData=loadLiveFinderData;
  window.loadLiveDqmData=loadLiveDqmData;
+ // Keep the dashboard DQM statistic independent of the lazily loaded DQM workspace.
+ async function loadDashboardDqmCount(){
+  const target=el('dqmCountTile');
+  if(!target)return;
+  try{
+   const {count,error}=await sb.from('app_records').select('id',{count:'exact',head:true}).eq('record_type','dqm');
+   if(error)throw error;
+   target.textContent=Number(count||0).toLocaleString()+' records';
+  }catch(error){
+   console.warn('Dashboard DQM count unavailable.',error);
+   target.textContent='Unavailable';
+  }
+ }
+ loadDashboardDqmCount();
  async function showAdmin(){
   el('adminModal')?.classList.remove('hidden');el('adminEmail').value='';el('adminPassword').value='';msg('');
   const {data:{session}}=await sb.auth.getSession();
