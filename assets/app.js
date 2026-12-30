@@ -945,7 +945,7 @@ document.addEventListener('click',event=>{
   directory?.classList.add('hidden');
   return;
  }
- const back=clicked.closest?.('#maintenanceWorkspace .maintenance-back,.si-underdev-page .maintenance-back');
+ const back=clicked.closest?.('#back,#maintenanceWorkspace .maintenance-back,.si-underdev-page .maintenance-back');
  if(back){
   event.preventDefault();
   event.stopImmediatePropagation();
