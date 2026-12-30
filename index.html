@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081426">
 <meta name="description" content="Singer Info — product model, warranty, service and DQM message finder.">
 <title>Singer Info | Product & Warranty Finder</title>
-<link rel="stylesheet" href="assets/style.css?v=20261230-night-shift-colors-v4">
+<link rel="stylesheet" href="assets/style.css?v=20261230-performance-v1">
 <style>
 .developer-contact{position:relative;isolation:isolate;overflow:hidden;max-width:1172px;margin:20px auto 0;padding:17px 20px;display:flex;align-items:center;gap:16px;border:1px solid #315777;border-radius:18px;background:linear-gradient(112deg,#142b46,#10243b 62%,#1a2d4b);box-shadow:0 12px 32px #0003}
 .developer-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 15%,#4dd7e81c 48%,transparent 78%);transform:translateX(-110%);animation:dev-sheen 6s ease-in-out infinite}
@@ -191,6 +191,11 @@ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
 
 </head>
 <body>
+<script>
+// Apply the existing access gate and saved theme before the page can paint.
+document.body.classList.add('agent-id-locked');
+try{if(localStorage.getItem('singer-info-theme')==='dark')document.body.classList.add('theme-dark')}catch(_error){}
+</script>
 <aside class="top si-sidebar">
 <a class="brand" href="#" data-nav="dashboard" aria-label="Singer Info home"><span class="brandmark">S</span><span><b>SINGER</b><small>INFO WORKSPACE</small></span></a>
 <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -570,7 +575,7 @@ body.agent-id-locked #agentRosterLoginWorkspace .agent-login-card{
   </div>
  </div>
 </div>
-<script src="assets/app.js?v=20261230-night-shift-colors-v4"></script>
+<script src="assets/app.js?v=20261230-performance-v1"></script>
 
 <script src="assets/knowledge-sidebar.js?v=20261230-functional-fixes-v1"></script>
 <script src="assets/maintenance.js?v=20261223-main-frontend-visible-v1"></script>
