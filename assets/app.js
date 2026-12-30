@@ -2,7 +2,7 @@ const finderRecordIds=new WeakMap();
 // Keep login exit controls responsive even if later admin initialization encounters an error.
 document.addEventListener('click',event=>{const control=event.target.closest('#adminBack,#adminClose');if(!control)return;event.preventDefault();document.getElementById('adminModal')?.classList.add('hidden');});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null;
+let DB={},DQM={},view='dashboard',rows=[],page=0,filtered=[],chosen=null,dqmPage=0,dqmFiltered=[],DQM_CACHE=null,dqmStaticPromise=null;
 const cfg={models:['Model Finder',['Model']],warranty:['Warranty Finder',['Model & Warranty']],centers:['Service Centers',['17 Service Center']],all:['All Information',null],dqm:['DQM Message',null],knowledge:['Knowledge Bank',null],'shop-address':['Shop Address',null],'service-charge':['Service Charge',null],'shop-codes':['Shop Codes',null],'inbound-workspace':['Inbound Workspace',null],'dqm-workspace':['DQM Workspace',null]};
 const maintenanceViews=new Set(['inbound-workspace','dqm-workspace']);
 const clean=x=>x==null?'':String(x).trim(), modelCodeForCopy=x=>clean(x).split('|')[0].trim(), normalizeSearch=x=>clean(x).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]/g,''), esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -534,6 +534,11 @@ function dqmEntries(){
  }DQM_CACHE=out;return out;
 }
 function renderDqm(){
+ if(!DQM?.sheets){
+  $('#dqmResults').innerHTML='<div class="empty">Loading DQM messages…</div>';
+  if(!dqmStaticPromise){dqmStaticPromise=fetch('data/dqm.json?v=20261230-lazy-dqm-v1').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()}).then(data=>{DQM=data;DQM_CACHE=null;window.loadLiveDqmData?.();renderDqm()}).catch(error=>{dqmStaticPromise=null;$('#dqmResults').innerHTML='<div class="empty">'+esc(error.message||'DQM data could not load.')+'</div>'})}
+  return;
+ }
  const q=clean($('#dqmSearch').value).toLowerCase(),cat=$('#dqmCategory').value||'';
  const allEntries=dqmEntries();
  const entries=allEntries.filter(x=>(!cat||x.sheet===cat)&&[x.title,x.bn,x.en,x.enAlt,...(x.meta||[])].map(clean).join(' ').toLowerCase().includes(q));
@@ -551,8 +556,9 @@ function renderDqm(){
 function init(){
  // Keep the portal hidden until the server confirms the existing Agent ID session.
  document.body.classList.add('agent-id-locked');
- Promise.all([fetch('data/database.json?v=20261218-3').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}),fetch('data/dqm.json?v=20261218-2').then(r=>{if(!r.ok)throw Error('DQM database could not load');return r.json()})]).then(async([db,dqm])=>{
-  DB=db;DQM=dqm;
+ setView('agent-roster-login');
+ fetch('data/database.json?v=20261230-performance-v1').then(r=>{if(!r.ok)throw Error('Database could not load');return r.json()}).then(async(db)=>{
+  DB=db;
   const savedView=location.hash.slice(1),activeAgentId=String(sessionStorage.getItem('singerPortalAgentId')||'').trim(),rosterAgentId=String(sessionStorage.getItem('singerRosterAgentId')||'').trim();
   const knownViews=new Set([...Object.keys(cfg),'dashboard','agent-choice','agent-roster-login','agent-roster','agent-desk','dqm','knowledge']);
   let initialView='agent-roster-login';
@@ -567,7 +573,7 @@ function init(){
    }
   }
   setView(initialView);$('#modelCount').textContent=(DB.models||[]).length.toLocaleString()+' records';$('#warrantyCount').textContent=(DB.warrantyRecords||[]).length.toLocaleString()+' records';
-  if(window.__singerInfoSupabase){window.loadLiveFinderData?.();window.loadLiveDqmData?.();}
+  if(window.__singerInfoSupabase){window.loadLiveFinderData?.();}
  }).catch(error=>{console.error(error);document.body.classList.add('agent-id-locked');setView('agent-roster-login')});
 }
 // Portal initialization runs after the Supabase client is created.
