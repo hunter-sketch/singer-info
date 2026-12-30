@@ -5511,18 +5511,18 @@ body.theme-dark #agentRosterWorkspace .roster-grid td.roster-late{
 }
 
 
-/* Final 11 PM palette: stronger light pink, clear burgundy in dark mode */
+/* 11 PM night shift: soft red in light theme, deeper red in dark theme */
 #agentRosterWorkspace .roster-grid td.roster-late{
-  background:#f7c1cc!important;
-  color:#84243b!important;
-  border:1px solid #d96b84!important;
+  background:#fdecef!important;
+  color:#a33a50!important;
+  border:1px solid #efc0ca!important;
   font-weight:900!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important;
 }
 body.theme-dark #agentRosterWorkspace .roster-grid td.roster-late{
-  background:#8b354d!important;
+  background:#873047!important;
   color:#fff0f3!important;
-  border:1px solid #d4778d!important;
+  border:1px solid #c96a80!important;
   font-weight:900!important;
   box-shadow:inset 0 0 0 1px rgba(255,240,243,.14)!important;
 }
