@@ -5584,3 +5584,36 @@ body.theme-dark #agentSessionBar #agentGlobalSignOut:hover{background:#365a7a!im
 .admin-roster-file{display:grid;gap:4px;min-width:0;flex:1}.admin-roster-file b{overflow-wrap:anywhere;color:#eff6ff;font-size:11px}.admin-roster-file small{color:#9fb5cb;font-size:10px}.admin-roster-actions{display:flex;flex-direction:column;gap:6px}.admin-roster-actions a,.admin-roster-actions button{padding:6px 9px;border:0;border-radius:7px;background:#175b80;color:#fff;text-decoration:none;text-align:center;font-size:10px;font-weight:700;cursor:pointer}.admin-roster-actions .admin-delete{background:#762f3b}
 .admin-roster-empty{grid-column:1/-1;display:grid;justify-items:center;gap:5px;padding:24px;border:1px dashed #355575;border-radius:12px;color:#a9bdd2}.admin-roster-empty b{color:#e9f2fc;font-size:12px}.admin-roster-empty small{font-size:11px}.admin-roster-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid #d4a34c;background:#302817;color:#e8d4a9;font-size:11px;line-height:1.6}
 @media(max-width:700px){.admin-roster-upload,.admin-roster-list{grid-template-columns:1fr}.admin-roster-heading{align-items:flex-start;flex-direction:column}.admin-roster-lock{align-self:flex-start}}
+
+
+/* Agent Roster ID screen: center the card in the available workspace and restore dashboard navigation. */
+body.agent-roster-auth-view #agentRosterLoginWorkspace>.agent-id-login-shell{
+  width:100%!important;
+  max-width:900px!important;
+  min-height:calc(100vh - 130px)!important;
+  margin:0 auto!important;
+  padding:24px 18px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+}
+body.agent-roster-auth-view #agentRosterLoginWorkspace .agent-roster-login-back{
+  display:inline-flex!important;
+  align-self:flex-start!important;
+  align-items:center!important;
+  gap:7px!important;
+  margin:0 0 18px!important;
+}
+body.agent-roster-auth-view #agentRosterLoginWorkspace .agent-login-card{
+  width:min(100%,420px)!important;
+  max-width:420px!important;
+  margin:0 auto!important;
+  flex:0 0 auto!important;
+}
+body.agent-id-locked #agentRosterLoginWorkspace .agent-roster-login-back{display:none!important}
+@media(max-width:600px){
+  body.agent-roster-auth-view #agentRosterLoginWorkspace>.agent-id-login-shell{min-height:calc(100dvh - 110px)!important;padding:18px 8px!important}
+  body.agent-roster-auth-view #agentRosterLoginWorkspace .agent-roster-login-back{align-self:flex-start!important;margin-bottom:14px!important}
+}
