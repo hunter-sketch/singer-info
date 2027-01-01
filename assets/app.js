@@ -247,11 +247,14 @@ function render(){
  if(view==='shop-address'||view==='shop-codes'){
   const isAddress=view==='shop-address';
   if(isAddress){
-   // Shop Address must use only its own sheet. "Service Center Name" is a
-   // routing/coverage column in this sheet, not the shop's display name.
-   filtered=rows.filter(r=>r.sheet==='Area Maps & Shop Address').filter(r=>{
+   // Search every useful Shop Address field, including district, police station,
+   // English/Bangla address, shop code and assigned service center.
+   const q=normalizeSearch($('#sectionSearch').value);
+   filtered=rows.filter(r=>{
+    if(r.sheet!=='Area Maps & Shop Address')return false;
     const v=r.values||[];
-    return clean(v[5])&&clean(v[4])&&!/^SHOP ADDRESS/i.test(clean(v[4]));
+    if(!clean(v[5])||!clean(v[4])||/^SHOP ADDRESS/i.test(clean(v[4])))return false;
+    return !q||normalizeSearch(v.slice(1,7).map(clean).join(' ')).includes(q);
    });
   }
   $('#count').textContent=filtered.length.toLocaleString()+(isAddress?' shop addresses':' shop codes');
